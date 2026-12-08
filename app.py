@@ -1,6 +1,7 @@
 """Streamlit web app for medicine barcode authenticity detection (MobileNetV2 + Llama)."""
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -179,14 +180,25 @@ def main():
 
     with st.sidebar:
         st.header("Pengaturan Llama")
-        llama_backend = st.radio("Backend Llama", ["Ollama (Lokal)", "Groq API"])
+        try:
+            secret_groq_key = st.secrets.get("GROQ_API_KEY", "")
+        except Exception:
+            secret_groq_key = ""
+        secret_groq_key = secret_groq_key or os.getenv("GROQ_API_KEY", "")
+
+        default_idx = 1 if secret_groq_key else 0
+        llama_backend = st.radio("Backend Llama", ["Ollama (Lokal)", "Groq API"], index=default_idx)
         if llama_backend == "Ollama (Lokal)":
             ollama_url = st.text_input("Ollama URL", value="http://localhost:11434")
             llama_model = st.text_input("Model Ollama", value="llama3.2")
             groq_key = ""
         else:
             llama_model = st.text_input("Model Groq", value="llama-3.1-8b-instant")
-            groq_key = st.text_input("Groq API Key", type="password")
+            if secret_groq_key:
+                groq_key = secret_groq_key
+                st.success("API Key Groq aktif otomatis dari Secrets.")
+            else:
+                groq_key = st.text_input("Groq API Key", type="password")
             ollama_url = ""
 
         st.divider()
