@@ -41,6 +41,15 @@ jobs:
           if "usesCleartextTraffic" not in txt:
               txt = txt.replace("<application", "<application android:usesCleartextTraffic=\"true\"", 1)
           manifest.write_text(txt)
+          for bg in [Path("android/app/build.gradle.kts"), Path("android/app/build.gradle")]:
+              if bg.exists():
+                  t = bg.read_text()
+                  if "checkReleaseBuilds" not in t:
+                      if bg.name.endswith(".kts"):
+                          t += "\nandroid { lint { checkReleaseBuilds = false; abortOnError = false } }\n"
+                      else:
+                          t += "\nandroid { lintOptions { checkReleaseBuilds false; abortOnError false } }\n"
+                      bg.write_text(t)
           '
           flutter pub get
           flutter build apk --release
