@@ -24,20 +24,105 @@ TEST_DIR = BASE_DIR / "dataset" / "test"
 IMAGE_SIZE = 224
 
 
-def inject_minimal_css() -> None:
-    """Keep layout spacing tight and typography clean without decorative clutter."""
+def inject_custom_css() -> None:
+    """Apply restrained, clinical-grade dashboard styling."""
     st.markdown(
         """
         <style>
         .block-container {
-            padding-top: 2rem;
+            padding-top: 1.8rem;
             padding-bottom: 2.5rem;
-            max-width: 1120px;
+            max-width: 1140px;
         }
-        h1 {
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+            padding-bottom: 1rem;
+            margin-bottom: 1.4rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .app-title {
+            font-size: 1.75rem;
             font-weight: 700;
-            letter-spacing: -0.025em;
-            margin-bottom: 0.2rem;
+            letter-spacing: -0.02em;
+            color: #F1F5F9;
+            margin: 0;
+        }
+        .app-subtitle {
+            font-size: 0.92rem;
+            color: #94A3B8;
+            margin-top: 0.25rem;
+        }
+        .header-stats {
+            display: flex;
+            gap: 1.25rem;
+            font-size: 0.85rem;
+            color: #94A3B8;
+        }
+        .header-stats strong {
+            color: #2DD4BF;
+            font-weight: 600;
+        }
+        .result-banner-ok {
+            background: rgba(13, 148, 136, 0.14);
+            border: 1px solid rgba(45, 212, 191, 0.35);
+            border-radius: 10px;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.9rem;
+        }
+        .result-banner-bad {
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            border-radius: 10px;
+            padding: 0.95rem 1.15rem;
+            margin-bottom: 0.9rem;
+        }
+        .result-heading {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-bottom: 0.15rem;
+        }
+        .result-sub {
+            font-size: 0.88rem;
+            color: #CBD5E1;
+        }
+        .med-card {
+            background: #131C26;
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            border-radius: 10px;
+            padding: 1.1rem 1.25rem;
+            margin-top: 0.75rem;
+        }
+        .med-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #F8FAFC;
+        }
+        .med-mfg {
+            font-size: 0.85rem;
+            color: #2DD4BF;
+            margin-bottom: 0.85rem;
+        }
+        .med-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.85rem 1.25rem;
+            margin-bottom: 0.8rem;
+        }
+        .field-label {
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94A3B8;
+            margin-bottom: 0.15rem;
+        }
+        .field-value {
+            font-size: 0.9rem;
+            color: #E2E8F0;
+            line-height: 1.45;
         }
         </style>
         """,
@@ -223,8 +308,8 @@ def ask_llama_groq(prompt: str, model_name: str, api_key: str) -> str:
     raise RuntimeError(f"{last_resp.status_code} {last_resp.reason}: {last_resp.text}")
 
 
-def render_sidebar(df: pd.DataFrame) -> tuple[str, str, str, str]:
-    """Render sidebar settings and model summary."""
+def render_sidebar() -> tuple[str, str, str, str]:
+    """Render sidebar settings for Llama backend."""
     with st.sidebar:
         st.subheader("Pengaturan Llama")
         try:
@@ -253,12 +338,6 @@ def render_sidebar(df: pd.DataFrame) -> tuple[str, str, str, str]:
                 llama_model = st.text_input("Model Groq", value="llama-3.3-70b-versatile")
             ollama_url = ""
 
-        st.divider()
-        if METRICS_PATH.exists():
-            metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-            st.metric("Akurasi Uji (MobileNetV2)", f"{metrics['test_accuracy']:.2%}")
-        st.metric("Referensi Obat", f"{len(df):,}")
-
     return llama_backend, llama_model, groq_key, ollama_url
 
 
@@ -267,10 +346,7 @@ def main():
         page_title="Deteksi Barcode Obat",
         layout="wide",
     )
-    inject_minimal_css()
-
-    st.title("Deteksi Keaslian Barcode Obat")
-    st.caption("Verifikasi visual barcode dengan MobileNetV2, validasi EAN-13, dan analisis Llama.")
+    inject_custom_css()
 
     if not DB_CSV.exists() or not MODEL_PATH.exists():
         st.error(
@@ -281,7 +357,30 @@ def main():
 
     df = load_database()
     model, idx_to_class = load_cnn_model()
-    llama_backend, llama_model, groq_key, ollama_url = render_sidebar(df)
+    llama_backend, llama_model, groq_key, ollama_url = render_sidebar()
+
+    test_acc_text = "-"
+    if METRICS_PATH.exists():
+        metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+        test_acc_text = f"{metrics['test_accuracy']:.2%}"
+
+    st.markdown(
+        f"""
+        <div class="app-header">
+            <div>
+                <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
+                <div class="app-subtitle">
+                    Verifikasi visual barcode dengan MobileNetV2, validasi EAN-13, dan analisis Llama.
+                </div>
+            </div>
+            <div class="header-stats">
+                <div>Akurasi Model: <strong>{test_acc_text}</strong></div>
+                <div>Database Obat: <strong>{len(df):,}</strong></div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     tab_scan, tab_perf = st.tabs(["Pemeriksaan Barcode", "Evaluasi Model"])
 
@@ -342,29 +441,61 @@ def main():
                 checksum_ok = is_valid_ean13(barcode_input) if barcode_input.strip() else None
                 med_info = lookup_medicine(df, barcode_input)
 
-                with st.container(border=True):
-                    if pred_label == "asli":
-                        st.success(f"**Status Visual: ASLI** — keyakinan {confidence:.2%}")
-                    else:
-                        st.error(f"**Status Visual: PALSU / MENCURIGAKAN** — keyakinan {confidence:.2%}")
-
-                    m1, m2, m3 = st.columns(3)
-                    m1.metric("Probabilitas Asli", f"{prob_map.get('asli', 0.0):.2%}")
-                    m2.metric("Probabilitas Palsu", f"{prob_map.get('palsu', 0.0):.2%}")
-                    checksum_badge = (
-                        "Belum diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak valid")
+                if pred_label == "asli":
+                    st.markdown(
+                        f"""
+                        <div class="result-banner-ok">
+                            <div class="result-heading">Status Visual: BARCODE ASLI</div>
+                            <div class="result-sub">Keyakinan MobileNetV2: <b>{confidence:.2%}</b></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
                     )
-                    m3.metric("Checksum EAN-13", checksum_badge)
+                else:
+                    st.markdown(
+                        f"""
+                        <div class="result-banner-bad">
+                            <div class="result-heading">Status Visual: PALSU / MENCURIGAKAN</div>
+                            <div class="result-sub">Keyakinan MobileNetV2: <b>{confidence:.2%}</b></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+                m1, m2, m3 = st.columns(3)
+                m1.metric("Probabilitas Asli", f"{prob_map.get('asli', 0.0):.2%}")
+                m2.metric("Probabilitas Palsu", f"{prob_map.get('palsu', 0.0):.2%}")
+                checksum_badge = (
+                    "Belum diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak valid")
+                )
+                m3.metric("Checksum EAN-13", checksum_badge)
+                st.progress(min(max(confidence, 0.0), 1.0))
 
                 if barcode_input.strip():
                     if med_info:
-                        with st.container(border=True):
-                            st.markdown(f"**{med_info['Medicine Name']}**")
-                            st.caption(med_info["Manufacturer"])
-                            d1, d2 = st.columns(2)
-                            d1.markdown(f"**Komposisi**\n\n{med_info['Composition']}")
-                            d2.markdown(f"**Kegunaan**\n\n{med_info['Uses']}")
-                            st.markdown(f"**Efek Samping**\n\n{med_info['Side_effects']}")
+                        st.markdown(
+                            f"""
+                            <div class="med-card">
+                                <div class="med-title">{med_info['Medicine Name']}</div>
+                                <div class="med-mfg">{med_info['Manufacturer']}</div>
+                                <div class="med-grid">
+                                    <div>
+                                        <div class="field-label">Komposisi</div>
+                                        <div class="field-value">{med_info['Composition']}</div>
+                                    </div>
+                                    <div>
+                                        <div class="field-label">Kegunaan</div>
+                                        <div class="field-value">{med_info['Uses']}</div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="field-label">Efek Samping</div>
+                                    <div class="field-value">{med_info['Side_effects']}</div>
+                                </div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
                     else:
                         st.warning(
                             f"Nomor barcode `{barcode_input.strip()}` tidak terdaftar di database obat."
@@ -374,6 +505,7 @@ def main():
                         "Angka barcode tidak terbaca otomatis. Anda dapat mengetik 13 digitnya secara manual di panel kiri."
                     )
 
+                st.divider()
                 st.subheader("Analisis Llama")
                 prompt = build_llama_prompt(pred_label, confidence, barcode_input, checksum_ok, med_info)
 
