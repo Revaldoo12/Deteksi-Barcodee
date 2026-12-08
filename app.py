@@ -310,10 +310,9 @@ def ask_llama_groq(prompt: str, model_name: str, api_key: str) -> str:
     raise RuntimeError(f"{last_resp.status_code} {last_resp.reason}: {last_resp.text}")
 
 
-def render_sidebar() -> tuple[str, str, str, str]:
-    """Render sidebar settings for Llama backend."""
-    with st.sidebar:
-        st.subheader("Pengaturan Llama")
+def render_llama_menu() -> tuple[str, str, str, str]:
+    """Render collapsible popover menu for Llama backend settings."""
+    with st.popover("Pengaturan Llama"):
         try:
             secret_groq_key = st.secrets.get("GROQ_API_KEY", "")
         except Exception:
@@ -347,6 +346,7 @@ def main():
     st.set_page_config(
         page_title="Deteksi Barcode Obat",
         layout="wide",
+        initial_sidebar_state="collapsed",
     )
     inject_custom_css()
 
@@ -359,30 +359,40 @@ def main():
 
     df = load_database()
     model, idx_to_class = load_cnn_model()
-    llama_backend, llama_model, groq_key, ollama_url = render_sidebar()
 
     test_acc_text = "-"
     if METRICS_PATH.exists():
         metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
         test_acc_text = f"{metrics['test_accuracy']:.2%}"
 
-    st.markdown(
-        f"""
-        <div class="app-header">
-            <div>
-                <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
-                <div class="app-subtitle">
-                    Verifikasi visual barcode dengan MobileNetV2, validasi EAN-13, dan analisis Llama.
+    head_left, head_right = st.columns([3, 1], vertical_alignment="bottom")
+    with head_left:
+        st.markdown(
+            f"""
+            <div class="app-header" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0.4rem;">
+                <div>
+                    <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
+                    <div class="app-subtitle">
+                        Verifikasi visual barcode dengan MobileNetV2, validasi EAN-13, dan analisis Llama.
+                    </div>
                 </div>
             </div>
-            <div class="header-stats">
-                <div>Akurasi Model: <strong>{test_acc_text}</strong></div>
-                <div>Database Obat: <strong>{len(df):,}</strong></div>
+            """,
+            unsafe_allow_html=True,
+        )
+    with head_right:
+        st.markdown(
+            f"""
+            <div class="header-stats" style="justify-content: flex-end; margin-bottom: 0.45rem;">
+                <div>Akurasi: <strong>{test_acc_text}</strong></div>
+                <div>Obat: <strong>{len(df):,}</strong></div>
             </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
+            """,
+            unsafe_allow_html=True,
+        )
+        llama_backend, llama_model, groq_key, ollama_url = render_llama_menu()
+
+    st.markdown("<hr style='margin: 0.6rem 0 1.2rem 0; border-color: rgba(148,163,184,0.2);'>", unsafe_allow_html=True)
 
     tab_scan, tab_perf = st.tabs(["Pemeriksaan Barcode", "Evaluasi Model"])
 
