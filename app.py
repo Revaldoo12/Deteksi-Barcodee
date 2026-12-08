@@ -267,16 +267,15 @@ def fetch_groq_llama_models(api_key: str) -> list[str]:
         )
         if not resp.ok:
             return []
-        excluded = ("guard", "whisper", "tts", "playai", "safeguard")
+        excluded = ("guard", "whisper", "tts", "playai", "safeguard", "orpheus", "canopylabs", "allam")
         models_list = [
             m["id"]
             for m in resp.json().get("data", [])
             if m.get("active", True)
             and not any(bad in m.get("id", "").lower() for bad in excluded)
         ]
-        llama_first = [m for m in models_list if "llama" in m.lower()]
-        others = [m for m in models_list if "llama" not in m.lower()]
-        return llama_first + others
+        llama_only = [m for m in models_list if "llama" in m.lower()]
+        return llama_only if llama_only else models_list
     except Exception:
         return []
 
