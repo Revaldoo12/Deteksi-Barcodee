@@ -240,9 +240,9 @@ def build_llama_prompt(
 - Data Referensi Obat:
 {med_summary}
 
-Tugasmu:
+Tugasmu (jawab seluruhnya dalam Bahasa Indonesia):
 1. Jelaskan kesimpulan status keaslian obat (Asli / Mencurigakan / Palsu) berdasarkan kombinasi skor visual CNN dan kecocokan database.
-2. Jika data obat ditemukan, rangkum fungsi dan efek samping pentingnya secara singkat.
+2. Jika data obat ditemukan, terjemahkan dan rangkum kegunaan serta efek samping pentingnya ke Bahasa Indonesia secara singkat.
 3. Berikan 2-3 saran langkah aman untuk pengguna (misal cek fisik kemasan/BPOM, beli di apotek resmi)."""
 
 
@@ -321,18 +321,18 @@ def render_sidebar() -> tuple[str, str, str, str]:
         secret_groq_key = secret_groq_key or os.getenv("GROQ_API_KEY", "")
 
         default_idx = 1 if secret_groq_key else 0
-        llama_backend = st.radio("Backend", ["Ollama (Lokal)", "Groq API"], index=default_idx)
+        llama_backend = st.radio("Penyedia AI", ["Ollama (Lokal)", "Groq API"], index=default_idx)
 
         if llama_backend == "Ollama (Lokal)":
-            ollama_url = st.text_input("Ollama URL", value="http://localhost:11434")
+            ollama_url = st.text_input("Alamat Server Ollama", value="http://localhost:11434")
             llama_model = st.text_input("Model Ollama", value="llama3.2")
             groq_key = ""
         else:
             if secret_groq_key:
                 groq_key = secret_groq_key
-                st.caption("API Key Groq aktif dari Secrets.")
+                st.caption("Kunci API Groq aktif otomatis dari Secrets.")
             else:
-                groq_key = st.text_input("Groq API Key", type="password")
+                groq_key = st.text_input("Kunci API Groq", type="password")
             available_models = fetch_groq_llama_models(groq_key)
             if available_models:
                 llama_model = st.selectbox("Model Groq", available_models)
@@ -394,7 +394,7 @@ def main():
                 st.subheader("Input Barcode")
                 input_mode = st.radio(
                     "Sumber gambar",
-                    ["Upload Gambar", "Pilih Sampel Test"],
+                    ["Unggah Gambar", "Pilih Sampel Uji"],
                     horizontal=True,
                 )
 
@@ -402,9 +402,9 @@ def main():
                 auto_barcode = ""
                 input_source_id = "empty"
 
-                if input_mode == "Upload Gambar":
+                if input_mode == "Unggah Gambar":
                     uploaded = st.file_uploader(
-                        "Upload foto atau gambar barcode (.png, .jpg)",
+                        "Unggah foto atau gambar barcode (.png, .jpg)",
                         type=["png", "jpg", "jpeg"],
                     )
                     if uploaded:
@@ -437,7 +437,7 @@ def main():
         with col_right:
             st.subheader("Hasil Pemeriksaan")
             if selected_image is None:
-                st.info("Upload gambar barcode atau pilih sampel test di panel kiri untuk memulai.")
+                st.info("Unggah gambar barcode atau pilih sampel uji di panel kiri untuk memulai.")
             else:
                 pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
                 checksum_ok = is_valid_ean13(barcode_input) if barcode_input.strip() else None
@@ -518,7 +518,7 @@ def main():
                                 reply = ask_llama_ollama(prompt, llama_model, ollama_url)
                             else:
                                 if not groq_key:
-                                    st.warning("Masukkan Groq API Key di sidebar terlebih dahulu.")
+                                    st.warning("Masukkan Kunci API Groq di sidebar terlebih dahulu.")
                                     st.stop()
                                 reply = ask_llama_groq(prompt, llama_model, groq_key)
                             with st.container(border=True):
@@ -526,7 +526,7 @@ def main():
                         except Exception as exc:
                             st.warning(
                                 f"Tidak dapat terhubung ke {llama_backend} ({exc}). "
-                                "Pastikan Ollama sudah berjalan atau API Key Groq valid."
+                                "Pastikan Ollama sudah berjalan atau Kunci API Groq valid."
                             )
 
     with tab_perf:
@@ -534,14 +534,14 @@ def main():
         if METRICS_PATH.exists():
             metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
             c1, c2 = st.columns(2)
-            c1.metric("Test Accuracy", f"{metrics['test_accuracy']:.2%}")
-            c2.metric("Test Loss", f"{metrics['test_loss']:.4f}")
+            c1.metric("Akurasi Uji", f"{metrics['test_accuracy']:.2%}")
+            c2.metric("Loss Uji", f"{metrics['test_loss']:.4f}")
 
         img_col1, img_col2 = st.columns(2)
         if CM_PATH.exists():
-            img_col1.image(str(CM_PATH), caption="Confusion Matrix (Test Set)", use_container_width=True)
+            img_col1.image(str(CM_PATH), caption="Matriks Kebingungan (Data Uji)", use_container_width=True)
         if HIST_PATH.exists():
-            img_col2.image(str(HIST_PATH), caption="Kurva Training & Validasi", use_container_width=True)
+            img_col2.image(str(HIST_PATH), caption="Kurva Pelatihan & Validasi", use_container_width=True)
 
 
 if __name__ == "__main__":
