@@ -112,6 +112,11 @@ def inject_custom_css() -> None:
             gap: 0.85rem 1.25rem;
             margin-bottom: 0.8rem;
         }
+        @media (max-width: 640px) {
+            .med-grid {
+                grid-template-columns: 1fr;
+            }
+        }
         .field-label {
             font-size: 0.74rem;
             text-transform: uppercase;
@@ -126,6 +131,9 @@ def inject_custom_css() -> None:
         }
         [data-testid="stHeaderActionElements"] {
             display: none !important;
+        }
+        footer {
+            visibility: hidden;
         }
         </style>
         """,
@@ -394,7 +402,12 @@ def main():
 
     st.markdown("<hr style='margin: 0.6rem 0 1.2rem 0; border-color: rgba(148,163,184,0.2);'>", unsafe_allow_html=True)
 
-    tab_scan, tab_perf = st.tabs(["Pemeriksaan Barcode", "Evaluasi Model"])
+    if "scan_history" not in st.session_state:
+        st.session_state.scan_history = []
+
+    tab_scan, tab_history, tab_perf = st.tabs(
+        ["Pemeriksaan Barcode", "Riwayat Pemeriksaan", "Evaluasi Model"]
+    )
 
     with tab_scan:
         col_left, col_right = st.columns([1, 1.35], gap="large")
@@ -404,7 +417,7 @@ def main():
                 st.subheader("Input Barcode")
                 input_mode = st.radio(
                     "Sumber gambar",
-                    ["Unggah Gambar", "Pilih Sampel Uji"],
+                    ["Unggah Gambar", "Kamera", "Pilih Sampel Uji"],
                     horizontal=True,
                 )
 
@@ -420,6 +433,12 @@ def main():
                     if uploaded:
                         selected_image = Image.open(uploaded)
                         input_source_id = f"upload_{uploaded.name}_{uploaded.size}"
+                        auto_barcode = decode_barcode_from_image(selected_image)
+                elif input_mode == "Kamera":
+                    cam_photo = st.camera_input("Arahkan kamera ke barcode kemasan obat")
+                    if cam_photo:
+                        selected_image = Image.open(cam_photo)
+                        input_source_id = f"cam_{cam_photo.size}"
                         auto_barcode = decode_barcode_from_image(selected_image)
                 else:
                     sample_cls = st.selectbox("Kategori sampel", ["asli", "palsu"])
@@ -452,6 +471,21 @@ def main():
                 pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
                 checksum_ok = is_valid_ean13(barcode_input) if barcode_input.strip() else None
                 med_info = lookup_medicine(df, barcode_input)
+
+                history_entry = {
+                    "Sumber": input_source_id,
+                    "Status": "ASLI" if pred_label == "asli" else "PALSU",
+                    "Keyakinan": f"{confidence:.2%}",
+                    "Barcode": barcode_input.strip() or "-",
+                    "Nama Obat": med_info["Medicine Name"] if med_info else "Tidak terdaftar",
+                }
+                if (
+                    not st.session_state.scan_history
+                    or st.session_state.scan_history[0]["Sumber"] != input_source_id
+                    or st.session_state.scan_history[0]["Barcode"] != history_entry["Barcode"]
+                ):
+                    st.session_state.scan_history.insert(0, history_entry)
+                    st.session_state.scan_history = st.session_state.scan_history[:20]
 
                 if pred_label == "asli":
                     st.markdown(
@@ -538,6 +572,17 @@ def main():
                                 f"Tidak dapat terhubung ke {llama_backend} ({exc}). "
                                 "Pastikan Ollama sudah berjalan atau Kunci API Groq valid."
                             )
+
+    with tab_history:
+        st.subheader("Riwayat Pemeriksaan Sesi Ini")
+        if st.session_state.scan_history:
+            hist_df = pd.DataFrame(st.session_state.scan_history).drop(columns=["Sumber"])
+            st.dataframe(hist_df, use_container_width=True, hide_index=True)
+            if st.button("Bersihkan Riwayat"):
+                st.session_state.scan_history = []
+                st.rerun()
+        else:
+            st.info("Belum ada pemeriksaan pada sesi ini.")
 
     with tab_perf:
         st.subheader("Evaluasi Model MobileNetV2")
