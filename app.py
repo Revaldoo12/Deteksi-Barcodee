@@ -148,18 +148,34 @@ def ask_llama_ollama(prompt: str, model_name: str, base_url: str) -> str:
 
 
 def ask_llama_groq(prompt: str, model_name: str, api_key: str) -> str:
-    """Call Groq OpenAI-compatible API for Llama."""
-    resp = requests.post(
-        "https://api.groq.com/openai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-        json={
-            "model": model_name,
-            "messages": [{"role": "user", "content": prompt}],
-            "temperature": 0.3,
-        },
-        timeout=45,
-    )
-    resp.raise_for_status()
+    """Call Groq OpenAI-compatible API for Llama, with automatic fallback if model is 404."""
+    headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    payload = {
+        "model": model_name,
+        "messages": [{"role": "user", "content": prompt}],
+        "temperature": 0.3,
+    }
+    resp = requests.post(url, headers=headers, json=payload, timeout=45)
+
+    if resp.status_code == 404:
+        models_resp = requests.get(
+            "https://api.groq.com/openai/v1/models", headers=headers, timeout=15
+        )
+        if models_resp.ok:
+            available = [
+                m["id"]
+                for m in models_resp.json().get("data", [])
+                if "llama" in m.get("id", "").lower()
+                and "guard" not in m.get("id", "").lower()
+                and "whisper" not in m.get("id", "").lower()
+            ]
+            if available:
+                payload["model"] = available[0]
+                resp = requests.post(url, headers=headers, json=payload, timeout=45)
+
+    if not resp.ok:
+        raise RuntimeError(f"{resp.status_code} {resp.reason}: {resp.text}")
     return resp.json()["choices"][0]["message"]["content"].strip()
 
 
@@ -193,7 +209,7 @@ def main():
             llama_model = st.text_input("Model Ollama", value="llama3.2")
             groq_key = ""
         else:
-            llama_model = st.text_input("Model Groq", value="llama-3.1-8b-instant")
+            llama_model = st.text_input("Model Groq", value="llama-3.3-70b-versatile")
             if secret_groq_key:
                 groq_key = secret_groq_key
                 st.success("API Key Groq aktif otomatis dari Secrets.")
