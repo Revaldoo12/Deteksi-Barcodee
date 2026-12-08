@@ -9,3 +9,5 @@ matplotlib>=3.7.0
 streamlit>=1.32.0
 requests>=2.31.0
 zxing-cpp>=2.2.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
