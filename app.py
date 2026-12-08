@@ -147,36 +147,58 @@ def ask_llama_ollama(prompt: str, model_name: str, base_url: str) -> str:
     return resp.json().get("response", "").strip()
 
 
+@st.cache_data(ttl=300)
+def fetch_groq_llama_models(api_key: str) -> list[str]:
+    """Fetch active chat-capable Llama models available for the given Groq API key."""
+    if not api_key:
+        return []
+    try:
+        resp = requests.get(
+            "https://api.groq.com/openai/v1/models",
+            headers={"Authorization": f"Bearer {api_key}"},
+            timeout=15,
+        )
+        if not resp.ok:
+            return []
+        excluded = ("guard", "whisper", "tts", "playai", "safeguard")
+        models_list = [
+            m["id"]
+            for m in resp.json().get("data", [])
+            if m.get("active", True)
+            and not any(bad in m.get("id", "").lower() for bad in excluded)
+        ]
+        llama_first = [m for m in models_list if "llama" in m.lower()]
+        others = [m for m in models_list if "llama" not in m.lower()]
+        return llama_first + others
+    except Exception:
+        return []
+
+
 def ask_llama_groq(prompt: str, model_name: str, api_key: str) -> str:
-    """Call Groq OpenAI-compatible API for Llama, with automatic fallback if model is 404."""
+    """Call Groq OpenAI-compatible API for Llama, trying available models on 404."""
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     url = "https://api.groq.com/openai/v1/chat/completions"
-    payload = {
-        "model": model_name,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.3,
-    }
-    resp = requests.post(url, headers=headers, json=payload, timeout=45)
 
-    if resp.status_code == 404:
-        models_resp = requests.get(
-            "https://api.groq.com/openai/v1/models", headers=headers, timeout=15
-        )
-        if models_resp.ok:
-            available = [
-                m["id"]
-                for m in models_resp.json().get("data", [])
-                if "llama" in m.get("id", "").lower()
-                and "guard" not in m.get("id", "").lower()
-                and "whisper" not in m.get("id", "").lower()
-            ]
-            if available:
-                payload["model"] = available[0]
-                resp = requests.post(url, headers=headers, json=payload, timeout=45)
+    candidates = [model_name]
+    for m in fetch_groq_llama_models(api_key):
+        if m not in candidates:
+            candidates.append(m)
 
-    if not resp.ok:
-        raise RuntimeError(f"{resp.status_code} {resp.reason}: {resp.text}")
-    return resp.json()["choices"][0]["message"]["content"].strip()
+    last_resp = None
+    for candidate in candidates:
+        payload = {
+            "model": candidate,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.3,
+        }
+        resp = requests.post(url, headers=headers, json=payload, timeout=45)
+        last_resp = resp
+        if resp.ok:
+            return resp.json()["choices"][0]["message"]["content"].strip()
+        if resp.status_code != 404:
+            break
+
+    raise RuntimeError(f"{last_resp.status_code} {last_resp.reason}: {last_resp.text}")
 
 
 def main():
@@ -209,12 +231,16 @@ def main():
             llama_model = st.text_input("Model Ollama", value="llama3.2")
             groq_key = ""
         else:
-            llama_model = st.text_input("Model Groq", value="llama-3.3-70b-versatile")
             if secret_groq_key:
                 groq_key = secret_groq_key
                 st.success("API Key Groq aktif otomatis dari Secrets.")
             else:
                 groq_key = st.text_input("Groq API Key", type="password")
+            available_models = fetch_groq_llama_models(groq_key)
+            if available_models:
+                llama_model = st.selectbox("Model Groq", available_models)
+            else:
+                llama_model = st.text_input("Model Groq", value="llama-3.3-70b-versatile")
             ollama_url = ""
 
         st.divider()
