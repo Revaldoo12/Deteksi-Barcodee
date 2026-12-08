@@ -216,6 +216,28 @@ def lookup_medicine(df: pd.DataFrame, barcode_str: str) -> dict | None:
     return matches.iloc[0].to_dict()
 
 
+def parse_qr_payload(raw_text: str) -> dict | None:
+    """Parse structured product metadata from a decoded QR code string."""
+    text = raw_text.strip()
+    if not text or (text.isdigit() and len(text) == 13):
+        return None
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    info = {"raw": text, "name": "", "packaging": "", "price": ""}
+    for line in lines:
+        low = line.lower()
+        if low.startswith("name:"):
+            info["name"] = line.split(":", 1)[1].strip()
+        elif low.startswith("pack:") or low.startswith("packaging:"):
+            info["packaging"] = line.split(":", 1)[1].strip()
+        elif low.startswith("price:"):
+            info["price"] = line.split(":", 1)[1].strip()
+    if not info["name"] and len(lines) >= 2 and (lines[0].lower().startswith("id:") or lines[0].lower().startswith("product id:")):
+        info["name"] = lines[1]
+    elif not info["name"]:
+        info["name"] = lines[0]
+    return info
+
+
 def build_llama_prompt(
     cnn_label: str,
     confidence: float,
@@ -469,15 +491,24 @@ def main():
                 st.info("Unggah gambar barcode atau pilih sampel uji di panel kiri untuk memulai.")
             else:
                 pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
-                checksum_ok = is_valid_ean13(barcode_input) if barcode_input.strip() else None
-                med_info = lookup_medicine(df, barcode_input)
+                raw_code = barcode_input.strip()
+                is_ean = raw_code.isdigit() and len(raw_code) == 13
+                checksum_ok = is_valid_ean13(raw_code) if is_ean else None
+                med_info = lookup_medicine(df, raw_code) if is_ean else None
+                qr_info = parse_qr_payload(raw_code)
+
+                product_name = (
+                    med_info["Medicine Name"]
+                    if med_info
+                    else (qr_info["name"] if qr_info and qr_info["name"] else "Tidak terdaftar")
+                )
 
                 history_entry = {
                     "Sumber": input_source_id,
                     "Status": "ASLI" if pred_label == "asli" else "PALSU",
                     "Keyakinan": f"{confidence:.2%}",
-                    "Barcode": barcode_input.strip() or "-",
-                    "Nama Obat": med_info["Medicine Name"] if med_info else "Tidak terdaftar",
+                    "Barcode": raw_code[:32] + ("..." if len(raw_code) > 32 else "") if raw_code else "-",
+                    "Nama Obat": product_name,
                 }
                 if (
                     not st.session_state.scan_history
@@ -511,13 +542,16 @@ def main():
                 m1, m2, m3 = st.columns(3)
                 m1.metric("Probabilitas Asli", f"{prob_map.get('asli', 0.0):.2%}")
                 m2.metric("Probabilitas Palsu", f"{prob_map.get('palsu', 0.0):.2%}")
-                checksum_badge = (
-                    "Belum diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak valid")
-                )
-                m3.metric("Checksum EAN-13", checksum_badge)
+                if qr_info:
+                    m3.metric("Format Kode", "QR Code")
+                else:
+                    checksum_badge = (
+                        "Belum diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak valid")
+                    )
+                    m3.metric("Checksum EAN-13", checksum_badge)
                 st.progress(min(max(confidence, 0.0), 1.0))
 
-                if barcode_input.strip():
+                if raw_code:
                     if med_info:
                         st.markdown(
                             f"""
@@ -542,9 +576,29 @@ def main():
                             """,
                             unsafe_allow_html=True,
                         )
+                    elif qr_info:
+                        st.markdown(
+                            f"""
+                            <div class="med-card">
+                                <div class="med-title">{qr_info['name']}</div>
+                                <div class="med-mfg">Data Terbaca dari QR Code</div>
+                                <div class="med-grid">
+                                    <div>
+                                        <div class="field-label">Kemasan</div>
+                                        <div class="field-value">{qr_info['packaging'] or '-'}</div>
+                                    </div>
+                                    <div>
+                                        <div class="field-label">Harga Tercatat</div>
+                                        <div class="field-value">{qr_info['price'] or '-'}</div>
+                                    </div>
+                                </div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
                     else:
                         st.warning(
-                            f"Nomor barcode `{barcode_input.strip()}` tidak terdaftar di database obat."
+                            f"Nomor barcode `{raw_code}` tidak terdaftar di database obat."
                         )
                 else:
                     st.caption(
@@ -553,7 +607,18 @@ def main():
 
                 st.divider()
                 st.subheader("Analisis Llama")
-                prompt = build_llama_prompt(pred_label, confidence, barcode_input, checksum_ok, med_info)
+                llama_context = med_info or (
+                    {
+                        "Medicine Name": qr_info["name"],
+                        "Composition": "Tercantum di QR Code: " + qr_info["raw"].replace("\n", " | "),
+                        "Uses": "-",
+                        "Side_effects": "-",
+                        "Manufacturer": f"Kemasan: {qr_info['packaging'] or '-'}",
+                    }
+                    if qr_info
+                    else None
+                )
+                prompt = build_llama_prompt(pred_label, confidence, raw_code, checksum_ok, llama_context)
 
                 if st.button("Minta Penjelasan Llama", type="primary", use_container_width=True):
                     with st.spinner("Menghubungi Llama..."):

@@ -1,8 +1,9 @@
-"""Prepare medicine barcode database and generate synthetic 224x224 barcode dataset."""
+"""Prepare medicine barcode database and generate combined 1D Barcode + 2D QR dataset (224x224)."""
 
 import csv
 import os
 import random
+import shutil
 from io import BytesIO
 from pathlib import Path
 
@@ -15,13 +16,16 @@ from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 DATASET_DIR = BASE_DIR / "dataset"
+QR_RAW_DIR = DATA_DIR / "qr_raw" / "pharmacy_product_qr_codes"
 
 RAW_CSV = DATA_DIR / "Medicine_Details.csv"
 DB_CSV = DATA_DIR / "Medicine_Details_with_Barcode.csv"
 
 IMAGE_SIZE = 224
-TOTAL_PER_CLASS = 500
-SPLITS = {"train": 350, "val": 75, "test": 75}
+EAN_PER_CLASS = 500
+QR_PER_CLASS = 500
+SPLITS_EAN = {"train": 350, "val": 75, "test": 75}
+SPLITS_QR = {"train": 350, "val": 75, "test": 75}
 RANDOM_SEED = 42
 
 
@@ -80,8 +84,19 @@ def render_ean13_image(code12_or_13: str) -> Image.Image:
     return canvas
 
 
+def load_qr_image(qr_path: Path) -> Image.Image:
+    """Load a QR image and center it on a crisp 224x224 white canvas."""
+    qr = Image.open(qr_path).convert("RGB")
+    canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (255, 255, 255))
+    target = int(IMAGE_SIZE * 0.86)
+    resized = qr.resize((target, target), Image.Resampling.NEAREST)
+    offset = (IMAGE_SIZE - target) // 2
+    canvas.paste(resized, (offset, offset))
+    return canvas
+
+
 def augment_authentic(img: Image.Image, rng: random.Random) -> Image.Image:
-    """Apply subtle, realistic camera variations without degrading barcode quality."""
+    """Apply subtle, realistic camera variations without degrading code quality."""
     angle = rng.uniform(-3.5, 3.5)
     out = img.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=(255, 255, 255))
     out = ImageEnhance.Brightness(out).enhance(rng.uniform(0.92, 1.06))
@@ -92,7 +107,7 @@ def augment_authentic(img: Image.Image, rng: random.Random) -> Image.Image:
 def apply_counterfeit_defect(
     img: Image.Image, defect_type: str, rng: random.Random, np_rng: np.random.Generator
 ) -> Image.Image:
-    """Simulate counterfeiting or poor reprint defects on a barcode image."""
+    """Simulate counterfeiting or poor reprint defects on a barcode/QR image."""
     out = img.copy()
 
     if defect_type == "blur_low_dpi":
@@ -137,11 +152,14 @@ def apply_counterfeit_defect(
 
 
 def generate_dataset(df: pd.DataFrame) -> None:
-    """Generate 1,000 train/val/test barcode images and metadata.csv."""
+    """Generate 2,000 combined (1,000 EAN-13 + 1,000 QR) train/val/test images."""
     rng = random.Random(RANDOM_SEED)
     np_rng = np.random.default_rng(RANDOM_SEED)
 
-    for split in SPLITS:
+    if DATASET_DIR.exists():
+        shutil.rmtree(DATASET_DIR)
+
+    for split in SPLITS_EAN:
         for label in ("asli", "palsu"):
             (DATASET_DIR / split / label).mkdir(parents=True, exist_ok=True)
 
@@ -153,16 +171,25 @@ def generate_dataset(df: pd.DataFrame) -> None:
         "faded_tampered",
     ]
 
-    sampled_indices = rng.sample(range(len(df)), TOTAL_PER_CLASS * 2)
-    asli_indices = sampled_indices[:TOTAL_PER_CLASS]
-    palsu_indices = sampled_indices[TOTAL_PER_CLASS:]
+    sampled_indices = rng.sample(range(len(df)), EAN_PER_CLASS * 2)
+    asli_indices = sampled_indices[:EAN_PER_CLASS]
+    palsu_indices = sampled_indices[EAN_PER_CLASS:]
+
+    qr_files = sorted(QR_RAW_DIR.glob("*.png"))
+    if len(qr_files) < QR_PER_CLASS * 2:
+        raise RuntimeError(f"Expected at least {QR_PER_CLASS * 2} QR files in {QR_RAW_DIR}, found {len(qr_files)}")
+    sampled_qr = rng.sample(qr_files, QR_PER_CLASS * 2)
+    qr_asli_files = sampled_qr[:QR_PER_CLASS]
+    qr_palsu_files = sampled_qr[QR_PER_CLASS:]
 
     records = []
     asli_pos = 0
     palsu_pos = 0
+    qr_asli_pos = 0
+    qr_palsu_pos = 0
 
-    for split, count in SPLITS.items():
-        for i in range(count):
+    for split in SPLITS_EAN:
+        for i in range(SPLITS_EAN[split]):
             row = df.iloc[asli_indices[asli_pos]]
             asli_pos += 1
             code = str(row["Barcode"])
@@ -174,16 +201,16 @@ def generate_dataset(df: pd.DataFrame) -> None:
                     "filepath": rel_path,
                     "split": split,
                     "label": "asli",
+                    "code_type": "ean13",
                     "barcode": code,
                     "medicine_name": row["Medicine Name"],
                     "defect_type": "none",
                 }
             )
 
-        for i in range(count):
+        for i in range(SPLITS_EAN[split]):
             row = df.iloc[palsu_indices[palsu_pos]]
             palsu_pos += 1
-            # Use unregistered 999-prefix code for half of fake samples
             if i % 2 == 0:
                 fake_body = f"999{rng.randint(100000000, 999999999)}"[:12]
                 code = fake_body + compute_ean13_check_digit(fake_body)
@@ -201,8 +228,46 @@ def generate_dataset(df: pd.DataFrame) -> None:
                     "filepath": rel_path,
                     "split": split,
                     "label": "palsu",
+                    "code_type": "ean13",
                     "barcode": code,
                     "medicine_name": med_name,
+                    "defect_type": defect,
+                }
+            )
+
+        for i in range(SPLITS_QR[split]):
+            qr_path = qr_asli_files[qr_asli_pos]
+            qr_asli_pos += 1
+            img = augment_authentic(load_qr_image(qr_path), rng)
+            rel_path = f"{split}/asli/qr_asli_{split}_{i:03d}.png"
+            img.save(DATASET_DIR / rel_path)
+            records.append(
+                {
+                    "filepath": rel_path,
+                    "split": split,
+                    "label": "asli",
+                    "code_type": "qr",
+                    "barcode": qr_path.stem,
+                    "medicine_name": qr_path.stem,
+                    "defect_type": "none",
+                }
+            )
+
+        for i in range(SPLITS_QR[split]):
+            qr_path = qr_palsu_files[qr_palsu_pos]
+            qr_palsu_pos += 1
+            defect = defect_types[i % len(defect_types)]
+            img = apply_counterfeit_defect(load_qr_image(qr_path), defect, rng, np_rng)
+            rel_path = f"{split}/palsu/qr_palsu_{split}_{i:03d}_{defect}.png"
+            img.save(DATASET_DIR / rel_path)
+            records.append(
+                {
+                    "filepath": rel_path,
+                    "split": split,
+                    "label": "palsu",
+                    "code_type": "qr",
+                    "barcode": qr_path.stem,
+                    "medicine_name": qr_path.stem,
                     "defect_type": defect,
                 }
             )
@@ -210,12 +275,13 @@ def generate_dataset(df: pd.DataFrame) -> None:
     meta_path = DATASET_DIR / "metadata.csv"
     with open(meta_path, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
-            f, fieldnames=["filepath", "split", "label", "barcode", "medicine_name", "defect_type"]
+            f,
+            fieldnames=["filepath", "split", "label", "code_type", "barcode", "medicine_name", "defect_type"],
         )
         writer.writeheader()
         writer.writerows(records)
 
-    print(f"[Dataset] Generated {len(records)} images in {DATASET_DIR}")
+    print(f"[Dataset] Generated {len(records)} images (EAN-13 + QR) in {DATASET_DIR}")
     print(f"[Dataset] Metadata saved to {meta_path}")
 
 
