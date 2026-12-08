@@ -17,16 +17,106 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_CSV = BASE_DIR / "data" / "Medicine_Details_with_Barcode.csv"
 MODEL_PATH = BASE_DIR / "models" / "mobilenetv2_barcode.pth"
 METRICS_PATH = BASE_DIR / "models" / "metrics.json"
+CM_PATH = BASE_DIR / "models" / "confusion_matrix.png"
+HIST_PATH = BASE_DIR / "models" / "training_history.png"
 TEST_DIR = BASE_DIR / "dataset" / "test"
 
 IMAGE_SIZE = 224
 
 
+def inject_custom_css() -> None:
+    """Apply clean medical-AI dashboard styling."""
+    st.markdown(
+        """
+        <style>
+        .block-container {
+            padding-top: 1.6rem;
+            padding-bottom: 2.5rem;
+            max-width: 1180px;
+        }
+        .hero-box {
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            border-radius: 16px;
+            padding: 1.4rem 1.8rem;
+            margin-bottom: 1.4rem;
+            color: #f8fafc;
+        }
+        .hero-title {
+            font-size: 1.85rem;
+            font-weight: 700;
+            margin: 0 0 0.35rem 0;
+            letter-spacing: -0.02em;
+        }
+        .hero-sub {
+            font-size: 0.96rem;
+            color: #cbd5e1;
+            margin: 0 0 0.85rem 0;
+        }
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .pill {
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #7dd3fc;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+        }
+        .status-card-ok {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            border-left: 6px solid #10b981;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.9rem;
+        }
+        .status-card-warn {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.45);
+            border-left: 6px solid #ef4444;
+            border-radius: 12px;
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.9rem;
+        }
+        .status-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+        }
+        .info-card {
+            background: rgba(148, 163, 184, 0.08);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 12px;
+            padding: 1rem 1.15rem;
+            margin-top: 0.6rem;
+        }
+        .info-label {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+            margin-bottom: 0.15rem;
+        }
+        .info-value {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-bottom: 0.65rem;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
 @st.cache_resource
 def load_database() -> pd.DataFrame:
     """Load the medicine reference CSV with EAN-13 barcodes."""
-    df = pd.read_csv(DB_CSV, dtype={"Barcode": str})
-    return df
+    return pd.read_csv(DB_CSV, dtype={"Barcode": str})
 
 
 @st.cache_resource
@@ -201,23 +291,10 @@ def ask_llama_groq(prompt: str, model_name: str, api_key: str) -> str:
     raise RuntimeError(f"{last_resp.status_code} {last_resp.reason}: {last_resp.text}")
 
 
-def main():
-    st.set_page_config(page_title="Deteksi Barcode Obat (CNN + Llama)", layout="wide")
-    st.title("Deteksi Keaslian Barcode Obat")
-    st.caption("Klasifikasi Visual MobileNetV2 + Validasi Database Obat + Analisis Llama")
-
-    if not DB_CSV.exists() or not MODEL_PATH.exists():
-        st.error(
-            "Database atau model belum tersedia. Jalankan `scripts/prepare_data.py` "
-            "dan `scripts/train_model.py` terlebih dahulu."
-        )
-        return
-
-    df = load_database()
-    model, idx_to_class = load_cnn_model()
-
+def render_sidebar(df: pd.DataFrame) -> tuple[str, str, str, str]:
+    """Render sidebar settings and model summary."""
     with st.sidebar:
-        st.header("Pengaturan Llama")
+        st.subheader("Pengaturan Llama AI")
         try:
             secret_groq_key = st.secrets.get("GROQ_API_KEY", "")
         except Exception:
@@ -226,6 +303,7 @@ def main():
 
         default_idx = 1 if secret_groq_key else 0
         llama_backend = st.radio("Backend Llama", ["Ollama (Lokal)", "Groq API"], index=default_idx)
+
         if llama_backend == "Ollama (Lokal)":
             ollama_url = st.text_input("Ollama URL", value="http://localhost:11434")
             llama_model = st.text_input("Model Ollama", value="llama3.2")
@@ -244,101 +322,203 @@ def main():
             ollama_url = ""
 
         st.divider()
+        st.subheader("Ringkasan Sistem")
         if METRICS_PATH.exists():
             metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
             st.metric("Akurasi Test MobileNetV2", f"{metrics['test_accuracy']:.2%}")
+        st.metric("Total Referensi Obat", f"{len(df):,}")
 
-    col_left, col_right = st.columns([1, 1.2])
+    return llama_backend, llama_model, groq_key, ollama_url
 
-    with col_left:
-        st.subheader("1. Input Gambar Barcode")
-        input_mode = st.radio("Sumber gambar", ["Upload Gambar", "Pilih Sampel Test"], horizontal=True)
 
-        selected_image = None
-        auto_barcode = ""
-        input_source_id = "empty"
+def main():
+    st.set_page_config(
+        page_title="Deteksi Barcode Obat (CNN + Llama)",
+        page_icon="💊",
+        layout="wide",
+    )
+    inject_custom_css()
 
-        if input_mode == "Upload Gambar":
-            uploaded = st.file_uploader("Upload foto/gambar barcode (.png, .jpg)", type=["png", "jpg", "jpeg"])
-            if uploaded:
-                selected_image = Image.open(uploaded)
-                input_source_id = f"upload_{uploaded.name}_{uploaded.size}"
-                auto_barcode = decode_barcode_from_image(selected_image)
-        else:
-            sample_cls = st.selectbox("Kelas sampel", ["asli", "palsu"])
-            sample_files = sorted((TEST_DIR / sample_cls).glob("*.png"))
-            if sample_files:
-                chosen = st.selectbox("File sampel", sample_files, format_func=lambda p: p.name)
-                selected_image = Image.open(chosen)
-                input_source_id = f"sample_{chosen.name}"
-                auto_barcode = decode_barcode_from_image(selected_image)
-                if not auto_barcode:
-                    parts = chosen.stem.split("_")
-                    if len(parts) >= 4 and parts[3].isdigit():
-                        auto_barcode = parts[3]
+    st.markdown(
+        """
+        <div class="hero-box">
+            <div class="hero-title">💊 Sistem Deteksi Keaslian Barcode Obat</div>
+            <div class="hero-sub">
+                Verifikasi keaslian barcode kemasan obat secara visual menggunakan <b>CNN MobileNetV2</b>,
+                pencocokan <b>Database EAN-13</b>, dan penjelasan cerdas dari <b>Llama AI</b>.
+            </div>
+            <div class="pill-row">
+                <span class="pill">Computer Vision: MobileNetV2</span>
+                <span class="pill">Decoder: ZXing EAN-13</span>
+                <span class="pill">LLM: Llama</span>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
-        barcode_input = st.text_input(
-            "Nomor Barcode EAN-13 (otomatis terbaca jika jelas, atau ketik manual)",
-            value=auto_barcode,
-            key=f"barcode_{input_source_id}",
-            placeholder="Contoh: 8990001000001",
+    if not DB_CSV.exists() or not MODEL_PATH.exists():
+        st.error(
+            "Database atau model belum tersedia. Jalankan `scripts/prepare_data.py` "
+            "dan `scripts/train_model.py` terlebih dahulu."
         )
+        return
 
-        if selected_image is not None:
-            st.image(selected_image, caption="Gambar Barcode", width=280)
+    df = load_database()
+    model, idx_to_class = load_cnn_model()
+    llama_backend, llama_model, groq_key, ollama_url = render_sidebar(df)
 
-    with col_right:
-        st.subheader("2. Hasil Deteksi & Analisis Llama")
-        if selected_image is None:
-            st.info("Upload gambar barcode atau pilih sampel test di sebelah kiri.")
-            return
+    tab_scan, tab_perf = st.tabs(["🔍 Pemeriksaan Barcode", "📊 Performa Model AI"])
 
-        pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
-        checksum_ok = is_valid_ean13(barcode_input) if barcode_input.strip() else None
-        med_info = lookup_medicine(df, barcode_input)
+    with tab_scan:
+        col_left, col_right = st.columns([1, 1.35], gap="large")
 
-        if pred_label == "asli":
-            st.success(f"Prediksi Visual CNN: **ASLI** (Keyakinan: {confidence:.2%})")
-        else:
-            st.error(f"Prediksi Visual CNN: **PALSU / MENCURIGAKAN** (Keyakinan: {confidence:.2%})")
+        with col_left:
+            st.markdown("#### 1. Input Gambar Barcode")
+            input_mode = st.radio(
+                "Sumber gambar",
+                ["Upload Gambar", "Pilih Sampel Test"],
+                horizontal=True,
+            )
 
-        st.write("Probabilitas:", {k: f"{v:.2%}" for k, v in prob_map.items()})
+            selected_image = None
+            auto_barcode = ""
+            input_source_id = "empty"
 
-        if barcode_input.strip():
-            st.write(f"Nomor Barcode Terbaca: `{barcode_input.strip()}` | Checksum EAN-13: **{'Valid' if checksum_ok else 'Tidak Valid'}**")
-            if med_info:
-                st.info(f"**Produk Terdeteksi:** {med_info['Medicine Name']} — *{med_info['Manufacturer']}*")
-                with st.expander("Detail Obat Terdaftar (Database)", expanded=True):
-                    st.write(f"**Nama Obat:** {med_info['Medicine Name']}")
-                    st.write(f"**Produsen:** {med_info['Manufacturer']}")
-                    st.write(f"**Komposisi:** {med_info['Composition']}")
-                    st.write(f"**Kegunaan:** {med_info['Uses']}")
-                    st.write(f"**Efek Samping:** {med_info['Side_effects']}")
+            if input_mode == "Upload Gambar":
+                uploaded = st.file_uploader(
+                    "Upload foto/gambar barcode (.png, .jpg)",
+                    type=["png", "jpg", "jpeg"],
+                )
+                if uploaded:
+                    selected_image = Image.open(uploaded)
+                    input_source_id = f"upload_{uploaded.name}_{uploaded.size}"
+                    auto_barcode = decode_barcode_from_image(selected_image)
             else:
-                st.warning("Nomor barcode tidak ditemukan dalam database obat terdaftar.")
-        else:
-            st.info("Angka barcode tidak terbaca otomatis (kemungkinan gambar buram/rusak). Kamu bisa mengetik 13 digitnya secara manual di sebelah kiri.")
+                sample_cls = st.selectbox("Pilih kategori sampel", ["asli", "palsu"])
+                sample_files = sorted((TEST_DIR / sample_cls).glob("*.png"))
+                if sample_files:
+                    chosen = st.selectbox("Pilih file sampel", sample_files, format_func=lambda p: p.name)
+                    selected_image = Image.open(chosen)
+                    input_source_id = f"sample_{chosen.name}"
+                    auto_barcode = decode_barcode_from_image(selected_image)
+                    if not auto_barcode:
+                        parts = chosen.stem.split("_")
+                        if len(parts) >= 4 and parts[3].isdigit():
+                            auto_barcode = parts[3]
 
-        st.divider()
-        st.markdown("### Analisis Llama")
-        prompt = build_llama_prompt(pred_label, confidence, barcode_input, checksum_ok, med_info)
+            barcode_input = st.text_input(
+                "Nomor Barcode EAN-13",
+                value=auto_barcode,
+                key=f"barcode_{input_source_id}",
+                placeholder="Terbaca otomatis jika jelas, atau ketik 13 digit...",
+            )
 
-        if st.button("Minta Penjelasan Llama", type="primary"):
-            with st.spinner("Menghubungi Llama..."):
-                try:
-                    if llama_backend == "Ollama (Lokal)":
-                        reply = ask_llama_ollama(prompt, llama_model, ollama_url)
-                    else:
-                        if not groq_key:
-                            st.warning("Masukkan Groq API Key di sidebar terlebih dahulu.")
-                            return
-                        reply = ask_llama_groq(prompt, llama_model, groq_key)
-                    st.markdown(reply)
-                except Exception as exc:
-                    st.warning(
-                        f"Tidak dapat terhubung ke {llama_backend} ({exc}). "
-                        "Pastikan Ollama sudah berjalan (`ollama run llama3.2`) atau API Key Groq valid."
+            if selected_image is not None:
+                st.image(selected_image, caption="Pratinjau Barcode", use_container_width=True)
+
+        with col_right:
+            st.markdown("#### 2. Hasil Deteksi & Analisis Llama")
+            if selected_image is None:
+                st.info("Silakan upload foto barcode atau pilih sampel test di panel kiri untuk memulai deteksi.")
+            else:
+                pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
+                checksum_ok = is_valid_ean13(barcode_input) if barcode_input.strip() else None
+                med_info = lookup_medicine(df, barcode_input)
+
+                if pred_label == "asli":
+                    st.markdown(
+                        f"""
+                        <div class="status-card-ok">
+                            <div class="status-title">✅ Terdeteksi: BARCODE ASLI</div>
+                            <div>Keyakinan visual MobileNetV2: <b>{confidence:.2%}</b></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
                     )
+                else:
+                    st.markdown(
+                        f"""
+                        <div class="status-card-warn">
+                            <div class="status-title">⚠️ Terdeteksi: PALSU / MENCURIGAKAN</div>
+                            <div>Keyakinan visual MobileNetV2: <b>{confidence:.2%}</b></div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+
+                m1, m2, m3 = st.columns(3)
+                m1.metric("Prob. Asli", f"{prob_map.get('asli', 0.0):.2%}")
+                m2.metric("Prob. Palsu", f"{prob_map.get('palsu', 0.0):.2%}")
+                checksum_badge = (
+                    "Belum Diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak Valid")
+                )
+                m3.metric("Checksum EAN-13", checksum_badge)
+                st.progress(min(max(confidence, 0.0), 1.0))
+
+                if barcode_input.strip():
+                    if med_info:
+                        st.markdown(
+                            f"""
+                            <div class="info-card">
+                                <div class="info-label">Nama Produk Terdaftar</div>
+                                <div class="info-value">{med_info['Medicine Name']}</div>
+                                <div class="info-label">Produsen</div>
+                                <div class="info-value">{med_info['Manufacturer']}</div>
+                                <div class="info-label">Komposisi</div>
+                                <div class="info-value">{med_info['Composition']}</div>
+                                <div class="info-label">Kegunaan</div>
+                                <div class="info-value">{med_info['Uses']}</div>
+                                <div class="info-label">Efek Samping</div>
+                                <div class="info-value" style="margin-bottom:0;">{med_info['Side_effects']}</div>
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+                    else:
+                        st.warning(
+                            f"Nomor barcode `{barcode_input.strip()}` tidak ditemukan dalam database obat terdaftar."
+                        )
+                else:
+                    st.info(
+                        "Angka barcode tidak terbaca otomatis (kemungkinan gambar buram/rusak). "
+                        "Kamu tetap dapat mengetik 13 digitnya secara manual di panel kiri."
+                    )
+
+                st.divider()
+                st.markdown("#### 3. Penjelasan Asisten Llama")
+                prompt = build_llama_prompt(pred_label, confidence, barcode_input, checksum_ok, med_info)
+
+                if st.button("✨ Minta Penjelasan Llama", type="primary", use_container_width=True):
+                    with st.spinner("Menganalisis hasil dengan Llama..."):
+                        try:
+                            if llama_backend == "Ollama (Lokal)":
+                                reply = ask_llama_ollama(prompt, llama_model, ollama_url)
+                            else:
+                                if not groq_key:
+                                    st.warning("Masukkan Groq API Key di sidebar terlebih dahulu.")
+                                    st.stop()
+                                reply = ask_llama_groq(prompt, llama_model, groq_key)
+                            st.markdown(reply)
+                        except Exception as exc:
+                            st.warning(
+                                f"Tidak dapat terhubung ke {llama_backend} ({exc}). "
+                                "Pastikan Ollama sudah berjalan atau API Key Groq valid."
+                            )
+
+    with tab_perf:
+        st.markdown("#### Evaluasi Model MobileNetV2 (Dataset Uji)")
+        if METRICS_PATH.exists():
+            metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
+            c1, c2 = st.columns(2)
+            c1.metric("Test Accuracy", f"{metrics['test_accuracy']:.2%}")
+            c2.metric("Test Loss", f"{metrics['test_loss']:.4f}")
+
+        img_col1, img_col2 = st.columns(2)
+        if CM_PATH.exists():
+            img_col1.image(str(CM_PATH), caption="Confusion Matrix (Test Set)", use_container_width=True)
+        if HIST_PATH.exists():
+            img_col2.image(str(HIST_PATH), caption="Kurva Training & Validasi", use_container_width=True)
 
 
 if __name__ == "__main__":
