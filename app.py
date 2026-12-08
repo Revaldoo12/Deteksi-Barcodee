@@ -124,6 +124,9 @@ def inject_custom_css() -> None:
             color: #E2E8F0;
             line-height: 1.45;
         }
+        [data-testid="stHeaderActionElements"] {
+            display: none !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
