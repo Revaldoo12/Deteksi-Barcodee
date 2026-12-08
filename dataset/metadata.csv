@@ -1,0 +1,1001 @@
+filepath,split,label,barcode,medicine_name,defect_type
+train/asli/asli_train_000_8990001104765.png,train,asli,8990001104765,Telmital-CT Tablet,none
+train/asli/asli_train_001_8990001018246.png,train,asli,8990001018246,Erytop Cream,none
+train/asli/asli_train_002_8990001004096.png,train,asli,8990001004096,Atorlip 20 Tablet,none
+train/asli/asli_train_003_8990001045068.png,train,asli,8990001045068,Licab XL Tablet,none
+train/asli/asli_train_004_8990001040124.png,train,asli,8990001040124,Jufate O 1000 mg/20 mg Suspension Sugar Free,none
+train/asli/asli_train_005_8990001036578.png,train,asli,8990001036578,Inapure 5 Tablet,none
+train/asli/asli_train_006_8990001022861.png,train,asli,8990001022861,Eveglow Cream,none
+train/asli/asli_train_007_8990001016792.png,train,asli,8990001016792,Dabipla 150mg Capsule,none
+train/asli/asli_train_008_8990001110872.png,train,asli,8990001110872,Voxidep 25 Tablet,none
+train/asli/asli_train_009_8990001089352.png,train,asli,8990001089352,Solu-Medrol 1gm Injection,none
+train/asli/asli_train_010_8990001014248.png,train,asli,8990001014248,B Bact Ointment,none
+train/asli/asli_train_011_8990001096749.png,train,asli,8990001096749,Tide 10 Tablet,none
+train/asli/asli_train_012_8990001069125.png,train,asli,8990001069125,Ocabile 5 Tablet,none
+train/asli/asli_train_013_8990001005208.png,train,asli,8990001005208,Acrotac 10mg Capsule,none
+train/asli/asli_train_014_8990001004881.png,train,asli,8990001004881,Anin 500mg Injection,none
+train/asli/asli_train_015_8990001015351.png,train,asli,8990001015351,Dresin Mouthwash &amp; Gargle,none
+train/asli/asli_train_016_8990001035823.png,train,asli,8990001035823,Hyaluron 200mg Tablet,none
+train/asli/asli_train_017_8990001038114.png,train,asli,8990001038114,IT Mac 400mg Tablet SR,none
+train/asli/asli_train_018_8990001082797.png,train,asli,8990001082797,Ramitorva   Capsule,none
+train/asli/asli_train_019_8990001098637.png,train,asli,8990001098637,Tiova Rotacap,none
+train/asli/asli_train_020_8990001004348.png,train,asli,8990001004348,Ascovent -SR Tablet,none
+train/asli/asli_train_021_8990001091959.png,train,asli,8990001091959,Sebifin Cream,none
+train/asli/asli_train_022_8990001032570.png,train,asli,8990001032570,Greatcef CV Tablet,none
+train/asli/asli_train_023_8990001117314.png,train,asli,8990001117314,Zifi 50 Readymix Suspension,none
+train/asli/asli_train_024_8990001106479.png,train,asli,8990001106479,Tincher-OZ Ointment,none
+train/asli/asli_train_025_8990001114900.png,train,asli,8990001114900,Zocon 1% Dusting Powder,none
+train/asli/asli_train_026_8990001089284.png,train,asli,8990001089284,Strocit 500 Tablet,none
+train/asli/asli_train_027_8990001068739.png,train,asli,8990001068739,Obimet SR Tablet,none
+train/asli/asli_train_028_8990001036110.png,train,asli,8990001036110,Hexab Emulsion,none
+train/asli/asli_train_029_8990001073597.png,train,asli,8990001073597,PAN 40 Tablet,none
+train/asli/asli_train_030_8990001096541.png,train,asli,8990001096541,Telma-AM H 40 Tablet,none
+train/asli/asli_train_031_8990001045570.png,train,asli,8990001045570,Lafaxid 10 Tablet,none
+train/asli/asli_train_032_8990001001064.png,train,asli,8990001001064,Alerid-D Tablet,none
+train/asli/asli_train_033_8990001026159.png,train,asli,8990001026159,Finap Tablet,none
+train/asli/asli_train_034_8990001114382.png,train,asli,8990001114382,Zanocin 200 Tablet,none
+train/asli/asli_train_035_8990001069248.png,train,asli,8990001069248,Oflomac Oral Solution,none
+train/asli/asli_train_036_8990001055746.png,train,asli,8990001055746,Mupimet Ointment,none
+train/asli/asli_train_037_8990001045525.png,train,asli,8990001045525,Loprin 75 Tablet,none
+train/asli/asli_train_038_8990001025473.png,train,asli,8990001025473,Formonide Forte Respicap,none
+train/asli/asli_train_039_8990001035274.png,train,asli,8990001035274,Hepagard  Granules,none
+train/asli/asli_train_040_8990001055142.png,train,asli,8990001055142,Montair Plus Tablet,none
+train/asli/asli_train_041_8990001016747.png,train,asli,8990001016747,Disogel Suspension Pineapple Sugar Free,none
+train/asli/asli_train_042_8990001015191.png,train,asli,8990001015191,Depakote 250 Tablet,none
+train/asli/asli_train_043_8990001062249.png,train,asli,8990001062249,Nebistar 5 Tablet,none
+train/asli/asli_train_044_8990001015849.png,train,asli,8990001015849,Duomate Forte Transcaps,none
+train/asli/asli_train_045_8990001058815.png,train,asli,8990001058815,Mibeta 20mg Tablet,none
+train/asli/asli_train_046_8990001056354.png,train,asli,8990001056354,Melboost 5mg Solution,none
+train/asli/asli_train_047_8990001098910.png,train,asli,8990001098910,Toff DC Tablet,none
+train/asli/asli_train_048_8990001043330.png,train,asli,8990001043330,Lactihep Syrup,none
+train/asli/asli_train_049_8990001007110.png,train,asli,8990001007110,Aplevant 0.75mg Pre-filled Pen,none
+train/asli/asli_train_050_8990001075270.png,train,asli,8990001075270,Pregalin X SR 75 Tablet,none
+train/asli/asli_train_051_8990001087853.png,train,asli,8990001087853,Rejumet 1000 Tablet SR,none
+train/asli/asli_train_052_8990001020454.png,train,asli,8990001020454,Etos 60 Tablet,none
+train/asli/asli_train_053_8990001062010.png,train,asli,8990001062010,Nifty-SR Tablet,none
+train/asli/asli_train_054_8990001012916.png,train,asli,8990001012916,Brimodin Eye Drop,none
+train/asli/asli_train_055_8990001090440.png,train,asli,8990001090440,Synriam 150/750mg Tablet,none
+train/asli/asli_train_056_8990001048038.png,train,asli,8990001048038,Lornoxi P Tablet,none
+train/asli/asli_train_057_8990001102990.png,train,asli,8990001102990,Topex-DX Cough Syrup,none
+train/asli/asli_train_058_8990001101337.png,train,asli,8990001101337,Teneblu-M Tablet PR,none
+train/asli/asli_train_059_8990001059256.png,train,asli,8990001059256,Montemac Plus Tablet,none
+train/asli/asli_train_060_8990001094592.png,train,asli,8990001094592,Sertin 50 Tablet,none
+train/asli/asli_train_061_8990001031504.png,train,asli,8990001031504,Gestone Injection,none
+train/asli/asli_train_062_8990001115433.png,train,asli,8990001115433,Zocon Eye Drop,none
+train/asli/asli_train_063_8990001011391.png,train,asli,8990001011391,Arthocerin-DG Tablet,none
+train/asli/asli_train_064_8990001007509.png,train,asli,8990001007509,Amluck Cream,none
+train/asli/asli_train_065_8990001108343.png,train,asli,8990001108343,Vigamox Ophthalmic Solution,none
+train/asli/asli_train_066_8990001037339.png,train,asli,8990001037339,Izra- D40 Capsule SR,none
+train/asli/asli_train_067_8990001047413.png,train,asli,8990001047413,Lincotus EX  Syrup,none
+train/asli/asli_train_068_8990001013074.png,train,asli,8990001013074,Bravia-DSR Capsule,none
+train/asli/asli_train_069_8990001038145.png,train,asli,8990001038145,Imidil Dusting Powder,none
+train/asli/asli_train_070_8990001016549.png,train,asli,8990001016549,Derisone L Forte Respicap,none
+train/asli/asli_train_071_8990001062270.png,train,asli,8990001062270,Nocold Tablet,none
+train/asli/asli_train_072_8990001045549.png,train,asli,8990001045549,Lizomac DS Dry Syrup,none
+train/asli/asli_train_073_8990001074280.png,train,asli,8990001074280,Paxidep CR 12.5 Tablet,none
+train/asli/asli_train_074_8990001104154.png,train,asli,8990001104154,Tufderm Cream,none
+train/asli/asli_train_075_8990001059775.png,train,asli,8990001059775,Melboost 2mg Solution,none
+train/asli/asli_train_076_8990001026647.png,train,asli,8990001026647,Fungotek Cream,none
+train/asli/asli_train_077_8990001060658.png,train,asli,8990001060658,MSN Mirabig-S 50 Combikit,none
+train/asli/asli_train_078_8990001058204.png,train,asli,8990001058204,Morr 12.5% Solution,none
+train/asli/asli_train_079_8990001034321.png,train,asli,8990001034321,Hepbest Tablet,none
+train/asli/asli_train_080_8990001109807.png,train,asli,8990001109807,Vogli-Rapid 0.3/1.0 Tablet,none
+train/asli/asli_train_081_8990001043743.png,train,asli,8990001043743,Laxitol Syrup,none
+train/asli/asli_train_082_8990001114986.png,train,asli,8990001114986,Zosert 25 Tablet,none
+train/asli/asli_train_083_8990001111992.png,train,asli,8990001111992,Vintel-CT Tablet,none
+train/asli/asli_train_084_8990001106172.png,train,asli,8990001106172,Telkonol 80H Tablet,none
+train/asli/asli_train_085_8990001011698.png,train,asli,8990001011698,Bactrim DS Tablet,none
+train/asli/asli_train_086_8990001099801.png,train,asli,8990001099801,Telkonol AM 40mg/5mg Tablet,none
+train/asli/asli_train_087_8990001104031.png,train,asli,8990001104031,Thycad 50mg Capsule,none
+train/asli/asli_train_088_8990001028030.png,train,asli,8990001028030,Gabagesic Gel,none
+train/asli/asli_train_089_8990001087518.png,train,asli,8990001087518,Rancil 20 Tablet,none
+train/asli/asli_train_090_8990001040100.png,train,asli,8990001040100,Jifon 200 Tablet,none
+train/asli/asli_train_091_8990001026777.png,train,asli,8990001026777,Fusirose 2% Cream,none
+train/asli/asli_train_092_8990001075737.png,train,asli,8990001075737,Propysalic  NF Lotion,none
+train/asli/asli_train_093_8990001062164.png,train,asli,8990001062164,Nervite Plus Tablet,none
+train/asli/asli_train_094_8990001044221.png,train,asli,8990001044221,Levosiz Tablet,none
+train/asli/asli_train_095_8990001104857.png,train,asli,8990001104857,Timolen 0.5% Eye Drop,none
+train/asli/asli_train_096_8990001112746.png,train,asli,8990001112746,Walaphage-G-1 Tablet PR,none
+train/asli/asli_train_097_8990001091256.png,train,asli,8990001091256,Seriva Cream,none
+train/asli/asli_train_098_8990001035984.png,train,asli,8990001035984,Halofast S Ointment,none
+train/asli/asli_train_099_8990001112166.png,train,asli,8990001112166,Valepsy 500 Tablet,none
+train/asli/asli_train_100_8990001053131.png,train,asli,8990001053131,Mupimet Ointment,none
+train/asli/asli_train_101_8990001009169.png,train,asli,8990001009169,Acnovate-Trio Gel,none
+train/asli/asli_train_102_8990001037520.png,train,asli,8990001037520,Insuman Comb 25 Injection,none
+train/asli/asli_train_103_8990001005253.png,train,asli,8990001005253,Axcer  60mg Tablet,none
+train/asli/asli_train_104_8990001051687.png,train,asli,8990001051687,Moxigram Eye Drop,none
+train/asli/asli_train_105_8990001065721.png,train,asli,8990001065721,Naltrawave Tablet,none
+train/asli/asli_train_106_8990001043866.png,train,asli,8990001043866,Latoprost RT BKC Free Eye Drop,none
+train/asli/asli_train_107_8990001010844.png,train,asli,8990001010844,Acneclin Gel,none
+train/asli/asli_train_108_8990001034567.png,train,asli,8990001034567,Halox Lotion,none
+train/asli/asli_train_109_8990001092925.png,train,asli,8990001092925,Soltus 100 Tablet,none
+train/asli/asli_train_110_8990001117628.png,train,asli,8990001117628,Ziglim 1 Tablet,none
+train/asli/asli_train_111_8990001051557.png,train,asli,8990001051557,Meloset Tablet,none
+train/asli/asli_train_112_8990001034833.png,train,asli,8990001034833,Herperax 400 Tablet,none
+train/asli/asli_train_113_8990001107384.png,train,asli,8990001107384,Urinif 100mg Tablet SR,none
+train/asli/asli_train_114_8990001081790.png,train,asli,8990001081790,Refresh Tears Eye Drop,none
+train/asli/asli_train_115_8990001064823.png,train,asli,8990001064823,Nervotop Tablet SR,none
+train/asli/asli_train_116_8990001105328.png,train,asli,8990001105328,Tenolol-AM 50 Tablet,none
+train/asli/asli_train_117_8990001075171.png,train,asli,8990001075171,Perinorm-CD Capsule CR,none
+train/asli/asli_train_118_8990001023400.png,train,asli,8990001023400,Eleftha 150mg Injection,none
+train/asli/asli_train_119_8990001043392.png,train,asli,8990001043392,Lomela Cream,none
+train/asli/asli_train_120_8990001022878.png,train,asli,8990001022878,Edinase  Tablet,none
+train/asli/asli_train_121_8990001040407.png,train,asli,8990001040407,Keto-AZ Lotion,none
+train/asli/asli_train_122_8990001091973.png,train,asli,8990001091973,Serenace Liquid,none
+train/asli/asli_train_123_8990001088300.png,train,asli,8990001088300,Rosta 10 Tablet,none
+train/asli/asli_train_124_8990001043040.png,train,asli,8990001043040,Lulimac Cream,none
+train/asli/asli_train_125_8990001095773.png,train,asli,8990001095773,Sertavin Cream,none
+train/asli/asli_train_126_8990001070190.png,train,asli,8990001070190,Optithrocin Eye Ointment,none
+train/asli/asli_train_127_8990001095605.png,train,asli,8990001095605,Salizer Lotion,none
+train/asli/asli_train_128_8990001065431.png,train,asli,8990001065431,Nulong-Trio 40 Tablet,none
+train/asli/asli_train_129_8990001059300.png,train,asli,8990001059300,Mytiflam Tablet,none
+train/asli/asli_train_130_8990001035939.png,train,asli,8990001035939,Halobet Cream,none
+train/asli/asli_train_131_8990001022663.png,train,asli,8990001022663,Entacom Plus 150 Tablet,none
+train/asli/asli_train_132_8990001083480.png,train,asli,8990001083480,Ranidom-O Tablet,none
+train/asli/asli_train_133_8990001080854.png,train,asli,8990001080854,Pyricool 650mg Tablet,none
+train/asli/asli_train_134_8990001014897.png,train,asli,8990001014897,Dicaris  Adults Tablet,none
+train/asli/asli_train_135_8990001007714.png,train,asli,8990001007714,Apxenta 30mg Tablet,none
+train/asli/asli_train_136_8990001017966.png,train,asli,8990001017966,Eprisan D SR Capsule,none
+train/asli/asli_train_137_8990001025046.png,train,asli,8990001025046,Folisurge 150 Injection,none
+train/asli/asli_train_138_8990001102808.png,train,asli,8990001102808,Telminorm AM 40/5 Tablet,none
+train/asli/asli_train_139_8990001026210.png,train,asli,8990001026210,Fusiron Cream,none
+train/asli/asli_train_140_8990001111497.png,train,asli,8990001111497,Vidinorm Ophthalmic Solution,none
+train/asli/asli_train_141_8990001069163.png,train,asli,8990001069163,Olmezest H 40 Tablet,none
+train/asli/asli_train_142_8990001097715.png,train,asli,8990001097715,Telekast A Tablet PR,none
+train/asli/asli_train_143_8990001010400.png,train,asli,8990001010400,Altapan-DSR Capsule,none
+train/asli/asli_train_144_8990001063048.png,train,asli,8990001063048,Nureeto-MR 4 Tablet,none
+train/asli/asli_train_145_8990001062522.png,train,asli,8990001062522,New Ivermectol 12 Tablet,none
+train/asli/asli_train_146_8990001097630.png,train,asli,8990001097630,Tazloc-H Tablet,none
+train/asli/asli_train_147_8990001076680.png,train,asli,8990001076680,P 500 Suspension,none
+train/asli/asli_train_148_8990001086696.png,train,asli,8990001086696,Rekool 40-L Tablet SR,none
+train/asli/asli_train_149_8990001041190.png,train,asli,8990001041190,Kansel-B Cream,none
+train/asli/asli_train_150_8990001090648.png,train,asli,8990001090648,Syntran Capsule,none
+train/asli/asli_train_151_8990001001880.png,train,asli,8990001001880,Azulix 1 MF Tablet PR,none
+train/asli/asli_train_152_8990001111459.png,train,asli,8990001111459,Vozuca-M 0.3 Activ Tablet SR,none
+train/asli/asli_train_153_8990001118083.png,train,asli,8990001118083,Zaporil 100mg Tablet,none
+train/asli/asli_train_154_8990001018765.png,train,asli,8990001018765,Euthyrox 50 Tablet,none
+train/asli/asli_train_155_8990001111695.png,train,asli,8990001111695,Venphylin Plus Syrup,none
+train/asli/asli_train_156_8990001087976.png,train,asli,8990001087976,Risnia MD 2 Tablet,none
+train/asli/asli_train_157_8990001043712.png,train,asli,8990001043712,Levoflox 500 Infusion,none
+train/asli/asli_train_158_8990001105014.png,train,asli,8990001105014,Telmiprime 40mg Tablet,none
+train/asli/asli_train_159_8990001055739.png,train,asli,8990001055739,Mintop Yuva Solution,none
+train/asli/asli_train_160_8990001018277.png,train,asli,8990001018277,Ebility Tablet,none
+train/asli/asli_train_161_8990001048083.png,train,asli,8990001048083,Luligee Cream,none
+train/asli/asli_train_162_8990001071234.png,train,asli,8990001071234,Orlean 60 Capsule,none
+train/asli/asli_train_163_8990001025916.png,train,asli,8990001025916,Flugesic SR Tablet,none
+train/asli/asli_train_164_8990001074334.png,train,asli,8990001074334,Pacimol Active Tablet,none
+train/asli/asli_train_165_8990001000531.png,train,asli,8990001000531,Adaferin Gel,none
+train/asli/asli_train_166_8990001117918.png,train,asli,8990001117918,Zeemont 5mg/10mg Tablet,none
+train/asli/asli_train_167_8990001043156.png,train,asli,8990001043156,Laveta M  Syrup,none
+train/asli/asli_train_168_8990001082018.png,train,asli,8990001082018,Reheptin Tablet,none
+train/asli/asli_train_169_8990001029273.png,train,asli,8990001029273,Geftinat 250mg Tablet,none
+train/asli/asli_train_170_8990001083176.png,train,asli,8990001083176,Reeshape Capsule,none
+train/asli/asli_train_171_8990001017430.png,train,asli,8990001017430,Exelon Patch 15,none
+train/asli/asli_train_172_8990001102440.png,train,asli,8990001102440,Telmed 20 Tablet,none
+train/asli/asli_train_173_8990001048892.png,train,asli,8990001048892,Levolin Plus Syrup Pineapple &amp; Black currant,none
+train/asli/asli_train_174_8990001104680.png,train,asli,8990001104680,Temsan 80 CT Tablet,none
+train/asli/asli_train_175_8990001099771.png,train,asli,8990001099771,Tonact EZ Tablet,none
+train/asli/asli_train_176_8990001032587.png,train,asli,8990001032587,Galbact Ointment,none
+train/asli/asli_train_177_8990001061266.png,train,asli,8990001061266,Norflox 400 Tablet,none
+train/asli/asli_train_178_8990001026463.png,train,asli,8990001026463,Febuday 80 Tablet,none
+train/asli/asli_train_179_8990001088379.png,train,asli,8990001088379,Relysal Ointment,none
+train/asli/asli_train_180_8990001086894.png,train,asli,8990001086894,Rosuless 5 Tablet,none
+train/asli/asli_train_181_8990001000098.png,train,asli,8990001000098,Atarax 25mg Tablet,none
+train/asli/asli_train_182_8990001098132.png,train,asli,8990001098132,Tacroz Forte Ointment,none
+train/asli/asli_train_183_8990001053100.png,train,asli,8990001053100,Metatop Nasal Spray,none
+train/asli/asli_train_184_8990001080052.png,train,asli,8990001080052,Polyclav 250mg/125mg Tablet,none
+train/asli/asli_train_185_8990001003198.png,train,asli,8990001003198,Aceclo SR Tablet,none
+train/asli/asli_train_186_8990001018321.png,train,asli,8990001018321,Endoreg Tablet,none
+train/asli/asli_train_187_8990001059478.png,train,asli,8990001059478,Minotas 45mg Tablet ER,none
+train/asli/asli_train_188_8990001050383.png,train,asli,8990001050383,L-Sys Topical Solution,none
+train/asli/asli_train_189_8990001039234.png,train,asli,8990001039234,Instigo-D Tablet,none
+train/asli/asli_train_190_8990001009497.png,train,asli,8990001009497,Amlopin 10 Tablet,none
+train/asli/asli_train_191_8990001039463.png,train,asli,8990001039463,Ibgliptin 20 Tablet,none
+train/asli/asli_train_192_8990001092956.png,train,asli,8990001092956,Senseit Gel,none
+train/asli/asli_train_193_8990001012909.png,train,asli,8990001012909,Budesal 1mg Respule 2ml,none
+train/asli/asli_train_194_8990001014033.png,train,asli,8990001014033,Bisoder 5mg Tablet,none
+train/asli/asli_train_195_8990001079629.png,train,asli,8990001079629,Pariwave CR 12.5 Tablet,none
+train/asli/asli_train_196_8990001011339.png,train,asli,8990001011339,Asenapt 10 Sublingual tablet,none
+train/asli/asli_train_197_8990001087273.png,train,asli,8990001087273,Rosukem 20 Tablet,none
+train/asli/asli_train_198_8990001020607.png,train,asli,8990001020607,Ethasyl T 500 mg/250 mg Tablet,none
+train/asli/asli_train_199_8990001021031.png,train,asli,8990001021031,Exizol Shampoo,none
+train/asli/asli_train_200_8990001108091.png,train,asli,8990001108091,Uterone SR 300 Tablet,none
+train/asli/asli_train_201_8990001077878.png,train,asli,8990001077878,Persol Plus Gel,none
+train/asli/asli_train_202_8990001090075.png,train,asli,8990001090075,Sotret NF 16mg Capsule,none
+train/asli/asli_train_203_8990001027057.png,train,asli,8990001027057,Flucos Dusting Powder,none
+train/asli/asli_train_204_8990001043422.png,train,asli,8990001043422,Lupi-HMG 150 Injection,none
+train/asli/asli_train_205_8990001086450.png,train,asli,8990001086450,Rifarex 400mg Tablet,none
+train/asli/asli_train_206_8990001099382.png,train,asli,8990001099382,Tenepla Tablet,none
+train/asli/asli_train_207_8990001069323.png,train,asli,8990001069323,Ocid QRS 20 Tablet,none
+train/asli/asli_train_208_8990001034703.png,train,asli,8990001034703,Hyal Oral Tablet,none
+train/asli/asli_train_209_8990001088355.png,train,asli,8990001088355,Ramistar-A 2.5 Tablet,none
+train/asli/asli_train_210_8990001113026.png,train,asli,8990001113026,Xbira 250mg Tablet,none
+train/asli/asli_train_211_8990001032952.png,train,asli,8990001032952,Glez 2.5mg Tablet,none
+train/asli/asli_train_212_8990001116805.png,train,asli,8990001116805,Zofix 200 Tablet,none
+train/asli/asli_train_213_8990001051076.png,train,asli,8990001051076,Mosi Eye Drop,none
+train/asli/asli_train_214_8990001065370.png,train,asli,8990001065370,Nova M 75 Capsule,none
+train/asli/asli_train_215_8990001110049.png,train,asli,8990001110049,Varivax Vaccine,none
+train/asli/asli_train_216_8990001061181.png,train,asli,8990001061181,Mesoketz Cream,none
+train/asli/asli_train_217_8990001071777.png,train,asli,8990001071777,Olmin 20-H Tablet,none
+train/asli/asli_train_218_8990001084791.png,train,asli,8990001084791,Rockbon PTH Pen,none
+train/asli/asli_train_219_8990001073979.png,train,asli,8990001073979,Prazopress XL 5 Tablet,none
+train/asli/asli_train_220_8990001019823.png,train,asli,8990001019823,Etosaid 90 Tablet,none
+train/asli/asli_train_221_8990001040612.png,train,asli,8990001040612,Kenz Soap,none
+train/asli/asli_train_222_8990001036813.png,train,asli,8990001036813,Instaflex P Tablet SR,none
+train/asli/asli_train_223_8990001010493.png,train,asli,8990001010493,Arvast 15 Tablet,none
+train/asli/asli_train_224_8990001055395.png,train,asli,8990001055395,Momoz Cream,none
+train/asli/asli_train_225_8990001003440.png,train,asli,8990001003440,Acnovate Gel,none
+train/asli/asli_train_226_8990001096381.png,train,asli,8990001096381,Temoside 250 Capsule,none
+train/asli/asli_train_227_8990001090754.png,train,asli,8990001090754,Siphene 100 Tablet,none
+train/asli/asli_train_228_8990001037704.png,train,asli,8990001037704,Isotroin 30 Capsule,none
+train/asli/asli_train_229_8990001096411.png,train,asli,8990001096411,Topaz 25 Tablet,none
+train/asli/asli_train_230_8990001036080.png,train,asli,8990001036080,Hicool PF Eye Gel,none
+train/asli/asli_train_231_8990001001170.png,train,asli,8990001001170,AF 150 Tablet DT,none
+train/asli/asli_train_232_8990001011636.png,train,asli,8990001011636,Bilypsa Tablet,none
+train/asli/asli_train_233_8990001115976.png,train,asli,8990001115976,Zenflox 400 Tablet,none
+train/asli/asli_train_234_8990001103393.png,train,asli,8990001103393,Triluma RD Cream,none
+train/asli/asli_train_235_8990001009640.png,train,asli,8990001009640,Actiblok IPR 25 Tablet,none
+train/asli/asli_train_236_8990001037506.png,train,asli,8990001037506,Insuman Comb 25 Injection,none
+train/asli/asli_train_237_8990001011049.png,train,asli,8990001011049,Acnetreat 0.05% Cream,none
+train/asli/asli_train_238_8990001005147.png,train,asli,8990001005147,Advanced LCF Kid Expectorant,none
+train/asli/asli_train_239_8990001054138.png,train,asli,8990001054138,Maxiliv Injection,none
+train/asli/asli_train_240_8990001011605.png,train,asli,8990001011605,Bandy-Plus Chewable Tablet,none
+train/asli/asli_train_241_8990001084234.png,train,asli,8990001084234,Rabifast-DSR Capsule,none
+train/asli/asli_train_242_8990001038992.png,train,asli,8990001038992,Ibitret 10mg Soft Gelatin Capsule,none
+train/asli/asli_train_243_8990001045624.png,train,asli,8990001045624,Leucorin Tablet,none
+train/asli/asli_train_244_8990001109609.png,train,asli,8990001109609,Vintor 4000 Injection,none
+train/asli/asli_train_245_8990001079537.png,train,asli,8990001079537,Pinodin-TX Plus Tablet,none
+train/asli/asli_train_246_8990001035106.png,train,asli,8990001035106,Hizet 10mg Tablet,none
+train/asli/asli_train_247_8990001088348.png,train,asli,8990001088348,Ranozest 500 SR Tablet,none
+train/asli/asli_train_248_8990001021673.png,train,asli,8990001021673,Enliva 20mg/75mg Capsule SR,none
+train/asli/asli_train_249_8990001093557.png,train,asli,8990001093557,Selzic 300 Tablet,none
+train/asli/asli_train_250_8990001094400.png,train,asli,8990001094400,Sunheal Pure Cream,none
+train/asli/asli_train_251_8990001077441.png,train,asli,8990001077441,Pentasa 1gm Suppository,none
+train/asli/asli_train_252_8990001039814.png,train,asli,8990001039814,Joincerin M  Tablet,none
+train/asli/asli_train_253_8990001077496.png,train,asli,8990001077496,Panzynorm-N Tablet,none
+train/asli/asli_train_254_8990001066698.png,train,asli,8990001066698,Nimtech 100mg Tablet,none
+train/asli/asli_train_255_8990001031191.png,train,asli,8990001031191,Gestofit 400mg SR Tablet,none
+train/asli/asli_train_256_8990001015450.png,train,asli,8990001015450,DO RE ME 25mg Tablet,none
+train/asli/asli_train_257_8990001015887.png,train,asli,8990001015887,Derinide-AQ Nasal Spray,none
+train/asli/asli_train_258_8990001107964.png,train,asli,8990001107964,Ursocad 150 Tablet,none
+train/asli/asli_train_259_8990001070626.png,train,asli,8990001070626,Olvance 20 Tablet,none
+train/asli/asli_train_260_8990001058044.png,train,asli,8990001058044,Mycoclin Cream,none
+train/asli/asli_train_261_8990001069392.png,train,asli,8990001069392,Olmesar H 40 Tablet,none
+train/asli/asli_train_262_8990001067350.png,train,asli,8990001067350,Nexavar 200mg Tablet,none
+train/asli/asli_train_263_8990001076512.png,train,asli,8990001076512,Phexin 250mg Redisyp Banana,none
+train/asli/asli_train_264_8990001008872.png,train,asli,8990001008872,Azulix MV 1mg/500mg/0.3mg Tablet SR,none
+train/asli/asli_train_265_8990001110322.png,train,asli,8990001110322,Vysov-M 500mg/50mg Tablet,none
+train/asli/asli_train_266_8990001107063.png,train,asli,8990001107063,Urikind-K Solution,none
+train/asli/asli_train_267_8990001105878.png,train,asli,8990001105878,Timanol 0.5% Eye Drop,none
+train/asli/asli_train_268_8990001016129.png,train,asli,8990001016129,Dobact-Core Capsule,none
+train/asli/asli_train_269_8990001009930.png,train,asli,8990001009930,Adilan 10 Tablet,none
+train/asli/asli_train_270_8990001065967.png,train,asli,8990001065967,Newtel 20 Tablet,none
+train/asli/asli_train_271_8990001055593.png,train,asli,8990001055593,Mirabig 50mg Tablet ER,none
+train/asli/asli_train_272_8990001017904.png,train,asli,8990001017904,Eyemist Forte Eye Drop,none
+train/asli/asli_train_273_8990001040735.png,train,asli,8990001040735,KZ-XL Cream,none
+train/asli/asli_train_274_8990001031399.png,train,asli,8990001031399,Gepride M 0.5 Tablet PR,none
+train/asli/asli_train_275_8990001031160.png,train,asli,8990001031160,Gluconorm-VG 2 Forte Tablet SR,none
+train/asli/asli_train_276_8990001087860.png,train,asli,8990001087860,Raciper-L Capsule PR,none
+train/asli/asli_train_277_8990001073504.png,train,asli,8990001073504,Onenac SP 100mg/325mg/10mg Tablet,none
+train/asli/asli_train_278_8990001022960.png,train,asli,8990001022960,Epineuron Tablet,none
+train/asli/asli_train_279_8990001030064.png,train,asli,8990001030064,Genxvast F Tablet,none
+train/asli/asli_train_280_8990001045631.png,train,asli,8990001045631,Lotel Eye Ointment,none
+train/asli/asli_train_281_8990001075799.png,train,asli,8990001075799,Phoscut 400 Tablet,none
+train/asli/asli_train_282_8990001040926.png,train,asli,8990001040926,Ketoflam T 4 Tablet,none
+train/asli/asli_train_283_8990001012350.png,train,asli,8990001012350,Bromhexine Hydrochloride 8mg Tablet,none
+train/asli/asli_train_284_8990001072606.png,train,asli,8990001072606,Onglyza 2.5mg Tablet,none
+train/asli/asli_train_285_8990001090167.png,train,asli,8990001090167,Sucral MU Ointment,none
+train/asli/asli_train_286_8990001016044.png,train,asli,8990001016044,Divalrate 500mg Tablet ER,none
+train/asli/asli_train_287_8990001008285.png,train,asli,8990001008285,Aziwin 500 Tablet,none
+train/asli/asli_train_288_8990001106844.png,train,asli,8990001106844,Tablura 40 Tablet,none
+train/asli/asli_train_289_8990001088560.png,train,asli,8990001088560,Ronycuf S Syrup,none
+train/asli/asli_train_290_8990001002412.png,train,asli,8990001002412,Acular LS Ophthalmic Solution,none
+train/asli/asli_train_291_8990001015283.png,train,asli,8990001015283,Diclowin Plus PR Tablet,none
+train/asli/asli_train_292_8990001038725.png,train,asli,8990001038725,Ishape 120mg Capsule,none
+train/asli/asli_train_293_8990001027248.png,train,asli,8990001027248,Funzi-IT Dusting Powder,none
+train/asli/asli_train_294_8990001066582.png,train,asli,8990001066582,Nodon H Tablet,none
+train/asli/asli_train_295_8990001079568.png,train,asli,8990001079568,Poliovac PFS Vaccine,none
+train/asli/asli_train_296_8990001078868.png,train,asli,8990001078868,Pregalin Forte Capsule,none
+train/asli/asli_train_297_8990001035021.png,train,asli,8990001035021,Hyde Cream,none
+train/asli/asli_train_298_8990001065707.png,train,asli,8990001065707,Novomix 50 Suspension for Injection 100IU/ml,none
+train/asli/asli_train_299_8990001009602.png,train,asli,8990001009602,Asprito 15 Tablet,none
+train/asli/asli_train_300_8990001026975.png,train,asli,8990001026975,Fritolev 750 Tablet,none
+train/asli/asli_train_301_8990001062096.png,train,asli,8990001062096,Noworm Chewable Tablet,none
+train/asli/asli_train_302_8990001000357.png,train,asli,8990001000357,Arachitol 6L Injection,none
+train/asli/asli_train_303_8990001063963.png,train,asli,8990001063963,Nazomac-M Nasal Spray,none
+train/asli/asli_train_304_8990001043453.png,train,asli,8990001043453,Lysatone Plus Syrup Sugar Free,none
+train/asli/asli_train_305_8990001074549.png,train,asli,8990001074549,Piclin Oral Solution,none
+train/asli/asli_train_306_8990001046737.png,train,asli,8990001046737,L-Hist Mont Syrup,none
+train/asli/asli_train_307_8990001069309.png,train,asli,8990001069309,Otodac-DX Ear Drop,none
+train/asli/asli_train_308_8990001114122.png,train,asli,8990001114122,Yamini LS Kit,none
+train/asli/asli_train_309_8990001091058.png,train,asli,8990001091058,Suthin Gold Eye Drop,none
+train/asli/asli_train_310_8990001108442.png,train,asli,8990001108442,Valcivir 1000 Tablet,none
+train/asli/asli_train_311_8990001117703.png,train,asli,8990001117703,Zuvirab Vaccine,none
+train/asli/asli_train_312_8990001079735.png,train,asli,8990001079735,Pin OM-M 50 Tablet,none
+train/asli/asli_train_313_8990001025367.png,train,asli,8990001025367,Fluvator 50 Tablet,none
+train/asli/asli_train_314_8990001031115.png,train,asli,8990001031115,Gluconorm PG 1 Forte Tablet SR,none
+train/asli/asli_train_315_8990001048618.png,train,asli,8990001048618,Liketears Plus Eye Drop,none
+train/asli/asli_train_316_8990001035663.png,train,asli,8990001035663,Humalog Mix 50 Kwikpen 100IU/ml,none
+train/asli/asli_train_317_8990001009589.png,train,asli,8990001009589,Ariday 2.5 Tablet,none
+train/asli/asli_train_318_8990001094899.png,train,asli,8990001094899,Soltus OD 300mg Tablet,none
+train/asli/asli_train_319_8990001088836.png,train,asli,8990001088836,Sompraz 40 Tablet,none
+train/asli/asli_train_320_8990001009985.png,train,asli,8990001009985,Aflox Eye Drop,none
+train/asli/asli_train_321_8990001051380.png,train,asli,8990001051380,Mox CV 625 Tablet,none
+train/asli/asli_train_322_8990001009367.png,train,asli,8990001009367,Aziclass 200mg Syrup,none
+train/asli/asli_train_323_8990001008216.png,train,asli,8990001008216,Amrox-LS Syrup,none
+train/asli/asli_train_324_8990001095711.png,train,asli,8990001095711,Satasun Cream,none
+train/asli/asli_train_325_8990001078110.png,train,asli,8990001078110,Pyricool 500mg Tablet,none
+train/asli/asli_train_326_8990001082384.png,train,asli,8990001082384,Rozucor ASP 10 Capsule,none
+train/asli/asli_train_327_8990001087013.png,train,asli,8990001087013,Ramcor-H 5 Tablet,none
+train/asli/asli_train_328_8990001025794.png,train,asli,8990001025794,Fabiflu Tablet,none
+train/asli/asli_train_329_8990001009312.png,train,asli,8990001009312,Arvast CV 10 Capsule,none
+train/asli/asli_train_330_8990001083206.png,train,asli,8990001083206,Rapitus XT Syrup,none
+train/asli/asli_train_331_8990001013128.png,train,asli,8990001013128,Benadryl DR Syrup,none
+train/asli/asli_train_332_8990001030446.png,train,asli,8990001030446,Glucoryl-M 2 Forte Tablet PR,none
+train/asli/asli_train_333_8990001011223.png,train,asli,8990001011223,Aripiren 10mg Tablet,none
+train/asli/asli_train_334_8990001097494.png,train,asli,8990001097494,Telma 80 Tablet,none
+train/asli/asli_train_335_8990001011131.png,train,asli,8990001011131,Aziquest 500mg Tablet,none
+train/asli/asli_train_336_8990001110629.png,train,asli,8990001110629,VitBuz Softgel Capsule,none
+train/asli/asli_train_337_8990001038534.png,train,asli,8990001038534,Insugen-R 100IU/ml Solution for Injection,none
+train/asli/asli_train_338_8990001066155.png,train,asli,8990001066155,Nexsart 40 Tablet,none
+train/asli/asli_train_339_8990001019649.png,train,asli,8990001019649,Enclex 60 Injection,none
+train/asli/asli_train_340_8990001093335.png,train,asli,8990001093335,Sequadra Inhaler,none
+train/asli/asli_train_341_8990001040339.png,train,asli,8990001040339,Kefpod 200mg Tablet,none
+train/asli/asli_train_342_8990001094851.png,train,asli,8990001094851,Simvotin 40 Tablet,none
+train/asli/asli_train_343_8990001097401.png,train,asli,8990001097401,Tellzy 40 Tablet,none
+train/asli/asli_train_344_8990001006519.png,train,asli,8990001006519,Astin CV 10 Capsule,none
+train/asli/asli_train_345_8990001101474.png,train,asli,8990001101474,Tricaine Alma Gel Mango Sugar Free,none
+train/asli/asli_train_346_8990001013432.png,train,asli,8990001013432,Bilefix 300 Tablet,none
+train/asli/asli_train_347_8990001068685.png,train,asli,8990001068685,Oflox 400 Tablet,none
+train/asli/asli_train_348_8990001107704.png,train,asli,8990001107704,Unicalcin 100IU Injection,none
+train/asli/asli_train_349_8990001095629.png,train,asli,8990001095629,Seroflo Ecopack 125 Inhaler,none
+train/palsu/palsu_train_000_blur_low_dpi.png,train,palsu,9999629153352,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_001_broken_lines.png,train,palsu,8990001071197,Olkem 20 AM Tablet,broken_lines
+train/palsu/palsu_train_002_ink_noise.png,train,palsu,9994546500746,UNREGISTERED,ink_noise
+train/palsu/palsu_train_003_distorted_aspect.png,train,palsu,8990001051397,Meftagesic-DS Suspension,distorted_aspect
+train/palsu/palsu_train_004_faded_tampered.png,train,palsu,9992476041063,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_005_blur_low_dpi.png,train,palsu,8990001099320,Topnac P Tablet,blur_low_dpi
+train/palsu/palsu_train_006_broken_lines.png,train,palsu,9993141642165,UNREGISTERED,broken_lines
+train/palsu/palsu_train_007_ink_noise.png,train,palsu,8990001018949,Eurepa 1 Tablet,ink_noise
+train/palsu/palsu_train_008_distorted_aspect.png,train,palsu,9999490803189,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_009_faded_tampered.png,train,palsu,8990001094462,Sino Nasal Spray,faded_tampered
+train/palsu/palsu_train_010_blur_low_dpi.png,train,palsu,9991931339745,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_011_broken_lines.png,train,palsu,8990001041732,Kurazol Shampoo,broken_lines
+train/palsu/palsu_train_012_ink_noise.png,train,palsu,9995353127690,UNREGISTERED,ink_noise
+train/palsu/palsu_train_013_distorted_aspect.png,train,palsu,8990001116126,Zifi 50 DT Tablet,distorted_aspect
+train/palsu/palsu_train_014_faded_tampered.png,train,palsu,9994167942154,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_015_blur_low_dpi.png,train,palsu,8990001000272,Anafortan 25 mg/300 mg Tablet,blur_low_dpi
+train/palsu/palsu_train_016_broken_lines.png,train,palsu,9997504072446,UNREGISTERED,broken_lines
+train/palsu/palsu_train_017_ink_noise.png,train,palsu,8990001088218,Rozstyl 10 Tablet,ink_noise
+train/palsu/palsu_train_018_distorted_aspect.png,train,palsu,9995251466907,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_019_faded_tampered.png,train,palsu,8990001117871,Zincoderm M Cream,faded_tampered
+train/palsu/palsu_train_020_blur_low_dpi.png,train,palsu,9996810698845,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_021_broken_lines.png,train,palsu,8990001032280,Gabacnx NT 400mg/10mg Tablet,broken_lines
+train/palsu/palsu_train_022_ink_noise.png,train,palsu,9999119414710,UNREGISTERED,ink_noise
+train/palsu/palsu_train_023_distorted_aspect.png,train,palsu,8990001070664,Ocucin Eye Drop,distorted_aspect
+train/palsu/palsu_train_024_faded_tampered.png,train,palsu,9998721212745,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_025_blur_low_dpi.png,train,palsu,8990001108824,Ventidox-Bro Tablet,blur_low_dpi
+train/palsu/palsu_train_026_broken_lines.png,train,palsu,9993023793435,UNREGISTERED,broken_lines
+train/palsu/palsu_train_027_ink_noise.png,train,palsu,8990001102099,Torleva XR 500 Tablet,ink_noise
+train/palsu/palsu_train_028_distorted_aspect.png,train,palsu,9995472219153,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_029_faded_tampered.png,train,palsu,8990001020416,Efipres Injection,faded_tampered
+train/palsu/palsu_train_030_blur_low_dpi.png,train,palsu,9994984414278,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_031_broken_lines.png,train,palsu,8990001049202,Luliford Cream,broken_lines
+train/palsu/palsu_train_032_ink_noise.png,train,palsu,9996361208807,UNREGISTERED,ink_noise
+train/palsu/palsu_train_033_distorted_aspect.png,train,palsu,8990001050673,Levroxa 750mg Tablet,distorted_aspect
+train/palsu/palsu_train_034_faded_tampered.png,train,palsu,9996246529041,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_035_blur_low_dpi.png,train,palsu,8990001066919,Nitro 6.4 Tablet CR,blur_low_dpi
+train/palsu/palsu_train_036_broken_lines.png,train,palsu,9998734307629,UNREGISTERED,broken_lines
+train/palsu/palsu_train_037_ink_noise.png,train,palsu,8990001065929,Nozia Injection,ink_noise
+train/palsu/palsu_train_038_distorted_aspect.png,train,palsu,9994220953172,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_039_faded_tampered.png,train,palsu,8990001048441,Lulifin Lotion,faded_tampered
+train/palsu/palsu_train_040_blur_low_dpi.png,train,palsu,9996934586523,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_041_broken_lines.png,train,palsu,8990001020850,Enrifol 2mg Tablet,broken_lines
+train/palsu/palsu_train_042_ink_noise.png,train,palsu,9991920133576,UNREGISTERED,ink_noise
+train/palsu/palsu_train_043_distorted_aspect.png,train,palsu,8990001068883,Onitraz -Forte Capsule,distorted_aspect
+train/palsu/palsu_train_044_faded_tampered.png,train,palsu,9991880876445,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_045_blur_low_dpi.png,train,palsu,8990001062119,Naprosyn Tablet,blur_low_dpi
+train/palsu/palsu_train_046_broken_lines.png,train,palsu,9991055783240,UNREGISTERED,broken_lines
+train/palsu/palsu_train_047_ink_noise.png,train,palsu,8990001028511,Gudcef Drop,ink_noise
+train/palsu/palsu_train_048_distorted_aspect.png,train,palsu,9995521551937,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_049_faded_tampered.png,train,palsu,8990001093243,Starvog 0.3 Tablet MD,faded_tampered
+train/palsu/palsu_train_050_blur_low_dpi.png,train,palsu,9995916251916,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_051_broken_lines.png,train,palsu,8990001066537,Nowill 1.5mg Tablet,broken_lines
+train/palsu/palsu_train_052_ink_noise.png,train,palsu,9999925820477,UNREGISTERED,ink_noise
+train/palsu/palsu_train_053_distorted_aspect.png,train,palsu,8990001000067,Avil 25 Tablet,distorted_aspect
+train/palsu/palsu_train_054_faded_tampered.png,train,palsu,9992494424404,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_055_blur_low_dpi.png,train,palsu,8990001047000,Lostat 50 Tablet,blur_low_dpi
+train/palsu/palsu_train_056_broken_lines.png,train,palsu,9997420265861,UNREGISTERED,broken_lines
+train/palsu/palsu_train_057_ink_noise.png,train,palsu,8990001070435,Olmat 40 AMH Tablet,ink_noise
+train/palsu/palsu_train_058_distorted_aspect.png,train,palsu,9994739845944,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_059_faded_tampered.png,train,palsu,8990001099399,Tibrolin D  Tablet,faded_tampered
+train/palsu/palsu_train_060_blur_low_dpi.png,train,palsu,9991242505785,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_061_broken_lines.png,train,palsu,8990001052790,Metolar 25 Tablet,broken_lines
+train/palsu/palsu_train_062_ink_noise.png,train,palsu,9996484940240,UNREGISTERED,ink_noise
+train/palsu/palsu_train_063_distorted_aspect.png,train,palsu,8990001072385,Omen CT 40 Tablet,distorted_aspect
+train/palsu/palsu_train_064_faded_tampered.png,train,palsu,9997171932890,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_065_blur_low_dpi.png,train,palsu,8990001110698,Viatran 1000mg/500mg Injection,blur_low_dpi
+train/palsu/palsu_train_066_broken_lines.png,train,palsu,9992506422619,UNREGISTERED,broken_lines
+train/palsu/palsu_train_067_ink_noise.png,train,palsu,8990001083756,Rozucor 20 Tablet,ink_noise
+train/palsu/palsu_train_068_distorted_aspect.png,train,palsu,9996902639930,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_069_faded_tampered.png,train,palsu,8990001027804,Gynaemed Vaginal Tablet,faded_tampered
+train/palsu/palsu_train_070_blur_low_dpi.png,train,palsu,9999160482188,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_071_broken_lines.png,train,palsu,8990001013890,Bosentas 125 Tablet,broken_lines
+train/palsu/palsu_train_072_ink_noise.png,train,palsu,9995853224219,UNREGISTERED,ink_noise
+train/palsu/palsu_train_073_distorted_aspect.png,train,palsu,8990001084456,Ruticool Cream,distorted_aspect
+train/palsu/palsu_train_074_faded_tampered.png,train,palsu,9999255831655,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_075_blur_low_dpi.png,train,palsu,8990001103706,Tri-Olmetor 40 Tablet,blur_low_dpi
+train/palsu/palsu_train_076_broken_lines.png,train,palsu,9991026554497,UNREGISTERED,broken_lines
+train/palsu/palsu_train_077_ink_noise.png,train,palsu,8990001054916,Matiz SR Capsule,ink_noise
+train/palsu/palsu_train_078_distorted_aspect.png,train,palsu,9996577490201,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_079_faded_tampered.png,train,palsu,8990001038480,Inosert 25 Tablet,faded_tampered
+train/palsu/palsu_train_080_blur_low_dpi.png,train,palsu,9993458298260,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_081_broken_lines.png,train,palsu,8990001050857,Lulijen Cream,broken_lines
+train/palsu/palsu_train_082_ink_noise.png,train,palsu,9994398099252,UNREGISTERED,ink_noise
+train/palsu/palsu_train_083_distorted_aspect.png,train,palsu,8990001032624,Gabawin 50M Tablet,distorted_aspect
+train/palsu/palsu_train_084_faded_tampered.png,train,palsu,9997102937963,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_085_blur_low_dpi.png,train,palsu,8990001004003,Axogurd NT Tablet SR,blur_low_dpi
+train/palsu/palsu_train_086_broken_lines.png,train,palsu,9991725125493,UNREGISTERED,broken_lines
+train/palsu/palsu_train_087_ink_noise.png,train,palsu,8990001040117,Joypride 400mg Tablet,ink_noise
+train/palsu/palsu_train_088_distorted_aspect.png,train,palsu,9997296821055,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_089_faded_tampered.png,train,palsu,8990001100156,Topp D Capsule,faded_tampered
+train/palsu/palsu_train_090_blur_low_dpi.png,train,palsu,9991621760392,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_091_broken_lines.png,train,palsu,8990001074617,Primacort 100 Injection,broken_lines
+train/palsu/palsu_train_092_ink_noise.png,train,palsu,9998954064241,UNREGISTERED,ink_noise
+train/palsu/palsu_train_093_distorted_aspect.png,train,palsu,8990001103188,Trioptal 300 Tablet,distorted_aspect
+train/palsu/palsu_train_094_faded_tampered.png,train,palsu,9991131942233,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_095_blur_low_dpi.png,train,palsu,8990001031856,Gabawell NT  400mg/10mg Tablet,blur_low_dpi
+train/palsu/palsu_train_096_broken_lines.png,train,palsu,9998666739932,UNREGISTERED,broken_lines
+train/palsu/palsu_train_097_ink_noise.png,train,palsu,8990001114092,Yees-D Capsule SR,ink_noise
+train/palsu/palsu_train_098_distorted_aspect.png,train,palsu,9998641310262,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_099_faded_tampered.png,train,palsu,8990001080991,Protol 25 TL Tablet PR,faded_tampered
+train/palsu/palsu_train_100_blur_low_dpi.png,train,palsu,9995922655548,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_101_broken_lines.png,train,palsu,8990001039975,Justaday Capsule,broken_lines
+train/palsu/palsu_train_102_ink_noise.png,train,palsu,9992668708118,UNREGISTERED,ink_noise
+train/palsu/palsu_train_103_distorted_aspect.png,train,palsu,8990001107483,Udgrace 300mg Tablet,distorted_aspect
+train/palsu/palsu_train_104_faded_tampered.png,train,palsu,9994371906782,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_105_blur_low_dpi.png,train,palsu,8990001000906,Asthakind-LS Expectorant Cola Sugar Free,blur_low_dpi
+train/palsu/palsu_train_106_broken_lines.png,train,palsu,9992287562061,UNREGISTERED,broken_lines
+train/palsu/palsu_train_107_ink_noise.png,train,palsu,8990001069651,Oxcq 200 Tablet,ink_noise
+train/palsu/palsu_train_108_distorted_aspect.png,train,palsu,9999916055031,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_109_faded_tampered.png,train,palsu,8990001028818,Glimiprex MF 2/500 Tablet PR,faded_tampered
+train/palsu/palsu_train_110_blur_low_dpi.png,train,palsu,9999726805468,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_111_broken_lines.png,train,palsu,8990001084869,Rafle 400 Tablet,broken_lines
+train/palsu/palsu_train_112_ink_noise.png,train,palsu,9992595917614,UNREGISTERED,ink_noise
+train/palsu/palsu_train_113_distorted_aspect.png,train,palsu,8990001008223,Alex P Paed Drop,distorted_aspect
+train/palsu/palsu_train_114_faded_tampered.png,train,palsu,9993639093943,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_115_blur_low_dpi.png,train,palsu,8990001040827,KZ Dusting Powder,blur_low_dpi
+train/palsu/palsu_train_116_broken_lines.png,train,palsu,9992473560512,UNREGISTERED,broken_lines
+train/palsu/palsu_train_117_ink_noise.png,train,palsu,8990001074785,Pantocid D Capsule,ink_noise
+train/palsu/palsu_train_118_distorted_aspect.png,train,palsu,9997095110145,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_119_faded_tampered.png,train,palsu,8990001076123,Prothiaden M  50 Tablet,faded_tampered
+train/palsu/palsu_train_120_blur_low_dpi.png,train,palsu,9996266021037,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_121_broken_lines.png,train,palsu,8990001087020,Ramihart-H 5 Tablet,broken_lines
+train/palsu/palsu_train_122_ink_noise.png,train,palsu,9994240178661,UNREGISTERED,ink_noise
+train/palsu/palsu_train_123_distorted_aspect.png,train,palsu,8990001097555,Triglimiprex 2 Tablet SR,distorted_aspect
+train/palsu/palsu_train_124_faded_tampered.png,train,palsu,9998863569936,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_125_blur_low_dpi.png,train,palsu,8990001072514,Oleptal OD 150 Tablet SR,blur_low_dpi
+train/palsu/palsu_train_126_broken_lines.png,train,palsu,9997589650065,UNREGISTERED,broken_lines
+train/palsu/palsu_train_127_ink_noise.png,train,palsu,8990001117840,Zithrokem 250mg Tablet,ink_noise
+train/palsu/palsu_train_128_distorted_aspect.png,train,palsu,9998735382021,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_129_faded_tampered.png,train,palsu,8990001069910,Oncotrex 7.5 Tablet,faded_tampered
+train/palsu/palsu_train_130_blur_low_dpi.png,train,palsu,9994771315979,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_131_broken_lines.png,train,palsu,8990001073054,Olinstab 10mg Tablet,broken_lines
+train/palsu/palsu_train_132_ink_noise.png,train,palsu,9995631299026,UNREGISTERED,ink_noise
+train/palsu/palsu_train_133_distorted_aspect.png,train,palsu,8990001077779,Prasudoc 10 Tablet,distorted_aspect
+train/palsu/palsu_train_134_faded_tampered.png,train,palsu,9992686889028,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_135_blur_low_dpi.png,train,palsu,8990001042463,Lanol ER Tablet,blur_low_dpi
+train/palsu/palsu_train_136_broken_lines.png,train,palsu,9998838036210,UNREGISTERED,broken_lines
+train/palsu/palsu_train_137_ink_noise.png,train,palsu,8990001104475,Triben CN Cream,ink_noise
+train/palsu/palsu_train_138_distorted_aspect.png,train,palsu,9992622753253,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_139_faded_tampered.png,train,palsu,8990001085408,RabiPlus-D Capsule PR,faded_tampered
+train/palsu/palsu_train_140_blur_low_dpi.png,train,palsu,9995156520063,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_141_broken_lines.png,train,palsu,8990001102686,Trineurosol HP 1000mcg Injection,broken_lines
+train/palsu/palsu_train_142_ink_noise.png,train,palsu,9999436879445,UNREGISTERED,ink_noise
+train/palsu/palsu_train_143_distorted_aspect.png,train,palsu,8990001044993,Levolin Plus Jr Expectorant,distorted_aspect
+train/palsu/palsu_train_144_faded_tampered.png,train,palsu,9995411898180,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_145_blur_low_dpi.png,train,palsu,8990001012695,Bromhexine Elixir,blur_low_dpi
+train/palsu/palsu_train_146_broken_lines.png,train,palsu,9992544606286,UNREGISTERED,broken_lines
+train/palsu/palsu_train_147_ink_noise.png,train,palsu,8990001046812,Lorox P Tablet,ink_noise
+train/palsu/palsu_train_148_distorted_aspect.png,train,palsu,9998565949388,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_149_faded_tampered.png,train,palsu,8990001044511,Lotemox Eye Drop,faded_tampered
+train/palsu/palsu_train_150_blur_low_dpi.png,train,palsu,9996248307630,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_151_broken_lines.png,train,palsu,8990001052387,Melalite 15 Cream,broken_lines
+train/palsu/palsu_train_152_ink_noise.png,train,palsu,9997532042718,UNREGISTERED,ink_noise
+train/palsu/palsu_train_153_distorted_aspect.png,train,palsu,8990001013203,Breaze-L Tablet,distorted_aspect
+train/palsu/palsu_train_154_faded_tampered.png,train,palsu,9995042374343,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_155_blur_low_dpi.png,train,palsu,8990001024711,Fosfona Powder,blur_low_dpi
+train/palsu/palsu_train_156_broken_lines.png,train,palsu,9995264392958,UNREGISTERED,broken_lines
+train/palsu/palsu_train_157_ink_noise.png,train,palsu,8990001062751,Nukast 10 Tablet,ink_noise
+train/palsu/palsu_train_158_distorted_aspect.png,train,palsu,9992373789730,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_159_faded_tampered.png,train,palsu,8990001025039,Febrinil 650mg Tablet,faded_tampered
+train/palsu/palsu_train_160_blur_low_dpi.png,train,palsu,9993397965346,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_161_broken_lines.png,train,palsu,8990001035052,Hadensa Ointment,broken_lines
+train/palsu/palsu_train_162_ink_noise.png,train,palsu,9995853884598,UNREGISTERED,ink_noise
+train/palsu/palsu_train_163_distorted_aspect.png,train,palsu,8990001067978,Omnacortil 20 Tablet DT,distorted_aspect
+train/palsu/palsu_train_164_faded_tampered.png,train,palsu,9992810390536,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_165_blur_low_dpi.png,train,palsu,8990001054213,Motivyst Tablet,blur_low_dpi
+train/palsu/palsu_train_166_broken_lines.png,train,palsu,9995331404553,UNREGISTERED,broken_lines
+train/palsu/palsu_train_167_ink_noise.png,train,palsu,8990001076338,Powerflam 50mg Tablet MR,ink_noise
+train/palsu/palsu_train_168_distorted_aspect.png,train,palsu,9998882087756,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_169_faded_tampered.png,train,palsu,8990001010202,Atpark 50 Tablet,faded_tampered
+train/palsu/palsu_train_170_blur_low_dpi.png,train,palsu,9999281230200,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_171_broken_lines.png,train,palsu,8990001068838,Ozovas-F  Tablet,broken_lines
+train/palsu/palsu_train_172_ink_noise.png,train,palsu,9996493099762,UNREGISTERED,ink_noise
+train/palsu/palsu_train_173_distorted_aspect.png,train,palsu,8990001095698,Switglim-M 3mg/500mg Tablet PR,distorted_aspect
+train/palsu/palsu_train_174_faded_tampered.png,train,palsu,9992140997894,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_175_blur_low_dpi.png,train,palsu,8990001003204,Acrotac 25mg Capsule,blur_low_dpi
+train/palsu/palsu_train_176_broken_lines.png,train,palsu,9994171309417,UNREGISTERED,broken_lines
+train/palsu/palsu_train_177_ink_noise.png,train,palsu,8990001062324,Naltima 50 Tablet,ink_noise
+train/palsu/palsu_train_178_distorted_aspect.png,train,palsu,9998930015038,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_179_faded_tampered.png,train,palsu,8990001000968,Alerid Tablet,faded_tampered
+train/palsu/palsu_train_180_blur_low_dpi.png,train,palsu,9995699923833,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_181_broken_lines.png,train,palsu,8990001048922,Lactigol Granules,broken_lines
+train/palsu/palsu_train_182_ink_noise.png,train,palsu,9993809046762,UNREGISTERED,ink_noise
+train/palsu/palsu_train_183_distorted_aspect.png,train,palsu,8990001068654,Omee Mps Oral Suspension Mint,distorted_aspect
+train/palsu/palsu_train_184_faded_tampered.png,train,palsu,9998279206340,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_185_blur_low_dpi.png,train,palsu,8990001089475,Sumo L 650 Tablet,blur_low_dpi
+train/palsu/palsu_train_186_broken_lines.png,train,palsu,9998389938353,UNREGISTERED,broken_lines
+train/palsu/palsu_train_187_ink_noise.png,train,palsu,8990001036134,Hivus-LR 50mg/200mg Tablet,ink_noise
+train/palsu/palsu_train_188_distorted_aspect.png,train,palsu,9999768054312,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_189_faded_tampered.png,train,palsu,8990001035953,Hipril A Tablet,faded_tampered
+train/palsu/palsu_train_190_blur_low_dpi.png,train,palsu,9998687062682,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_191_broken_lines.png,train,palsu,8990001071401,Ovanac-Plus Tablet,broken_lines
+train/palsu/palsu_train_192_ink_noise.png,train,palsu,9999129829160,UNREGISTERED,ink_noise
+train/palsu/palsu_train_193_distorted_aspect.png,train,palsu,8990001063710,Nicoglow 250mg Tablet,distorted_aspect
+train/palsu/palsu_train_194_faded_tampered.png,train,palsu,9999992225229,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_195_blur_low_dpi.png,train,palsu,8990001109586,Vozole Eye Drop,blur_low_dpi
+train/palsu/palsu_train_196_broken_lines.png,train,palsu,9996356131776,UNREGISTERED,broken_lines
+train/palsu/palsu_train_197_ink_noise.png,train,palsu,8990001066247,Nebula AM Tablet,ink_noise
+train/palsu/palsu_train_198_distorted_aspect.png,train,palsu,9993251772912,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_199_faded_tampered.png,train,palsu,8990001076574,Pegstim Injection,faded_tampered
+train/palsu/palsu_train_200_blur_low_dpi.png,train,palsu,9998455118047,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_201_broken_lines.png,train,palsu,8990001101955,Tendrone 1% Cream,broken_lines
+train/palsu/palsu_train_202_ink_noise.png,train,palsu,9992866110973,UNREGISTERED,ink_noise
+train/palsu/palsu_train_203_distorted_aspect.png,train,palsu,8990001064557,New Ventiphylline PD 1.5 mg/50 mg/0.5 mg Syrup,distorted_aspect
+train/palsu/palsu_train_204_faded_tampered.png,train,palsu,9993996944902,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_205_blur_low_dpi.png,train,palsu,8990001092468,Saptob Eye Drop,blur_low_dpi
+train/palsu/palsu_train_206_broken_lines.png,train,palsu,9992662213526,UNREGISTERED,broken_lines
+train/palsu/palsu_train_207_ink_noise.png,train,palsu,8990001004447,Azapure Tablet,ink_noise
+train/palsu/palsu_train_208_distorted_aspect.png,train,palsu,9993345538332,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_209_faded_tampered.png,train,palsu,8990001105304,Triamaderm Ointment,faded_tampered
+train/palsu/palsu_train_210_blur_low_dpi.png,train,palsu,9995785315603,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_211_broken_lines.png,train,palsu,8990001022236,Enoxarin 60 Injection,broken_lines
+train/palsu/palsu_train_212_ink_noise.png,train,palsu,9995649570919,UNREGISTERED,ink_noise
+train/palsu/palsu_train_213_distorted_aspect.png,train,palsu,8990001029778,Glyciphage 250 Tablet,distorted_aspect
+train/palsu/palsu_train_214_faded_tampered.png,train,palsu,9992270298441,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_215_blur_low_dpi.png,train,palsu,8990001042623,Lecope Tablet,blur_low_dpi
+train/palsu/palsu_train_216_broken_lines.png,train,palsu,9991779423279,UNREGISTERED,broken_lines
+train/palsu/palsu_train_217_ink_noise.png,train,palsu,8990001034673,Histakind 30mg/5ml Syrup,ink_noise
+train/palsu/palsu_train_218_distorted_aspect.png,train,palsu,9993370692795,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_219_faded_tampered.png,train,palsu,8990001053551,Minoz OD 100 Capsule MR,faded_tampered
+train/palsu/palsu_train_220_blur_low_dpi.png,train,palsu,9995952797379,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_221_broken_lines.png,train,palsu,8990001045587,Lidocam Mouth Wash,broken_lines
+train/palsu/palsu_train_222_ink_noise.png,train,palsu,9999672610185,UNREGISTERED,ink_noise
+train/palsu/palsu_train_223_distorted_aspect.png,train,palsu,8990001041336,K2-Zole Solution,distorted_aspect
+train/palsu/palsu_train_224_faded_tampered.png,train,palsu,9994363118148,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_225_blur_low_dpi.png,train,palsu,8990001077052,Premarin 0.3mg Tablet,blur_low_dpi
+train/palsu/palsu_train_226_broken_lines.png,train,palsu,9998870235442,UNREGISTERED,broken_lines
+train/palsu/palsu_train_227_ink_noise.png,train,palsu,8990001008537,Amrolstar Cream,ink_noise
+train/palsu/palsu_train_228_distorted_aspect.png,train,palsu,9995260448222,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_229_faded_tampered.png,train,palsu,8990001036738,Imol Suspension,faded_tampered
+train/palsu/palsu_train_230_blur_low_dpi.png,train,palsu,9992507218808,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_231_broken_lines.png,train,palsu,8990001011247,Allermax Plus Tablet,broken_lines
+train/palsu/palsu_train_232_ink_noise.png,train,palsu,9996547625619,UNREGISTERED,ink_noise
+train/palsu/palsu_train_233_distorted_aspect.png,train,palsu,8990001006595,Amlodac 10 Tablet,distorted_aspect
+train/palsu/palsu_train_234_faded_tampered.png,train,palsu,9993393362538,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_235_blur_low_dpi.png,train,palsu,8990001040513,Kenozole Cream,blur_low_dpi
+train/palsu/palsu_train_236_broken_lines.png,train,palsu,9991070842083,UNREGISTERED,broken_lines
+train/palsu/palsu_train_237_ink_noise.png,train,palsu,8990001003334,Acnedap Gel,ink_noise
+train/palsu/palsu_train_238_distorted_aspect.png,train,palsu,9999915961029,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_239_faded_tampered.png,train,palsu,8990001024964,Formoflo Forte Transcaps,faded_tampered
+train/palsu/palsu_train_240_blur_low_dpi.png,train,palsu,9998775896519,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_241_broken_lines.png,train,palsu,8990001020683,Eticort 6 Tablet,broken_lines
+train/palsu/palsu_train_242_ink_noise.png,train,palsu,9997424115148,UNREGISTERED,ink_noise
+train/palsu/palsu_train_243_distorted_aspect.png,train,palsu,8990001109685,Vintor 10000IU Injection,distorted_aspect
+train/palsu/palsu_train_244_faded_tampered.png,train,palsu,9998614427669,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_245_blur_low_dpi.png,train,palsu,8990001092406,Saferet 10 Tablet,blur_low_dpi
+train/palsu/palsu_train_246_broken_lines.png,train,palsu,9993205666458,UNREGISTERED,broken_lines
+train/palsu/palsu_train_247_ink_noise.png,train,palsu,8990001076192,Paroxee CR 12.5 Tablet,ink_noise
+train/palsu/palsu_train_248_distorted_aspect.png,train,palsu,9998640809408,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_249_faded_tampered.png,train,palsu,8990001041985,Ketomega Tablet,faded_tampered
+train/palsu/palsu_train_250_blur_low_dpi.png,train,palsu,9998053240638,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_251_broken_lines.png,train,palsu,8990001027491,Ganaton Tablet,broken_lines
+train/palsu/palsu_train_252_ink_noise.png,train,palsu,9999327928764,UNREGISTERED,ink_noise
+train/palsu/palsu_train_253_distorted_aspect.png,train,palsu,8990001099498,Telmed AM Tablet,distorted_aspect
+train/palsu/palsu_train_254_faded_tampered.png,train,palsu,9991293675901,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_255_blur_low_dpi.png,train,palsu,8990001050963,Meftal-Spas Tablet,blur_low_dpi
+train/palsu/palsu_train_256_broken_lines.png,train,palsu,9995428390097,UNREGISTERED,broken_lines
+train/palsu/palsu_train_257_ink_noise.png,train,palsu,8990001004201,Alfakit Tablet,ink_noise
+train/palsu/palsu_train_258_distorted_aspect.png,train,palsu,9997664366317,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_259_faded_tampered.png,train,palsu,8990001094332,Solet Tablet,faded_tampered
+train/palsu/palsu_train_260_blur_low_dpi.png,train,palsu,9994009339975,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_261_broken_lines.png,train,palsu,8990001064984,Natclovir 250 Capsule,broken_lines
+train/palsu/palsu_train_262_ink_noise.png,train,palsu,9999633824668,UNREGISTERED,ink_noise
+train/palsu/palsu_train_263_distorted_aspect.png,train,palsu,8990001032495,Gabrica AT Capsule,distorted_aspect
+train/palsu/palsu_train_264_faded_tampered.png,train,palsu,9995089704233,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_265_blur_low_dpi.png,train,palsu,8990001097005,Tolpa D Tablet,blur_low_dpi
+train/palsu/palsu_train_266_broken_lines.png,train,palsu,9996364390851,UNREGISTERED,broken_lines
+train/palsu/palsu_train_267_ink_noise.png,train,palsu,8990001102761,Tilstigmin Tablet,ink_noise
+train/palsu/palsu_train_268_distorted_aspect.png,train,palsu,9994490630377,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_269_faded_tampered.png,train,palsu,8990001016693,Divaa-OD 125 Tablet ER,faded_tampered
+train/palsu/palsu_train_270_blur_low_dpi.png,train,palsu,9992799328612,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_271_broken_lines.png,train,palsu,8990001049417,Levomil 40 Capsule ER,broken_lines
+train/palsu/palsu_train_272_ink_noise.png,train,palsu,9996080793769,UNREGISTERED,ink_noise
+train/palsu/palsu_train_273_distorted_aspect.png,train,palsu,8990001098378,Torleva 500 Tablet,distorted_aspect
+train/palsu/palsu_train_274_faded_tampered.png,train,palsu,9996626222371,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_275_blur_low_dpi.png,train,palsu,8990001092727,Spasmonil Drop,blur_low_dpi
+train/palsu/palsu_train_276_broken_lines.png,train,palsu,9993656399875,UNREGISTERED,broken_lines
+train/palsu/palsu_train_277_ink_noise.png,train,palsu,8990001056880,Myoset-D 150mg/100mg Capsule SR,ink_noise
+train/palsu/palsu_train_278_distorted_aspect.png,train,palsu,9993024765462,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_279_faded_tampered.png,train,palsu,8990001070183,Omiflux Capsule,faded_tampered
+train/palsu/palsu_train_280_blur_low_dpi.png,train,palsu,9991850508031,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_281_broken_lines.png,train,palsu,8990001060719,Minscalp 2% Solution,broken_lines
+train/palsu/palsu_train_282_ink_noise.png,train,palsu,9991968482773,UNREGISTERED,ink_noise
+train/palsu/palsu_train_283_distorted_aspect.png,train,palsu,8990001082896,Rosumac ASP Capsule,distorted_aspect
+train/palsu/palsu_train_284_faded_tampered.png,train,palsu,9994671261345,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_285_blur_low_dpi.png,train,palsu,8990001055906,Maintane 250 Injection,blur_low_dpi
+train/palsu/palsu_train_286_broken_lines.png,train,palsu,9999059179465,UNREGISTERED,broken_lines
+train/palsu/palsu_train_287_ink_noise.png,train,palsu,8990001068821,Oxipod 50mg Dry Syrup,ink_noise
+train/palsu/palsu_train_288_distorted_aspect.png,train,palsu,9997856056439,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_289_faded_tampered.png,train,palsu,8990001017294,Degalyn 80 Injection,faded_tampered
+train/palsu/palsu_train_290_blur_low_dpi.png,train,palsu,9994484437043,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_291_broken_lines.png,train,palsu,8990001059348,Methimercazole 5 Tablet,broken_lines
+train/palsu/palsu_train_292_ink_noise.png,train,palsu,9996210891990,UNREGISTERED,ink_noise
+train/palsu/palsu_train_293_distorted_aspect.png,train,palsu,8990001075324,Pramipex 0.5 Tablet,distorted_aspect
+train/palsu/palsu_train_294_faded_tampered.png,train,palsu,9998484386141,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_295_blur_low_dpi.png,train,palsu,8990001025060,Finobrate 145mg Tablet,blur_low_dpi
+train/palsu/palsu_train_296_broken_lines.png,train,palsu,9999926548257,UNREGISTERED,broken_lines
+train/palsu/palsu_train_297_ink_noise.png,train,palsu,8990001028856,Glyciphage Tablet,ink_noise
+train/palsu/palsu_train_298_distorted_aspect.png,train,palsu,9991527052904,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_299_faded_tampered.png,train,palsu,8990001106578,Thyrotas 12.5 Tablet,faded_tampered
+train/palsu/palsu_train_300_blur_low_dpi.png,train,palsu,9996025746751,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_301_broken_lines.png,train,palsu,8990001100910,Taloprex 10 Tablet,broken_lines
+train/palsu/palsu_train_302_ink_noise.png,train,palsu,9999227905544,UNREGISTERED,ink_noise
+train/palsu/palsu_train_303_distorted_aspect.png,train,palsu,8990001079216,Prasusafe 10 Tablet,distorted_aspect
+train/palsu/palsu_train_304_faded_tampered.png,train,palsu,9995585682783,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_305_blur_low_dpi.png,train,palsu,8990001071364,Olmark 40 Tablet,blur_low_dpi
+train/palsu/palsu_train_306_broken_lines.png,train,palsu,9992698406732,UNREGISTERED,broken_lines
+train/palsu/palsu_train_307_ink_noise.png,train,palsu,8990001043972,Lactomed Suspension,ink_noise
+train/palsu/palsu_train_308_distorted_aspect.png,train,palsu,9998884120680,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_309_faded_tampered.png,train,palsu,8990001040223,Kutub 30 X Tablet,faded_tampered
+train/palsu/palsu_train_310_blur_low_dpi.png,train,palsu,9991401274415,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_311_broken_lines.png,train,palsu,8990001045693,Laregab 100 Capsule,broken_lines
+train/palsu/palsu_train_312_ink_noise.png,train,palsu,9998003464244,UNREGISTERED,ink_noise
+train/palsu/palsu_train_313_distorted_aspect.png,train,palsu,8990001039951,Jonac Gel,distorted_aspect
+train/palsu/palsu_train_314_faded_tampered.png,train,palsu,9998899172322,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_315_blur_low_dpi.png,train,palsu,8990001093366,Sofinox Cream,blur_low_dpi
+train/palsu/palsu_train_316_broken_lines.png,train,palsu,9995440803483,UNREGISTERED,broken_lines
+train/palsu/palsu_train_317_ink_noise.png,train,palsu,8990001109470,Volix Trio 2 Tablet ER,ink_noise
+train/palsu/palsu_train_318_distorted_aspect.png,train,palsu,9993742941636,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_319_faded_tampered.png,train,palsu,8990001004706,Amcard-AT Tablet,faded_tampered
+train/palsu/palsu_train_320_blur_low_dpi.png,train,palsu,9991715088364,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_321_broken_lines.png,train,palsu,8990001053254,Mahaflox Eye Ointment,broken_lines
+train/palsu/palsu_train_322_ink_noise.png,train,palsu,9999749477949,UNREGISTERED,ink_noise
+train/palsu/palsu_train_323_distorted_aspect.png,train,palsu,8990001079889,Powercort-S 6% Lotion,distorted_aspect
+train/palsu/palsu_train_324_faded_tampered.png,train,palsu,9993422175818,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_325_blur_low_dpi.png,train,palsu,8990001058136,Mucaryl LS Syrup,blur_low_dpi
+train/palsu/palsu_train_326_broken_lines.png,train,palsu,9998279914733,UNREGISTERED,broken_lines
+train/palsu/palsu_train_327_ink_noise.png,train,palsu,8990001055760,Myospas TH 4 Capsule,ink_noise
+train/palsu/palsu_train_328_distorted_aspect.png,train,palsu,9998645247168,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_329_faded_tampered.png,train,palsu,8990001097678,Temsan 40 Tablet,faded_tampered
+train/palsu/palsu_train_330_blur_low_dpi.png,train,palsu,9995387192657,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_331_broken_lines.png,train,palsu,8990001045266,Luramax 40 Tablet,broken_lines
+train/palsu/palsu_train_332_ink_noise.png,train,palsu,9995905930907,UNREGISTERED,ink_noise
+train/palsu/palsu_train_333_distorted_aspect.png,train,palsu,8990001001668,Alerfix Total Tablet SR,distorted_aspect
+train/palsu/palsu_train_334_faded_tampered.png,train,palsu,9995247842838,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_335_blur_low_dpi.png,train,palsu,8990001031306,Gabaloy-NT Tablet,blur_low_dpi
+train/palsu/palsu_train_336_broken_lines.png,train,palsu,9995719673779,UNREGISTERED,broken_lines
+train/palsu/palsu_train_337_ink_noise.png,train,palsu,8990001039548,Just Tears Eye Drop,ink_noise
+train/palsu/palsu_train_338_distorted_aspect.png,train,palsu,9999249132478,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_339_faded_tampered.png,train,palsu,8990001090969,Sefdin Capsule,faded_tampered
+train/palsu/palsu_train_340_blur_low_dpi.png,train,palsu,9992920567262,UNREGISTERED,blur_low_dpi
+train/palsu/palsu_train_341_broken_lines.png,train,palsu,8990001113149,Xylocaine Viscous Solution,broken_lines
+train/palsu/palsu_train_342_ink_noise.png,train,palsu,9995744600597,UNREGISTERED,ink_noise
+train/palsu/palsu_train_343_distorted_aspect.png,train,palsu,8990001105823,Telday 80 H Tablet,distorted_aspect
+train/palsu/palsu_train_344_faded_tampered.png,train,palsu,9993627587621,UNREGISTERED,faded_tampered
+train/palsu/palsu_train_345_blur_low_dpi.png,train,palsu,8990001080410,Parona CR 25 Tablet,blur_low_dpi
+train/palsu/palsu_train_346_broken_lines.png,train,palsu,9998014507053,UNREGISTERED,broken_lines
+train/palsu/palsu_train_347_ink_noise.png,train,palsu,8990001002825,Aceclo Tablet,ink_noise
+train/palsu/palsu_train_348_distorted_aspect.png,train,palsu,9997135007213,UNREGISTERED,distorted_aspect
+train/palsu/palsu_train_349_faded_tampered.png,train,palsu,8990001048205,Lyortam 1gm Injection,faded_tampered
+val/asli/asli_val_000_8990001092604.png,val,asli,8990001092604,Statpure 20 Tablet,none
+val/asli/asli_val_001_8990001085651.png,val,asli,8990001085651,Rabez 20mg Tablet,none
+val/asli/asli_val_002_8990001051830.png,val,asli,8990001051830,Mikacin 500mg Injection,none
+val/asli/asli_val_003_8990001042722.png,val,asli,8990001042722,Lactihep Syrup,none
+val/asli/asli_val_004_8990001033461.png,val,asli,8990001033461,Hifenac-P Tablet,none
+val/asli/asli_val_005_8990001109722.png,val,asli,8990001109722,Volix 0.2mg Tablet,none
+val/asli/asli_val_006_8990001117345.png,val,asli,8990001117345,Zanocin DS Tablet,none
+val/asli/asli_val_007_8990001051472.png,val,asli,8990001051472,Megalis 10 Tablet,none
+val/asli/asli_val_008_8990001039104.png,val,asli,8990001039104,Itrafung 100 Capsule,none
+val/asli/asli_val_009_8990001043514.png,val,asli,8990001043514,Levoflox 750 Tablet,none
+val/asli/asli_val_010_8990001064847.png,val,asli,8990001064847,Nexovas CH Tablet,none
+val/asli/asli_val_011_8990001021444.png,val,asli,8990001021444,Esta 10 Tablet,none
+val/asli/asli_val_012_8990001105755.png,val,asli,8990001105755,Tulac 10gm Syrup,none
+val/asli/asli_val_013_8990001049158.png,val,asli,8990001049158,Loparin 60 Injection,none
+val/asli/asli_val_014_8990001074914.png,val,asli,8990001074914,Panlipase 25000 Capsule,none
+val/asli/asli_val_015_8990001051809.png,val,asli,8990001051809,Medisalic Ointment,none
+val/asli/asli_val_016_8990001011889.png,val,asli,8990001011889,Betacap TR 20 Capsule,none
+val/asli/asli_val_017_8990001001521.png,val,asli,8990001001521,Alkof Syrup,none
+val/asli/asli_val_018_8990001075089.png,val,asli,8990001075089,Pilo GO Cream,none
+val/asli/asli_val_019_8990001101771.png,val,asli,8990001101771,Tiate 18mcg Transcaps,none
+val/asli/asli_val_020_8990001092246.png,val,asli,8990001092246,Seradic-Plus Tablet,none
+val/asli/asli_val_021_8990001016389.png,val,asli,8990001016389,Distaclor Drop,none
+val/asli/asli_val_022_8990001012008.png,val,asli,8990001012008,Brutaflam 90mg Tablet,none
+val/asli/asli_val_023_8990001088089.png,val,asli,8990001088089,Reetor Cream,none
+val/asli/asli_val_024_8990001034925.png,val,asli,8990001034925,Halobet Cream,none
+val/asli/asli_val_025_8990001082889.png,val,asli,8990001082889,Roseday-Gold Capsule,none
+val/asli/asli_val_026_8990001021703.png,val,asli,8990001021703,Emlevo 500 Tablet,none
+val/asli/asli_val_027_8990001057184.png,val,asli,8990001057184,Metabol 25 Injection,none
+val/asli/asli_val_028_8990001011278.png,val,asli,8990001011278,Acf 500 Tablet,none
+val/asli/asli_val_029_8990001040025.png,val,asli,8990001040025,Joykem ODT 400mg Tablet,none
+val/asli/asli_val_030_8990001060542.png,val,asli,8990001060542,Montgold Tablet,none
+val/asli/asli_val_031_8990001046690.png,val,asli,8990001046690,Lotesurge Ophthalmic Suspension,none
+val/asli/asli_val_032_8990001025848.png,val,asli,8990001025848,Firmagon 80mg Injection,none
+val/asli/asli_val_033_8990001071791.png,val,asli,8990001071791,Oflomac 100 Tablet,none
+val/asli/asli_val_034_8990001089000.png,val,asli,8990001089000,Sucral Suspension,none
+val/asli/asli_val_035_8990001115266.png,val,asli,8990001115266,Zempred 4 Tablet,none
+val/asli/asli_val_036_8990001049561.png,val,asli,8990001049561,Lugonist Depot 3.75mg Injection,none
+val/asli/asli_val_037_8990001100217.png,val,asli,8990001100217,Telma-NB Tablet,none
+val/asli/asli_val_038_8990001107148.png,val,asli,8990001107148,Ursetor 300 Tablet,none
+val/asli/asli_val_039_8990001086665.png,val,asli,8990001086665,Rabee 20mg Tablet,none
+val/asli/asli_val_040_8990001001286.png,val,asli,8990001001286,Ajaduo 25mg/5mg Tablet,none
+val/asli/asli_val_041_8990001109425.png,val,asli,8990001109425,Vinicor XL 50 Tablet,none
+val/asli/asli_val_042_8990001090860.png,val,asli,8990001090860,Serowel Tablet,none
+val/asli/asli_val_043_8990001049059.png,val,asli,8990001049059,Luby Eye Drop,none
+val/asli/asli_val_044_8990001108688.png,val,asli,8990001108688,Veloz L Capsule SR,none
+val/asli/asli_val_045_8990001016976.png,val,asli,8990001016976,Duopil-HS 2/850 Tablet PR,none
+val/asli/asli_val_046_8990001022007.png,val,asli,8990001022007,Erypro 4000IU Injection,none
+val/asli/asli_val_047_8990001018918.png,val,asli,8990001018918,Esiflo 250 Transhaler,none
+val/asli/asli_val_048_8990001017539.png,val,asli,8990001017539,Eprisan SR Capsule,none
+val/asli/asli_val_049_8990001025466.png,val,asli,8990001025466,Flutee 40mg Capsule,none
+val/asli/asli_val_050_8990001044627.png,val,asli,8990001044627,Labmox 250mg Capsule,none
+val/asli/asli_val_051_8990001046164.png,val,asli,8990001046164,Lactolook Oral Solution Sugar Free,none
+val/asli/asli_val_052_8990001099092.png,val,asli,8990001099092,Triplent 10mg Tablet,none
+val/asli/asli_val_053_8990001034505.png,val,asli,8990001034505,Hydroeyes 0.05% Eye Drop,none
+val/asli/asli_val_054_8990001117574.png,val,asli,8990001117574,Zyrova C 10 Capsule,none
+val/asli/asli_val_055_8990001056170.png,val,asli,8990001056170,Metocard XL 12.5 Tablet,none
+val/asli/asli_val_056_8990001033355.png,val,asli,8990001033355,Glinate 120 Tablet,none
+val/asli/asli_val_057_8990001112630.png,val,asli,8990001112630,Walaphage -SR 500 Tablet,none
+val/asli/asli_val_058_8990001103911.png,val,asli,8990001103911,Telpres-AMH Tablet,none
+val/asli/asli_val_059_8990001043255.png,val,asli,8990001043255,Lithosun 300 Tablet,none
+val/asli/asli_val_060_8990001082803.png,val,asli,8990001082803,Rabesec LS Capsule,none
+val/asli/asli_val_061_8990001080045.png,val,asli,8990001080045,Patalo-DS Eye Drops,none
+val/asli/asli_val_062_8990001041145.png,val,asli,8990001041145,Kombiglyze  XR 5mg/1000mg Tablet,none
+val/asli/asli_val_063_8990001008322.png,val,asli,8990001008322,Azee 500 Tablet,none
+val/asli/asli_val_064_8990001015122.png,val,asli,8990001015122,Dobest Capsule,none
+val/asli/asli_val_065_8990001103928.png,val,asli,8990001103928,T-Mart R Tablet,none
+val/asli/asli_val_066_8990001045334.png,val,asli,8990001045334,Luliderm Lotion,none
+val/asli/asli_val_067_8990001007226.png,val,asli,8990001007226,Averzine 25mg Tablet,none
+val/asli/asli_val_068_8990001000586.png,val,asli,8990001000586,Alex Cough Lozenges Lemon Ginger,none
+val/asli/asli_val_069_8990001054640.png,val,asli,8990001054640,Macralfate-O Suspension Sugar Free,none
+val/asli/asli_val_070_8990001021437.png,val,asli,8990001021437,Eberfun Cream,none
+val/asli/asli_val_071_8990001104383.png,val,asli,8990001104383,Telsite H 40mg Tablet,none
+val/asli/asli_val_072_8990001042913.png,val,asli,8990001042913,Lotepred T Eye Drop,none
+val/asli/asli_val_073_8990001026470.png,val,asli,8990001026470,Fusicare Cream,none
+val/asli/asli_val_074_8990001072392.png,val,asli,8990001072392,Ometab 20mg Tablet DR,none
+val/palsu/palsu_val_000_blur_low_dpi.png,val,palsu,9997925517878,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_001_broken_lines.png,val,palsu,8990001066254,Nimdase-P Tablet,broken_lines
+val/palsu/palsu_val_002_ink_noise.png,val,palsu,9991670128259,UNREGISTERED,ink_noise
+val/palsu/palsu_val_003_distorted_aspect.png,val,palsu,8990001039869,Jalra-M  50mg/850mg Tablet,distorted_aspect
+val/palsu/palsu_val_004_faded_tampered.png,val,palsu,9991009055034,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_005_blur_low_dpi.png,val,palsu,8990001108787,Vetory SP Tablet,blur_low_dpi
+val/palsu/palsu_val_006_broken_lines.png,val,palsu,9993525882842,UNREGISTERED,broken_lines
+val/palsu/palsu_val_007_ink_noise.png,val,palsu,8990001060467,Methosis 7.5mg Tablet,ink_noise
+val/palsu/palsu_val_008_distorted_aspect.png,val,palsu,9992994916065,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_009_faded_tampered.png,val,palsu,8990001090686,Step-UP Syrup,faded_tampered
+val/palsu/palsu_val_010_blur_low_dpi.png,val,palsu,9996864415542,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_011_broken_lines.png,val,palsu,8990001056323,Moxiforce-CV Dry Syrup,broken_lines
+val/palsu/palsu_val_012_ink_noise.png,val,palsu,9996744875893,UNREGISTERED,ink_noise
+val/palsu/palsu_val_013_distorted_aspect.png,val,palsu,8990001090174,Solvin LS Syrup,distorted_aspect
+val/palsu/palsu_val_014_faded_tampered.png,val,palsu,9996038344470,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_015_blur_low_dpi.png,val,palsu,8990001057641,Moxclav 1gm Tablet,blur_low_dpi
+val/palsu/palsu_val_016_broken_lines.png,val,palsu,9997417073240,UNREGISTERED,broken_lines
+val/palsu/palsu_val_017_ink_noise.png,val,palsu,8990001074341,Pregabanyl NTM Tablet,ink_noise
+val/palsu/palsu_val_018_distorted_aspect.png,val,palsu,9995281489693,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_019_faded_tampered.png,val,palsu,8990001050239,Lulibet Cream,faded_tampered
+val/palsu/palsu_val_020_blur_low_dpi.png,val,palsu,9996095866816,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_021_broken_lines.png,val,palsu,8990001037773,Ibucon Plus Suspension,broken_lines
+val/palsu/palsu_val_022_ink_noise.png,val,palsu,9992190190078,UNREGISTERED,ink_noise
+val/palsu/palsu_val_023_distorted_aspect.png,val,palsu,8990001118175,Zytrav Eye Drop,distorted_aspect
+val/palsu/palsu_val_024_faded_tampered.png,val,palsu,9998091826818,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_025_blur_low_dpi.png,val,palsu,8990001051694,Montair 10 Tablet,blur_low_dpi
+val/palsu/palsu_val_026_broken_lines.png,val,palsu,9999383038506,UNREGISTERED,broken_lines
+val/palsu/palsu_val_027_ink_noise.png,val,palsu,8990001087792,Remo M 100mg/1000mg Tablet,ink_noise
+val/palsu/palsu_val_028_distorted_aspect.png,val,palsu,9992109036992,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_029_faded_tampered.png,val,palsu,8990001030330,Glycomet-GP 2/850 Tablet PR,faded_tampered
+val/palsu/palsu_val_030_blur_low_dpi.png,val,palsu,9992598310580,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_031_broken_lines.png,val,palsu,8990001035458,Hepabsv 100IU Injection,broken_lines
+val/palsu/palsu_val_032_ink_noise.png,val,palsu,9995301568674,UNREGISTERED,ink_noise
+val/palsu/palsu_val_033_distorted_aspect.png,val,palsu,8990001045303,LUCEE CREAM,distorted_aspect
+val/palsu/palsu_val_034_faded_tampered.png,val,palsu,9997947908623,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_035_blur_low_dpi.png,val,palsu,8990001085958,Rablet 10 Tablet,blur_low_dpi
+val/palsu/palsu_val_036_broken_lines.png,val,palsu,9994113407508,UNREGISTERED,broken_lines
+val/palsu/palsu_val_037_ink_noise.png,val,palsu,8990001046362,Listril 5 Tablet,ink_noise
+val/palsu/palsu_val_038_distorted_aspect.png,val,palsu,9999812620289,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_039_faded_tampered.png,val,palsu,8990001031801,Glychek-M Plus Tablet,faded_tampered
+val/palsu/palsu_val_040_blur_low_dpi.png,val,palsu,9991677639659,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_041_broken_lines.png,val,palsu,8990001037278,Inditel 40 Tablet,broken_lines
+val/palsu/palsu_val_042_ink_noise.png,val,palsu,9993568967636,UNREGISTERED,ink_noise
+val/palsu/palsu_val_043_distorted_aspect.png,val,palsu,8990001029396,Glimy 2 Tablet,distorted_aspect
+val/palsu/palsu_val_044_faded_tampered.png,val,palsu,9997402421568,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_045_blur_low_dpi.png,val,palsu,8990001002313,Amitop 10 Tablet,blur_low_dpi
+val/palsu/palsu_val_046_broken_lines.png,val,palsu,9993530154583,UNREGISTERED,broken_lines
+val/palsu/palsu_val_047_ink_noise.png,val,palsu,8990001020737,Edrive-TD Tablet,ink_noise
+val/palsu/palsu_val_048_distorted_aspect.png,val,palsu,9996208307076,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_049_faded_tampered.png,val,palsu,8990001007455,Acutret 30 Capsule,faded_tampered
+val/palsu/palsu_val_050_blur_low_dpi.png,val,palsu,9999021782907,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_051_broken_lines.png,val,palsu,8990001090662,Sternon-S Lotion,broken_lines
+val/palsu/palsu_val_052_ink_noise.png,val,palsu,9995490644173,UNREGISTERED,ink_noise
+val/palsu/palsu_val_053_distorted_aspect.png,val,palsu,8990001114269,Zonegran Tablet,distorted_aspect
+val/palsu/palsu_val_054_faded_tampered.png,val,palsu,9994169272617,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_055_blur_low_dpi.png,val,palsu,8990001080427,Panstal Plus 10000 Capsule DR,blur_low_dpi
+val/palsu/palsu_val_056_broken_lines.png,val,palsu,9991928511055,UNREGISTERED,broken_lines
+val/palsu/palsu_val_057_ink_noise.png,val,palsu,8990001002009,Actrapid HM 100IU/ml Penfill,ink_noise
+val/palsu/palsu_val_058_distorted_aspect.png,val,palsu,9995883815876,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_059_faded_tampered.png,val,palsu,8990001046584,Laz 250mg Tablet,faded_tampered
+val/palsu/palsu_val_060_blur_low_dpi.png,val,palsu,9997735636455,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_061_broken_lines.png,val,palsu,8990001078431,Pregeb M OD 150 Tablet,broken_lines
+val/palsu/palsu_val_062_ink_noise.png,val,palsu,9995194921433,UNREGISTERED,ink_noise
+val/palsu/palsu_val_063_distorted_aspect.png,val,palsu,8990001055821,Moxam 400 Tablet,distorted_aspect
+val/palsu/palsu_val_064_faded_tampered.png,val,palsu,9991826215468,UNREGISTERED,faded_tampered
+val/palsu/palsu_val_065_blur_low_dpi.png,val,palsu,8990001008414,Amlace Tablet,blur_low_dpi
+val/palsu/palsu_val_066_broken_lines.png,val,palsu,9997735326912,UNREGISTERED,broken_lines
+val/palsu/palsu_val_067_ink_noise.png,val,palsu,8990001078271,Phexin 125mg Redisyp Pineapple,ink_noise
+val/palsu/palsu_val_068_distorted_aspect.png,val,palsu,9999475562421,UNREGISTERED,distorted_aspect
+val/palsu/palsu_val_069_faded_tampered.png,val,palsu,8990001010707,Alphadopa L Tablet,faded_tampered
+val/palsu/palsu_val_070_blur_low_dpi.png,val,palsu,9994053528806,UNREGISTERED,blur_low_dpi
+val/palsu/palsu_val_071_broken_lines.png,val,palsu,8990001080564,Persil Eye Drop,broken_lines
+val/palsu/palsu_val_072_ink_noise.png,val,palsu,9995918174923,UNREGISTERED,ink_noise
+val/palsu/palsu_val_073_distorted_aspect.png,val,palsu,8990001094530,Suncros Soft 2% Cream,distorted_aspect
+val/palsu/palsu_val_074_faded_tampered.png,val,palsu,9998929529478,UNREGISTERED,faded_tampered
+test/asli/asli_test_000_8990001090389.png,test,asli,8990001090389,Supatret 0.04 Aqueous Gel,none
+test/asli/asli_test_001_8990001115617.png,test,asli,8990001115617,Ziprax 100mg Dry Syrup Strawberry,none
+test/asli/asli_test_002_8990001070077.png,test,asli,8990001070077,Olmy 20 Tablet,none
+test/asli/asli_test_003_8990001091898.png,test,asli,8990001091898,Soframax Cream,none
+test/asli/asli_test_004_8990001001583.png,test,asli,8990001001583,Azithral 100 Liquid,none
+test/asli/asli_test_005_8990001012329.png,test,asli,8990001012329,Budecort 100 Inhaler,none
+test/asli/asli_test_006_8990001113217.png,test,asli,8990001113217,Xalatan Eye Drop,none
+test/asli/asli_test_007_8990001024421.png,test,asli,8990001024421,Fullform 200 Rotacap,none
+test/asli/asli_test_008_8990001089383.png,test,asli,8990001089383,Secnil Forte Tablet,none
+test/asli/asli_test_009_8990001005901.png,test,asli,8990001005901,Atropine Sulphate 1% Eye Ointment,none
+test/asli/asli_test_010_8990001060498.png,test,asli,8990001060498,Myphen 500 Tablet,none
+test/asli/asli_test_011_8990001095438.png,test,asli,8990001095438,Systroin 20 Capsule,none
+test/asli/asli_test_012_8990001090525.png,test,asli,8990001090525,Sporidex 250 Capsule,none
+test/asli/asli_test_013_8990001024261.png,test,asli,8990001024261,Frusenex 100 Tablet,none
+test/asli/asli_test_014_8990001070411.png,test,asli,8990001070411,Ostogard Gm Tablet,none
+test/asli/asli_test_015_8990001020881.png,test,asli,8990001020881,Extralast Tablet,none
+test/asli/asli_test_016_8990001006854.png,test,asli,8990001006854,Almotan 6.25 Tablet,none
+test/asli/asli_test_017_8990001050505.png,test,asli,8990001050505,Lurafic 80mg Tablet,none
+test/asli/asli_test_018_8990001059744.png,test,asli,8990001059744,Meltor 5 Tablet,none
+test/asli/asli_test_019_8990001006533.png,test,asli,8990001006533,Asomex-D Tablet,none
+test/asli/asli_test_020_8990001058624.png,test,asli,8990001058624,Moxigood Tablet,none
+test/asli/asli_test_021_8990001034413.png,test,asli,8990001034413,Hyadry 0.1% Eye Drop,none
+test/asli/asli_test_022_8990001111749.png,test,asli,8990001111749,Voglibite-M 0.2 Tablet SR,none
+test/asli/asli_test_023_8990001040889.png,test,asli,8990001040889,Ketonate Cream,none
+test/asli/asli_test_024_8990001109272.png,test,asli,8990001109272,Voglimac GM 2 Tablet SR,none
+test/asli/asli_test_025_8990001016846.png,test,asli,8990001016846,Desval  ER 1g Tablet,none
+test/asli/asli_test_026_8990001057948.png,test,asli,8990001057948,Moza Plus Capsule SR,none
+test/asli/asli_test_027_8990001091737.png,test,asli,8990001091737,Syncapone 100 Tablet,none
+test/asli/asli_test_028_8990001101689.png,test,asli,8990001101689,Trexjoy Gel,none
+test/asli/asli_test_029_8990001025329.png,test,asli,8990001025329,Fbt 40 Tablet,none
+test/asli/asli_test_030_8990001038787.png,test,asli,8990001038787,Ibrex-MT Tablet,none
+test/asli/asli_test_031_8990001026623.png,test,asli,8990001026623,Fingomod Capsule,none
+test/asli/asli_test_032_8990001029006.png,test,asli,8990001029006,Glemont-F Tablet,none
+test/asli/asli_test_033_8990001067558.png,test,asli,8990001067558,Nicholas Ring-O-Rap Cream,none
+test/asli/asli_test_034_8990001004065.png,test,asli,8990001004065,Amlokind 2.5 Tablet,none
+test/asli/asli_test_035_8990001029389.png,test,asli,8990001029389,Glyciphage-G 2 Tablet PR,none
+test/asli/asli_test_036_8990001054428.png,test,asli,8990001054428,Met-Innovfol Tablet,none
+test/asli/asli_test_037_8990001067459.png,test,asli,8990001067459,Ncp Cream,none
+test/asli/asli_test_038_8990001109753.png,test,asli,8990001109753,VesiBeta 50 Tablet ER,none
+test/asli/asli_test_039_8990001040650.png,test,asli,8990001040650,KLM-FX 180 Tablet,none
+test/asli/asli_test_040_8990001026081.png,test,asli,8990001026081,Fostera 20 mg/10 mg Tablet,none
+test/asli/asli_test_041_8990001114894.png,test,asli,8990001114894,Zita-Met Plus 20mg/500mg Tablet ER,none
+test/asli/asli_test_042_8990001017713.png,test,asli,8990001017713,Erytop Gel,none
+test/asli/asli_test_043_8990001062676.png,test,asli,8990001062676,Novastat-TG 10 Tablet,none
+test/asli/asli_test_044_8990001006342.png,test,asli,8990001006342,Alfugress Tablet PR,none
+test/asli/asli_test_045_8990001077113.png,test,asli,8990001077113,Provanol 10 Tablet,none
+test/asli/asli_test_046_8990001036448.png,test,asli,8990001036448,Itralase 100 Capsule,none
+test/asli/asli_test_047_8990001032693.png,test,asli,8990001032693,Gkn-Plus Tablet,none
+test/asli/asli_test_048_8990001075416.png,test,asli,8990001075416,Pangraf 1 Capsule,none
+test/asli/asli_test_049_8990001057283.png,test,asli,8990001057283,Montegress FX 10mg/120mg Tablet,none
+test/asli/asli_test_050_8990001050000.png,test,asli,8990001050000,Lenalid 5 Capsule,none
+test/asli/asli_test_051_8990001037285.png,test,asli,8990001037285,Intacoxia 60mg Tablet,none
+test/asli/asli_test_052_8990001036523.png,test,asli,8990001036523,Isryl-M2 Tablet SR,none
+test/asli/asli_test_053_8990001003877.png,test,asli,8990001003877,Aquazide 25 Tablet,none
+test/asli/asli_test_054_8990001108138.png,test,asli,8990001108138,Ultigest -SR 200 Tablet,none
+test/asli/asli_test_055_8990001031641.png,test,asli,8990001031641,Giftan 50 Tablet,none
+test/asli/asli_test_056_8990001065288.png,test,asli,8990001065288,Nailrox Cream,none
+test/asli/asli_test_057_8990001053780.png,test,asli,8990001053780,Mefkind-Spas Tablet,none
+test/asli/asli_test_058_8990001045648.png,test,asli,8990001045648,Lamitor DT 25 Tablet,none
+test/asli/asli_test_059_8990001011377.png,test,asli,8990001011377,Atecard-AM Tablet,none
+test/asli/asli_test_060_8990001045730.png,test,asli,8990001045730,Lamez 50 Tablet DT,none
+test/asli/asli_test_061_8990001057535.png,test,asli,8990001057535,Maxoza Powder,none
+test/asli/asli_test_062_8990001105106.png,test,asli,8990001105106,Torsinex 20 Tablet,none
+test/asli/asli_test_063_8990001083466.png,test,asli,8990001083466,Roles-D Capsule SR,none
+test/asli/asli_test_064_8990001065486.png,test,asli,8990001065486,Nicoduce 10 Tablet,none
+test/asli/asli_test_065_8990001111336.png,test,asli,8990001111336,Vermact 12 Tablet DT,none
+test/asli/asli_test_066_8990001054251.png,test,asli,8990001054251,Moxiblu LX Eye Drop,none
+test/asli/asli_test_067_8990001004522.png,test,asli,8990001004522,Addkay Tablet PR,none
+test/asli/asli_test_068_8990001018895.png,test,asli,8990001018895,Endace 160 Tablet,none
+test/asli/asli_test_069_8990001042791.png,test,asli,8990001042791,Lulican Cream,none
+test/asli/asli_test_070_8990001029259.png,test,asli,8990001029259,Glimy M 2 Tablet PR,none
+test/asli/asli_test_071_8990001095124.png,test,asli,8990001095124,Solprate CR 500 Tablet,none
+test/asli/asli_test_072_8990001043491.png,test,asli,8990001043491,Lycor 1% Cream,none
+test/asli/asli_test_073_8990001006267.png,test,asli,8990001006267,Ancool  SF Suspension,none
+test/asli/asli_test_074_8990001017768.png,test,asli,8990001017768,Efil 2.5mg Tablet,none
+test/palsu/palsu_test_000_blur_low_dpi.png,test,palsu,9995076085611,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_001_broken_lines.png,test,palsu,8990001008780,A Doxid 100mg Capsule,broken_lines
+test/palsu/palsu_test_002_ink_noise.png,test,palsu,9994905306255,UNREGISTERED,ink_noise
+test/palsu/palsu_test_003_distorted_aspect.png,test,palsu,8990001024445,Flucold Oral Drops,distorted_aspect
+test/palsu/palsu_test_004_faded_tampered.png,test,palsu,9995341020446,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_005_blur_low_dpi.png,test,palsu,8990001013951,Biomyf-S 360 Tablet,blur_low_dpi
+test/palsu/palsu_test_006_broken_lines.png,test,palsu,9999600502681,UNREGISTERED,broken_lines
+test/palsu/palsu_test_007_ink_noise.png,test,palsu,8990001019403,Ephedrex Syrup,ink_noise
+test/palsu/palsu_test_008_distorted_aspect.png,test,palsu,9995624403287,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_009_faded_tampered.png,test,palsu,8990001068180,Oxramet XR 10mg/500mg Tablet,faded_tampered
+test/palsu/palsu_test_010_blur_low_dpi.png,test,palsu,9998359149048,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_011_broken_lines.png,test,palsu,8990001097661,Tazret Gel,broken_lines
+test/palsu/palsu_test_012_ink_noise.png,test,palsu,9991401339152,UNREGISTERED,ink_noise
+test/palsu/palsu_test_013_distorted_aspect.png,test,palsu,8990001036974,Intimacy Plus 0.03 mg/0.15 mg Tablet,distorted_aspect
+test/palsu/palsu_test_014_faded_tampered.png,test,palsu,9995522306659,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_015_blur_low_dpi.png,test,palsu,8990001073818,Placentrex Gel,blur_low_dpi
+test/palsu/palsu_test_016_broken_lines.png,test,palsu,9994461973083,UNREGISTERED,broken_lines
+test/palsu/palsu_test_017_ink_noise.png,test,palsu,8990001048717,Lacopsy 50mg Tablet,ink_noise
+test/palsu/palsu_test_018_distorted_aspect.png,test,palsu,9997193807749,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_019_faded_tampered.png,test,palsu,8990001070251,Obimet Tablet,faded_tampered
+test/palsu/palsu_test_020_blur_low_dpi.png,test,palsu,9999685857041,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_021_broken_lines.png,test,palsu,8990001093168,Suppol Child 170mg Suppository,broken_lines
+test/palsu/palsu_test_022_ink_noise.png,test,palsu,9998072422954,UNREGISTERED,ink_noise
+test/palsu/palsu_test_023_distorted_aspect.png,test,palsu,8990001009862,Atorsave D 20 Tablet,distorted_aspect
+test/palsu/palsu_test_024_faded_tampered.png,test,palsu,9996216688389,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_025_blur_low_dpi.png,test,palsu,8990001016259,Donep Syrup,blur_low_dpi
+test/palsu/palsu_test_026_broken_lines.png,test,palsu,9995370202738,UNREGISTERED,broken_lines
+test/palsu/palsu_test_027_ink_noise.png,test,palsu,8990001102488,Talsil Forte Suspension,ink_noise
+test/palsu/palsu_test_028_distorted_aspect.png,test,palsu,9998330848250,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_029_faded_tampered.png,test,palsu,8990001043354,Lipvas 20 Tablet,faded_tampered
+test/palsu/palsu_test_030_blur_low_dpi.png,test,palsu,9999819343501,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_031_broken_lines.png,test,palsu,8990001013302,Biselect 2.5 Tablet,broken_lines
+test/palsu/palsu_test_032_ink_noise.png,test,palsu,9992190008786,UNREGISTERED,ink_noise
+test/palsu/palsu_test_033_distorted_aspect.png,test,palsu,8990001039296,Iversafe Lotion,distorted_aspect
+test/palsu/palsu_test_034_faded_tampered.png,test,palsu,9999242121226,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_035_blur_low_dpi.png,test,palsu,8990001090433,Serta 100 Tablet,blur_low_dpi
+test/palsu/palsu_test_036_broken_lines.png,test,palsu,9998893850479,UNREGISTERED,broken_lines
+test/palsu/palsu_test_037_ink_noise.png,test,palsu,8990001025640,Fungikem 200 Capsule,ink_noise
+test/palsu/palsu_test_038_distorted_aspect.png,test,palsu,9998715730781,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_039_faded_tampered.png,test,palsu,8990001066933,Neuronox 100IU Injection,faded_tampered
+test/palsu/palsu_test_040_blur_low_dpi.png,test,palsu,9993045952384,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_041_broken_lines.png,test,palsu,8990001097296,Tadacip 20 Tablet,broken_lines
+test/palsu/palsu_test_042_ink_noise.png,test,palsu,9991559554896,UNREGISTERED,ink_noise
+test/palsu/palsu_test_043_distorted_aspect.png,test,palsu,8990001047710,Lipicure 80 Tablet,distorted_aspect
+test/palsu/palsu_test_044_faded_tampered.png,test,palsu,9994804285309,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_045_blur_low_dpi.png,test,palsu,8990001037926,Inogla-M 500 Tablet SR,blur_low_dpi
+test/palsu/palsu_test_046_broken_lines.png,test,palsu,9995090287145,UNREGISTERED,broken_lines
+test/palsu/palsu_test_047_ink_noise.png,test,palsu,8990001115822,Zeebee Tablet,ink_noise
+test/palsu/palsu_test_048_distorted_aspect.png,test,palsu,9991571468959,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_049_faded_tampered.png,test,palsu,8990001115174,Zerograin-Plus New Tablet,faded_tampered
+test/palsu/palsu_test_050_blur_low_dpi.png,test,palsu,9995686130053,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_051_broken_lines.png,test,palsu,8990001011667,Betnovate-GM Cream,broken_lines
+test/palsu/palsu_test_052_ink_noise.png,test,palsu,9991470803547,UNREGISTERED,ink_noise
+test/palsu/palsu_test_053_distorted_aspect.png,test,palsu,8990001038244,Inditel D Capsule SR,distorted_aspect
+test/palsu/palsu_test_054_faded_tampered.png,test,palsu,9998884696161,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_055_blur_low_dpi.png,test,palsu,8990001102402,Totalax NF Syrup,blur_low_dpi
+test/palsu/palsu_test_056_broken_lines.png,test,palsu,9994038195559,UNREGISTERED,broken_lines
+test/palsu/palsu_test_057_ink_noise.png,test,palsu,8990001108329,Vitcofol Injection,ink_noise
+test/palsu/palsu_test_058_distorted_aspect.png,test,palsu,9999707985677,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_059_faded_tampered.png,test,palsu,8990001018802,Evatone 2 Tablet,faded_tampered
+test/palsu/palsu_test_060_blur_low_dpi.png,test,palsu,9998263219523,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_061_broken_lines.png,test,palsu,8990001036837,Inhalex Respules,broken_lines
+test/palsu/palsu_test_062_ink_noise.png,test,palsu,9995657880420,UNREGISTERED,ink_noise
+test/palsu/palsu_test_063_distorted_aspect.png,test,palsu,8990001024414,Fudic BNF Cream,distorted_aspect
+test/palsu/palsu_test_064_faded_tampered.png,test,palsu,9991142857076,UNREGISTERED,faded_tampered
+test/palsu/palsu_test_065_blur_low_dpi.png,test,palsu,8990001023301,Enoxatroy 40mg Injection,blur_low_dpi
+test/palsu/palsu_test_066_broken_lines.png,test,palsu,9998411968426,UNREGISTERED,broken_lines
+test/palsu/palsu_test_067_ink_noise.png,test,palsu,8990001027187,Flucalup 50mg Tablet,ink_noise
+test/palsu/palsu_test_068_distorted_aspect.png,test,palsu,9995531239313,UNREGISTERED,distorted_aspect
+test/palsu/palsu_test_069_faded_tampered.png,test,palsu,8990001093250,Stalopam 20 Tablet,faded_tampered
+test/palsu/palsu_test_070_blur_low_dpi.png,test,palsu,9997686154794,UNREGISTERED,blur_low_dpi
+test/palsu/palsu_test_071_broken_lines.png,test,palsu,8990001071951,Oxepin 150mg Tablet,broken_lines
+test/palsu/palsu_test_072_ink_noise.png,test,palsu,9991194675772,UNREGISTERED,ink_noise
+test/palsu/palsu_test_073_distorted_aspect.png,test,palsu,8990001076796,Protera Tablet,distorted_aspect
+test/palsu/palsu_test_074_faded_tampered.png,test,palsu,9992703013269,UNREGISTERED,faded_tampered

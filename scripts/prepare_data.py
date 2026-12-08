@@ -1,0 +1,225 @@
+"""Prepare medicine barcode database and generate synthetic 224x224 barcode dataset."""
+
+import csv
+import os
+import random
+from io import BytesIO
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from barcode import EAN13
+from barcode.writer import ImageWriter
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+DATA_DIR = BASE_DIR / "data"
+DATASET_DIR = BASE_DIR / "dataset"
+
+RAW_CSV = DATA_DIR / "Medicine_Details.csv"
+DB_CSV = DATA_DIR / "Medicine_Details_with_Barcode.csv"
+
+IMAGE_SIZE = 224
+TOTAL_PER_CLASS = 500
+SPLITS = {"train": 350, "val": 75, "test": 75}
+RANDOM_SEED = 42
+
+
+def compute_ean13_check_digit(twelve_digits: str) -> str:
+    """Compute the 13th EAN-13 check digit from the first 12 digits."""
+    digits = [int(d) for d in twelve_digits]
+    odd_sum = sum(digits[0::2])
+    even_sum = sum(digits[1::2])
+    total = odd_sum + 3 * even_sum
+    return str((10 - (total % 10)) % 10)
+
+
+def make_ean13_from_index(idx: int) -> str:
+    """Create a deterministic 13-digit EAN-13 code with Indonesian prefix 899."""
+    body = f"899{idx + 100000:09d}"[:12]
+    return body + compute_ean13_check_digit(body)
+
+
+def build_medicine_database() -> pd.DataFrame:
+    """Load Medicine_Details.csv, attach unique EAN-13 barcodes, and save."""
+    df = pd.read_csv(RAW_CSV)
+    df = df.dropna(subset=["Medicine Name"]).reset_index(drop=True)
+    df["Barcode"] = [make_ean13_from_index(i) for i in range(len(df))]
+    df.to_csv(DB_CSV, index=False)
+    print(f"[DB] Saved {len(df)} medicines with barcodes to {DB_CSV}")
+    return df
+
+
+def render_ean13_image(code12_or_13: str) -> Image.Image:
+    """Render a crisp EAN-13 barcode onto a 224x224 white canvas."""
+    buf = BytesIO()
+    ean = EAN13(code12_or_13[:12], writer=ImageWriter())
+    ean.write(
+        buf,
+        options={
+            "module_width": 0.35,
+            "module_height": 12.0,
+            "quiet_zone": 4.0,
+            "font_size": 9,
+            "text_distance": 3.5,
+            "write_text": True,
+        },
+    )
+    buf.seek(0)
+    barcode_img = Image.open(buf).convert("RGB")
+
+    canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (255, 255, 255))
+    target_w = int(IMAGE_SIZE * 0.86)
+    ratio = target_w / barcode_img.width
+    target_h = min(int(barcode_img.height * ratio), int(IMAGE_SIZE * 0.72))
+    resized = barcode_img.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+    x_off = (IMAGE_SIZE - target_w) // 2
+    y_off = (IMAGE_SIZE - target_h) // 2
+    canvas.paste(resized, (x_off, y_off))
+    return canvas
+
+
+def augment_authentic(img: Image.Image, rng: random.Random) -> Image.Image:
+    """Apply subtle, realistic camera variations without degrading barcode quality."""
+    angle = rng.uniform(-3.5, 3.5)
+    out = img.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=(255, 255, 255))
+    out = ImageEnhance.Brightness(out).enhance(rng.uniform(0.92, 1.06))
+    out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.95, 1.08))
+    return out
+
+
+def apply_counterfeit_defect(
+    img: Image.Image, defect_type: str, rng: random.Random, np_rng: np.random.Generator
+) -> Image.Image:
+    """Simulate counterfeiting or poor reprint defects on a barcode image."""
+    out = img.copy()
+
+    if defect_type == "blur_low_dpi":
+        low_res = out.resize((72, 72), Image.Resampling.BILINEAR)
+        out = low_res.resize((IMAGE_SIZE, IMAGE_SIZE), Image.Resampling.BILINEAR)
+        out = out.filter(ImageFilter.GaussianBlur(radius=rng.uniform(1.4, 2.4)))
+
+    elif defect_type == "broken_lines":
+        draw = ImageDraw.Draw(out)
+        for _ in range(rng.randint(4, 9)):
+            y = rng.randint(45, 175)
+            x1 = rng.randint(15, 100)
+            x2 = rng.randint(x1 + 30, 210)
+            width = rng.randint(2, 5)
+            color = rng.choice([(255, 255, 255), (210, 210, 210)])
+            draw.line([(x1, y), (x2, y + rng.randint(-8, 8))], fill=color, width=width)
+
+    elif defect_type == "ink_noise":
+        arr = np.array(out, dtype=np.int16)
+        speckle = np_rng.normal(0, 38, size=arr.shape)
+        arr = np.clip(arr + speckle, 0, 255).astype(np.uint8)
+        salt_mask = np_rng.random(arr.shape[:2]) < 0.045
+        arr[salt_mask] = rng.choice([0, 255])
+        out = Image.fromarray(arr)
+
+    elif defect_type == "distorted_aspect":
+        squashed = out.resize((IMAGE_SIZE, rng.randint(110, 150)), Image.Resampling.BILINEAR)
+        canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (242, 242, 242))
+        y_off = (IMAGE_SIZE - squashed.height) // 2
+        canvas.paste(squashed, (0, y_off))
+        out = canvas.rotate(rng.uniform(-12, 12), fillcolor=(242, 242, 242))
+
+    elif defect_type == "faded_tampered":
+        out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.28, 0.48))
+        out = ImageEnhance.Brightness(out).enhance(rng.uniform(1.05, 1.22))
+        draw = ImageDraw.Draw(out)
+        rx1 = rng.randint(40, 120)
+        ry1 = rng.randint(55, 125)
+        draw.rectangle([rx1, ry1, rx1 + rng.randint(35, 65), ry1 + rng.randint(18, 35)], fill=(235, 235, 235))
+
+    return out
+
+
+def generate_dataset(df: pd.DataFrame) -> None:
+    """Generate 1,000 train/val/test barcode images and metadata.csv."""
+    rng = random.Random(RANDOM_SEED)
+    np_rng = np.random.default_rng(RANDOM_SEED)
+
+    for split in SPLITS:
+        for label in ("asli", "palsu"):
+            (DATASET_DIR / split / label).mkdir(parents=True, exist_ok=True)
+
+    defect_types = [
+        "blur_low_dpi",
+        "broken_lines",
+        "ink_noise",
+        "distorted_aspect",
+        "faded_tampered",
+    ]
+
+    sampled_indices = rng.sample(range(len(df)), TOTAL_PER_CLASS * 2)
+    asli_indices = sampled_indices[:TOTAL_PER_CLASS]
+    palsu_indices = sampled_indices[TOTAL_PER_CLASS:]
+
+    records = []
+    asli_pos = 0
+    palsu_pos = 0
+
+    for split, count in SPLITS.items():
+        for i in range(count):
+            row = df.iloc[asli_indices[asli_pos]]
+            asli_pos += 1
+            code = str(row["Barcode"])
+            img = augment_authentic(render_ean13_image(code), rng)
+            rel_path = f"{split}/asli/asli_{split}_{i:03d}_{code}.png"
+            img.save(DATASET_DIR / rel_path)
+            records.append(
+                {
+                    "filepath": rel_path,
+                    "split": split,
+                    "label": "asli",
+                    "barcode": code,
+                    "medicine_name": row["Medicine Name"],
+                    "defect_type": "none",
+                }
+            )
+
+        for i in range(count):
+            row = df.iloc[palsu_indices[palsu_pos]]
+            palsu_pos += 1
+            # Use unregistered 999-prefix code for half of fake samples
+            if i % 2 == 0:
+                fake_body = f"999{rng.randint(100000000, 999999999)}"[:12]
+                code = fake_body + compute_ean13_check_digit(fake_body)
+                med_name = "UNREGISTERED"
+            else:
+                code = str(row["Barcode"])
+                med_name = row["Medicine Name"]
+
+            defect = defect_types[i % len(defect_types)]
+            img = apply_counterfeit_defect(render_ean13_image(code), defect, rng, np_rng)
+            rel_path = f"{split}/palsu/palsu_{split}_{i:03d}_{defect}.png"
+            img.save(DATASET_DIR / rel_path)
+            records.append(
+                {
+                    "filepath": rel_path,
+                    "split": split,
+                    "label": "palsu",
+                    "barcode": code,
+                    "medicine_name": med_name,
+                    "defect_type": defect,
+                }
+            )
+
+    meta_path = DATASET_DIR / "metadata.csv"
+    with open(meta_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=["filepath", "split", "label", "barcode", "medicine_name", "defect_type"]
+        )
+        writer.writeheader()
+        writer.writerows(records)
+
+    print(f"[Dataset] Generated {len(records)} images in {DATASET_DIR}")
+    print(f"[Dataset] Metadata saved to {meta_path}")
+
+
+if __name__ == "__main__":
+    os.makedirs(DATA_DIR, exist_ok=True)
+    medicine_df = build_medicine_database()
+    generate_dataset(medicine_df)
