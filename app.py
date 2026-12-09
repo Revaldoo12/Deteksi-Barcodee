@@ -1,7 +1,9 @@
 """Streamlit web app for medicine barcode authenticity detection (MobileNetV2 + Llama)."""
 
+import html
 import json
 import os
+import time
 from pathlib import Path
 
 import pandas as pd
@@ -22,6 +24,10 @@ HIST_PATH = BASE_DIR / "models" / "training_history.png"
 TEST_DIR = BASE_DIR / "dataset" / "test"
 
 IMAGE_SIZE = 224
+MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
+LLAMA_COOLDOWN_SECONDS = 5
+LLAMA_MAX_PER_SESSION = 15
+Image.MAX_IMAGE_PIXELS = 25_000_000
 
 
 def inject_custom_css() -> None:
@@ -337,37 +343,42 @@ def ask_llama_groq(prompt: str, model_name: str, api_key: str) -> str:
         if resp.status_code != 404:
             break
 
-    raise RuntimeError(f"{last_resp.status_code} {last_resp.reason}: {last_resp.text}")
+    raise RuntimeError(f"Layanan Groq mengembalikan status {last_resp.status_code}.")
 
 
 def render_llama_menu() -> tuple[str, str, str, str]:
     """Render collapsible popover menu for Llama backend settings."""
+    try:
+        secret_groq_key = st.secrets.get("GROQ_API_KEY", "")
+    except Exception:
+        secret_groq_key = ""
+    secret_groq_key = secret_groq_key or os.getenv("GROQ_API_KEY", "")
+
     with st.popover("Pengaturan Llama"):
-        try:
-            secret_groq_key = st.secrets.get("GROQ_API_KEY", "")
-        except Exception:
-            secret_groq_key = ""
-        secret_groq_key = secret_groq_key or os.getenv("GROQ_API_KEY", "")
-
-        default_idx = 1 if secret_groq_key else 0
-        llama_backend = st.radio("Penyedia AI", ["Ollama (Lokal)", "Groq API"], index=default_idx)
-
-        if llama_backend == "Ollama (Lokal)":
-            ollama_url = st.text_input("Alamat Server Ollama", value="http://localhost:11434")
-            llama_model = st.text_input("Model Ollama", value="llama3.2")
-            groq_key = ""
-        else:
-            if secret_groq_key:
-                groq_key = secret_groq_key
-                st.caption("Kunci API Groq aktif otomatis dari Secrets.")
-            else:
-                groq_key = st.text_input("Kunci API Groq", type="password")
+        if secret_groq_key:
+            llama_backend = "Groq API"
+            groq_key = secret_groq_key
+            ollama_url = ""
+            st.caption("Mode aman aktif: API Key Groq tersimpan di Secrets server.")
             available_models = fetch_groq_llama_models(groq_key)
             if available_models:
                 llama_model = st.selectbox("Model Groq", available_models)
             else:
                 llama_model = st.text_input("Model Groq", value="llama-3.3-70b-versatile")
-            ollama_url = ""
+        else:
+            llama_backend = st.radio("Penyedia AI", ["Ollama (Lokal)", "Groq API"], index=0)
+            if llama_backend == "Ollama (Lokal)":
+                ollama_url = st.text_input("Alamat Server Ollama", value="http://localhost:11434")
+                llama_model = st.text_input("Model Ollama", value="llama3.2")
+                groq_key = ""
+            else:
+                groq_key = st.text_input("Kunci API Groq", type="password")
+                available_models = fetch_groq_llama_models(groq_key)
+                if available_models:
+                    llama_model = st.selectbox("Model Groq", available_models)
+                else:
+                    llama_model = st.text_input("Model Groq", value="llama-3.3-70b-versatile")
+                ollama_url = ""
 
     return llama_backend, llama_model, groq_key, ollama_url
 
@@ -426,6 +437,10 @@ def main():
 
     if "scan_history" not in st.session_state:
         st.session_state.scan_history = []
+    if "llama_calls" not in st.session_state:
+        st.session_state.llama_calls = 0
+    if "last_llama_ts" not in st.session_state:
+        st.session_state.last_llama_ts = 0.0
 
     tab_scan, tab_history, tab_perf = st.tabs(
         ["Pemeriksaan Barcode", "Riwayat Pemeriksaan", "Evaluasi Model"]
@@ -453,9 +468,12 @@ def main():
                         type=["png", "jpg", "jpeg"],
                     )
                     if uploaded:
-                        selected_image = Image.open(uploaded)
-                        input_source_id = f"upload_{uploaded.name}_{uploaded.size}"
-                        auto_barcode = decode_barcode_from_image(selected_image)
+                        if uploaded.size > MAX_UPLOAD_BYTES:
+                            st.error("Ukuran file melebihi batas maksimal 5 MB.")
+                        else:
+                            selected_image = Image.open(uploaded)
+                            input_source_id = f"upload_{uploaded.name}_{uploaded.size}"
+                            auto_barcode = decode_barcode_from_image(selected_image)
                 elif input_mode == "Kamera":
                     cam_photo = st.camera_input("Arahkan kamera ke barcode kemasan obat")
                     if cam_photo:
@@ -556,21 +574,21 @@ def main():
                         st.markdown(
                             f"""
                             <div class="med-card">
-                                <div class="med-title">{med_info['Medicine Name']}</div>
-                                <div class="med-mfg">{med_info['Manufacturer']}</div>
+                                <div class="med-title">{html.escape(str(med_info['Medicine Name']))}</div>
+                                <div class="med-mfg">{html.escape(str(med_info['Manufacturer']))}</div>
                                 <div class="med-grid">
                                     <div>
                                         <div class="field-label">Komposisi</div>
-                                        <div class="field-value">{med_info['Composition']}</div>
+                                        <div class="field-value">{html.escape(str(med_info['Composition']))}</div>
                                     </div>
                                     <div>
                                         <div class="field-label">Kegunaan</div>
-                                        <div class="field-value">{med_info['Uses']}</div>
+                                        <div class="field-value">{html.escape(str(med_info['Uses']))}</div>
                                     </div>
                                 </div>
                                 <div>
                                     <div class="field-label">Efek Samping</div>
-                                    <div class="field-value">{med_info['Side_effects']}</div>
+                                    <div class="field-value">{html.escape(str(med_info['Side_effects']))}</div>
                                 </div>
                             </div>
                             """,
@@ -580,16 +598,16 @@ def main():
                         st.markdown(
                             f"""
                             <div class="med-card">
-                                <div class="med-title">{qr_info['name']}</div>
+                                <div class="med-title">{html.escape(str(qr_info['name']))}</div>
                                 <div class="med-mfg">Data Terbaca dari QR Code</div>
                                 <div class="med-grid">
                                     <div>
                                         <div class="field-label">Kemasan</div>
-                                        <div class="field-value">{qr_info['packaging'] or '-'}</div>
+                                        <div class="field-value">{html.escape(str(qr_info['packaging'] or '-'))}</div>
                                     </div>
                                     <div>
                                         <div class="field-label">Harga Tercatat</div>
-                                        <div class="field-value">{qr_info['price'] or '-'}</div>
+                                        <div class="field-value">{html.escape(str(qr_info['price'] or '-'))}</div>
                                     </div>
                                 </div>
                             </div>
@@ -621,22 +639,30 @@ def main():
                 prompt = build_llama_prompt(pred_label, confidence, raw_code, checksum_ok, llama_context)
 
                 if st.button("Minta Penjelasan Llama", type="primary", use_container_width=True):
-                    with st.spinner("Menghubungi Llama..."):
-                        try:
-                            if llama_backend == "Ollama (Lokal)":
-                                reply = ask_llama_ollama(prompt, llama_model, ollama_url)
-                            else:
-                                if not groq_key:
-                                    st.warning("Masukkan Kunci API Groq di sidebar terlebih dahulu.")
-                                    st.stop()
-                                reply = ask_llama_groq(prompt, llama_model, groq_key)
-                            with st.container(border=True):
-                                st.markdown(reply)
-                        except Exception as exc:
-                            st.warning(
-                                f"Tidak dapat terhubung ke {llama_backend} ({exc}). "
-                                "Pastikan Ollama sudah berjalan atau Kunci API Groq valid."
-                            )
+                    now = time.time()
+                    if st.session_state.llama_calls >= LLAMA_MAX_PER_SESSION:
+                        st.warning("Batas permintaan Llama per sesi tercapai. Muat ulang halaman untuk sesi baru.")
+                    elif now - st.session_state.last_llama_ts < LLAMA_COOLDOWN_SECONDS:
+                        st.warning(f"Tunggu {LLAMA_COOLDOWN_SECONDS} detik sebelum meminta analisis lagi.")
+                    else:
+                        with st.spinner("Menghubungi Llama..."):
+                            try:
+                                if llama_backend == "Ollama (Lokal)":
+                                    reply = ask_llama_ollama(prompt, llama_model, ollama_url)
+                                else:
+                                    if not groq_key:
+                                        st.warning("Kunci API Groq belum tersedia.")
+                                        st.stop()
+                                    reply = ask_llama_groq(prompt, llama_model, groq_key)
+                                st.session_state.llama_calls += 1
+                                st.session_state.last_llama_ts = time.time()
+                                with st.container(border=True):
+                                    st.markdown(reply)
+                            except Exception:
+                                st.warning(
+                                    f"Tidak dapat terhubung ke {llama_backend}. "
+                                    "Silakan coba beberapa saat lagi."
+                                )
 
     with tab_history:
         st.subheader("Riwayat Pemeriksaan Sesi Ini")
