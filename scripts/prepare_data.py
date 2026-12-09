@@ -95,58 +95,85 @@ def load_qr_image(qr_path: Path) -> Image.Image:
     return canvas
 
 
-def augment_authentic(img: Image.Image, rng: random.Random) -> Image.Image:
-    """Apply subtle, realistic camera variations without degrading code quality."""
-    angle = rng.uniform(-3.5, 3.5)
-    out = img.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=(255, 255, 255))
-    out = ImageEnhance.Brightness(out).enhance(rng.uniform(0.92, 1.06))
-    out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.95, 1.08))
+def augment_authentic(img: Image.Image, rng: random.Random, np_rng: np.random.Generator) -> Image.Image:
+    """Mix clean digital codes (35%) and realistic phone-camera variations (65%)."""
+    if rng.random() < 0.35:
+        # Clean digital / direct upload representation
+        scale = rng.uniform(0.82, 1.0)
+        if scale >= 0.98:
+            return img.copy()
+        new_size = int(IMAGE_SIZE * scale)
+        canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (255, 255, 255))
+        resized = img.resize((new_size, new_size), Image.Resampling.NEAREST)
+        off = (IMAGE_SIZE - new_size) // 2
+        canvas.paste(resized, (off, off))
+        return canvas
+
+    # Realistic phone-camera representation
+    scale = rng.uniform(0.65, 0.92)
+    new_size = int(IMAGE_SIZE * scale)
+    bg_val = rng.randint(232, 255)
+    bg_color = (bg_val, max(224, bg_val - rng.randint(0, 5)), max(224, bg_val - rng.randint(0, 7)))
+    canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), bg_color)
+    resized = img.resize((new_size, new_size), Image.Resampling.BILINEAR)
+    max_off = IMAGE_SIZE - new_size
+    x_off = rng.randint(0, max_off)
+    y_off = rng.randint(0, max_off)
+    canvas.paste(resized, (x_off, y_off))
+
+    angle = rng.uniform(-8.0, 8.0)
+    out = canvas.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=bg_color)
+    out = ImageEnhance.Brightness(out).enhance(rng.uniform(0.84, 1.10))
+    out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.85, 1.12))
+
+    arr = np.array(out, dtype=np.int16)
+    noise = np_rng.normal(0, 3.5, size=arr.shape)
+    out = Image.fromarray(np.clip(arr + noise, 0, 255).astype(np.uint8))
     return out
 
 
 def apply_counterfeit_defect(
     img: Image.Image, defect_type: str, rng: random.Random, np_rng: np.random.Generator
 ) -> Image.Image:
-    """Simulate counterfeiting or poor reprint defects on a barcode/QR image."""
+    """Simulate true counterfeiting/tampering defects rather than normal camera lighting."""
     out = img.copy()
 
     if defect_type == "blur_low_dpi":
-        low_res = out.resize((72, 72), Image.Resampling.BILINEAR)
+        low_res = out.resize((52, 52), Image.Resampling.BILINEAR)
         out = low_res.resize((IMAGE_SIZE, IMAGE_SIZE), Image.Resampling.BILINEAR)
-        out = out.filter(ImageFilter.GaussianBlur(radius=rng.uniform(1.4, 2.4)))
+        out = out.filter(ImageFilter.GaussianBlur(radius=rng.uniform(2.0, 3.0)))
 
     elif defect_type == "broken_lines":
         draw = ImageDraw.Draw(out)
-        for _ in range(rng.randint(4, 9)):
-            y = rng.randint(45, 175)
-            x1 = rng.randint(15, 100)
-            x2 = rng.randint(x1 + 30, 210)
-            width = rng.randint(2, 5)
+        for _ in range(rng.randint(6, 12)):
+            y = rng.randint(35, 185)
+            x1 = rng.randint(15, 95)
+            x2 = rng.randint(x1 + 40, 210)
+            width = rng.randint(3, 6)
             color = rng.choice([(255, 255, 255), (210, 210, 210)])
-            draw.line([(x1, y), (x2, y + rng.randint(-8, 8))], fill=color, width=width)
+            draw.line([(x1, y), (x2, y + rng.randint(-10, 10))], fill=color, width=width)
 
     elif defect_type == "ink_noise":
         arr = np.array(out, dtype=np.int16)
-        speckle = np_rng.normal(0, 38, size=arr.shape)
+        speckle = np_rng.normal(0, 48, size=arr.shape)
         arr = np.clip(arr + speckle, 0, 255).astype(np.uint8)
-        salt_mask = np_rng.random(arr.shape[:2]) < 0.045
+        salt_mask = np_rng.random(arr.shape[:2]) < 0.065
         arr[salt_mask] = rng.choice([0, 255])
         out = Image.fromarray(arr)
 
     elif defect_type == "distorted_aspect":
-        squashed = out.resize((IMAGE_SIZE, rng.randint(110, 150)), Image.Resampling.BILINEAR)
-        canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (242, 242, 242))
+        squashed = out.resize((IMAGE_SIZE, rng.randint(85, 120)), Image.Resampling.BILINEAR)
+        canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (255, 255, 255))
         y_off = (IMAGE_SIZE - squashed.height) // 2
         canvas.paste(squashed, (0, y_off))
-        out = canvas.rotate(rng.uniform(-12, 12), fillcolor=(242, 242, 242))
+        out = canvas.rotate(rng.uniform(-14, 14), fillcolor=(255, 255, 255))
 
     elif defect_type == "faded_tampered":
-        out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.28, 0.48))
-        out = ImageEnhance.Brightness(out).enhance(rng.uniform(1.05, 1.22))
+        out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.22, 0.38))
         draw = ImageDraw.Draw(out)
-        rx1 = rng.randint(40, 120)
-        ry1 = rng.randint(55, 125)
-        draw.rectangle([rx1, ry1, rx1 + rng.randint(35, 65), ry1 + rng.randint(18, 35)], fill=(235, 235, 235))
+        rx1 = rng.randint(35, 110)
+        ry1 = rng.randint(45, 120)
+        draw.rectangle([rx1, ry1, rx1 + rng.randint(45, 75), ry1 + rng.randint(28, 45)], fill=(240, 240, 240))
 
     return out
 
@@ -193,7 +220,7 @@ def generate_dataset(df: pd.DataFrame) -> None:
             row = df.iloc[asli_indices[asli_pos]]
             asli_pos += 1
             code = str(row["Barcode"])
-            img = augment_authentic(render_ean13_image(code), rng)
+            img = augment_authentic(render_ean13_image(code), rng, np_rng)
             rel_path = f"{split}/asli/asli_{split}_{i:03d}_{code}.png"
             img.save(DATASET_DIR / rel_path)
             records.append(
@@ -238,7 +265,7 @@ def generate_dataset(df: pd.DataFrame) -> None:
         for i in range(SPLITS_QR[split]):
             qr_path = qr_asli_files[qr_asli_pos]
             qr_asli_pos += 1
-            img = augment_authentic(load_qr_image(qr_path), rng)
+            img = augment_authentic(load_qr_image(qr_path), rng, np_rng)
             rel_path = f"{split}/asli/qr_asli_{split}_{i:03d}.png"
             img.save(DATASET_DIR / rel_path)
             records.append(

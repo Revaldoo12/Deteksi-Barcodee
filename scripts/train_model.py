@@ -17,7 +17,7 @@ MODELS_DIR = BASE_DIR / "models"
 
 IMAGE_SIZE = 224
 BATCH_SIZE = 32
-EPOCHS = 6
+EPOCHS = 8
 LR = 1e-3
 
 
@@ -29,8 +29,8 @@ def build_dataloaders():
     train_tf = transforms.Compose(
         [
             transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
-            transforms.RandomRotation(4, fill=(255, 255, 255)),
-            transforms.ColorJitter(brightness=0.08, contrast=0.08),
+            transforms.RandomAffine(degrees=8, translate=(0.05, 0.05), scale=(0.86, 1.05), fill=(255, 255, 255)),
+            transforms.ColorJitter(brightness=0.18, contrast=0.18),
             transforms.ToTensor(),
             transforms.Normalize(mean, std),
         ]
