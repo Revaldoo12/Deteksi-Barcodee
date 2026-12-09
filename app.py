@@ -3,7 +3,9 @@
 import html
 import json
 import os
+import threading
 import time
+from collections import deque
 from pathlib import Path
 
 import pandas as pd
@@ -27,7 +29,34 @@ IMAGE_SIZE = 224
 MAX_UPLOAD_BYTES = 5 * 1024 * 1024  # 5 MB
 LLAMA_COOLDOWN_SECONDS = 5
 LLAMA_MAX_PER_SESSION = 15
+GLOBAL_LLAMA_MAX_PER_MIN = 20
+GLOBAL_INFER_MAX_PER_MIN = 60
 Image.MAX_IMAGE_PIXELS = 25_000_000
+
+
+@st.cache_resource
+def get_global_limiters() -> dict:
+    """Process-wide sliding-window rate limiters shared across all visitor sessions."""
+    return {
+        "lock": threading.Lock(),
+        "llama_ts": deque(),
+        "infer_ts": deque(),
+    }
+
+
+def allow_global_request(bucket: str, max_per_min: int) -> bool:
+    """Return True if request is within global per-minute budget, else False."""
+    limiters = get_global_limiters()
+    now = time.time()
+    cutoff = now - 60.0
+    with limiters["lock"]:
+        q = limiters[bucket]
+        while q and q[0] < cutoff:
+            q.popleft()
+        if len(q) >= max_per_min:
+            return False
+        q.append(now)
+        return True
 
 
 def inject_custom_css() -> None:
@@ -507,6 +536,8 @@ def main():
             st.subheader("Hasil Pemeriksaan")
             if selected_image is None:
                 st.info("Unggah gambar barcode atau pilih sampel uji di panel kiri untuk memulai.")
+            elif not allow_global_request("infer_ts", GLOBAL_INFER_MAX_PER_MIN):
+                st.error("Server sedang sibuk menerima banyak permintaan. Silakan tunggu 1 menit lalu coba lagi.")
             else:
                 pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
                 raw_code = barcode_input.strip()
@@ -644,6 +675,8 @@ def main():
                         st.warning("Batas permintaan Llama per sesi tercapai. Muat ulang halaman untuk sesi baru.")
                     elif now - st.session_state.last_llama_ts < LLAMA_COOLDOWN_SECONDS:
                         st.warning(f"Tunggu {LLAMA_COOLDOWN_SECONDS} detik sebelum meminta analisis lagi.")
+                    elif not allow_global_request("llama_ts", GLOBAL_LLAMA_MAX_PER_MIN):
+                        st.warning("Batas permintaan AI global per menit tercapai. Tunggu sebentar lalu coba lagi.")
                     else:
                         with st.spinner("Menghubungi Llama..."):
                             try:
