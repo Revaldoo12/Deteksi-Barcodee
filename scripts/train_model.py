@@ -18,7 +18,7 @@ MODELS_DIR = BASE_DIR / "models"
 IMAGE_SIZE = 224
 BATCH_SIZE = 32
 EPOCHS = 8
-LR = 1e-3
+LR = 6e-4
 
 
 def build_dataloaders():
@@ -58,8 +58,8 @@ def build_model(num_classes: int = 2) -> nn.Module:
     model = models.mobilenet_v2(weights=models.MobileNet_V2_Weights.DEFAULT)
     for param in model.features.parameters():
         param.requires_grad = False
-    # Unfreeze the last feature block for barcode-specific fine-tuning
-    for param in model.features[-2:].parameters():
+    # Unfreeze the last 3 feature blocks for Barcode + QR fine-tuning
+    for param in model.features[-3:].parameters():
         param.requires_grad = True
 
     in_features = model.classifier[1].in_features

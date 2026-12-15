@@ -22,10 +22,10 @@ RAW_CSV = DATA_DIR / "Medicine_Details.csv"
 DB_CSV = DATA_DIR / "Medicine_Details_with_Barcode.csv"
 
 IMAGE_SIZE = 224
-EAN_PER_CLASS = 500
-QR_PER_CLASS = 500
-SPLITS_EAN = {"train": 350, "val": 75, "test": 75}
-SPLITS_QR = {"train": 350, "val": 75, "test": 75}
+EAN_PER_CLASS = 600
+QR_PER_CLASS = 600
+SPLITS_EAN = {"train": 420, "val": 90, "test": 90}
+SPLITS_QR = {"train": 420, "val": 90, "test": 90}
 RANDOM_SEED = 42
 
 
@@ -84,9 +84,11 @@ def render_ean13_image(code12_or_13: str) -> Image.Image:
     return canvas
 
 
-def load_qr_image(qr_path: Path) -> Image.Image:
-    """Load a QR image and center it on a crisp 224x224 white canvas."""
+def load_qr_image(qr_path: Path, tight_fit: bool = False) -> Image.Image:
+    """Load a QR image onto a crisp 224x224 white canvas (tight or standard quiet zone)."""
     qr = Image.open(qr_path).convert("RGB")
+    if tight_fit:
+        return qr.resize((IMAGE_SIZE, IMAGE_SIZE), Image.Resampling.NEAREST)
     canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (255, 255, 255))
     target = int(IMAGE_SIZE * 0.86)
     resized = qr.resize((target, target), Image.Resampling.NEAREST)
@@ -96,15 +98,15 @@ def load_qr_image(qr_path: Path) -> Image.Image:
 
 
 def augment_authentic(img: Image.Image, rng: random.Random, np_rng: np.random.Generator) -> Image.Image:
-    """Mix clean digital codes (35%) and realistic phone-camera variations (65%)."""
-    if rng.random() < 0.35:
-        # Clean digital / direct upload representation
-        scale = rng.uniform(0.82, 1.0)
-        if scale >= 0.98:
+    """Mix clean digital codes (45%) and realistic phone-camera variations (55%)."""
+    if rng.random() < 0.45:
+        scale = rng.uniform(0.76, 1.0)
+        if scale >= 0.96:
             return img.copy()
         new_size = int(IMAGE_SIZE * scale)
         canvas = Image.new("RGB", (IMAGE_SIZE, IMAGE_SIZE), (255, 255, 255))
-        resized = img.resize((new_size, new_size), Image.Resampling.NEAREST)
+        resample = rng.choice([Image.Resampling.NEAREST, Image.Resampling.LANCZOS])
+        resized = img.resize((new_size, new_size), resample)
         off = (IMAGE_SIZE - new_size) // 2
         canvas.paste(resized, (off, off))
         return canvas
@@ -265,7 +267,7 @@ def generate_dataset(df: pd.DataFrame) -> None:
         for i in range(SPLITS_QR[split]):
             qr_path = qr_asli_files[qr_asli_pos]
             qr_asli_pos += 1
-            img = augment_authentic(load_qr_image(qr_path), rng, np_rng)
+            img = augment_authentic(load_qr_image(qr_path, tight_fit=(i % 3 == 0)), rng, np_rng)
             rel_path = f"{split}/asli/qr_asli_{split}_{i:03d}.png"
             img.save(DATASET_DIR / rel_path)
             records.append(

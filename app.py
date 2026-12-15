@@ -62,91 +62,90 @@ def allow_global_request(bucket: str, max_per_min: int) -> bool:
 
 
 def inject_custom_css() -> None:
-    """Apply restrained, clinical-grade dashboard styling."""
+    """Apply clinical daylight typography and restrained structural hierarchy."""
     st.markdown(
         """
         <style>
         .block-container {
             padding-top: 1.8rem;
             padding-bottom: 2.5rem;
-            max-width: 1140px;
-        }
-        .app-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-            padding-bottom: 1rem;
-            margin-bottom: 1.4rem;
-            gap: 1rem;
-            flex-wrap: wrap;
+            max-width: 1120px;
         }
         .app-title {
-            font-size: 1.75rem;
+            font-size: 1.7rem;
             font-weight: 700;
-            letter-spacing: -0.02em;
-            color: #F1F5F9;
+            letter-spacing: -0.025em;
+            color: #111827;
             margin: 0;
+            line-height: 1.2;
         }
         .app-subtitle {
             font-size: 0.92rem;
-            color: #94A3B8;
+            color: #4B5563;
             margin-top: 0.25rem;
         }
         .header-stats {
             display: flex;
             gap: 1.25rem;
-            font-size: 0.85rem;
-            color: #94A3B8;
+            font-size: 0.84rem;
+            color: #4B5563;
+            font-variant-numeric: tabular-nums;
         }
         .header-stats strong {
-            color: #2DD4BF;
+            color: #0F766E;
             font-weight: 600;
         }
-        .result-banner-ok {
-            background: rgba(13, 148, 136, 0.14);
-            border: 1px solid rgba(45, 212, 191, 0.35);
-            border-radius: 10px;
-            padding: 0.95rem 1.15rem;
+        .verdict-ok {
+            background: #ECFDF5;
+            border: 1px solid #A7F3D0;
+            border-left: 4px solid #0F766E;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
             margin-bottom: 0.9rem;
         }
-        .result-banner-bad {
-            background: rgba(220, 38, 38, 0.12);
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            border-radius: 10px;
-            padding: 0.95rem 1.15rem;
+        .verdict-bad {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-left: 4px solid #B91C1C;
+            border-radius: 6px;
+            padding: 1rem 1.2rem;
             margin-bottom: 0.9rem;
         }
-        .result-heading {
-            font-size: 1.05rem;
+        .verdict-heading {
+            font-size: 1.04rem;
             font-weight: 700;
+            color: #111827;
             margin-bottom: 0.15rem;
         }
-        .result-sub {
+        .verdict-sub {
             font-size: 0.88rem;
-            color: #CBD5E1;
+            color: #374151;
+            font-variant-numeric: tabular-nums;
         }
-        .med-card {
-            background: #131C26;
-            border: 1px solid rgba(148, 163, 184, 0.18);
-            border-radius: 10px;
-            padding: 1.1rem 1.25rem;
-            margin-top: 0.75rem;
+        .med-dossier {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 6px;
+            padding: 1.15rem 1.3rem;
+            margin-top: 0.85rem;
         }
         .med-title {
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             font-weight: 700;
-            color: #F8FAFC;
+            color: #111827;
         }
         .med-mfg {
-            font-size: 0.85rem;
-            color: #2DD4BF;
-            margin-bottom: 0.85rem;
+            font-size: 0.84rem;
+            color: #0F766E;
+            font-weight: 500;
+            padding-bottom: 0.75rem;
+            margin-bottom: 0.8rem;
+            border-bottom: 1px solid #E5E7EB;
         }
         .med-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.85rem 1.25rem;
+            gap: 0.9rem 1.4rem;
             margin-bottom: 0.8rem;
         }
         @media (max-width: 640px) {
@@ -155,16 +154,17 @@ def inject_custom_css() -> None:
             }
         }
         .field-label {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #94A3B8;
-            margin-bottom: 0.15rem;
+            color: #6B7280;
+            margin-bottom: 0.18rem;
+            font-weight: 600;
         }
         .field-value {
             font-size: 0.9rem;
-            color: #E2E8F0;
-            line-height: 1.45;
+            color: #1F2937;
+            line-height: 1.5;
         }
         [data-testid="stHeaderActionElements"] {
             display: none !important;
@@ -465,13 +465,11 @@ def main():
     head_left, head_right = st.columns([3, 1], vertical_alignment="bottom")
     with head_left:
         st.markdown(
-            f"""
-            <div class="app-header" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0.4rem;">
-                <div>
-                    <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
-                    <div class="app-subtitle">
-                        Verifikasi visual barcode dengan MobileNetV2, validasi EAN-13, dan analisis Llama.
-                    </div>
+            """
+            <div>
+                <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
+                <div class="app-subtitle">
+                    Verifikasi visual barcode dengan MobileNetV2, validasi database terdaftar, dan ringkasan Llama.
                 </div>
             </div>
             """,
@@ -489,7 +487,7 @@ def main():
         )
         llama_backend, llama_model, groq_key, ollama_url = render_llama_menu()
 
-    st.markdown("<hr style='margin: 0.6rem 0 1.2rem 0; border-color: rgba(148,163,184,0.2);'>", unsafe_allow_html=True)
+    st.markdown("<hr style='margin: 0.75rem 0 1.25rem 0; border: none; border-top: 1px solid #E5E7EB;'>", unsafe_allow_html=True)
 
     if "scan_history" not in st.session_state:
         st.session_state.scan_history = []
@@ -601,9 +599,9 @@ def main():
                 if final_authentic and pred_label == "asli":
                     st.markdown(
                         f"""
-                        <div class="result-banner-ok">
-                            <div class="result-heading">Status Akhir: TERVERIFIKASI ASLI</div>
-                            <div class="result-sub">Visual CNN: Asli ({confidence:.2%}) • Data cocok di database terdaftar.</div>
+                        <div class="verdict-ok">
+                            <div class="verdict-heading">Status Akhir: TERVERIFIKASI ASLI</div>
+                            <div class="verdict-sub">Visual CNN: Asli ({confidence:.2%}) • Data cocok di database terdaftar.</div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -611,9 +609,9 @@ def main():
                 elif pred_label == "asli" and raw_code and not is_registered:
                     st.markdown(
                         f"""
-                        <div class="result-banner-bad">
-                            <div class="result-heading">Status Akhir: PALSU / TIDAK TERDAFTAR</div>
-                            <div class="result-sub">Cetakan visual terlihat mulus ({confidence:.2%}), tetapi produk/ID tidak terdaftar di database resmi.</div>
+                        <div class="verdict-bad">
+                            <div class="verdict-heading">Status Akhir: PALSU / TIDAK TERDAFTAR</div>
+                            <div class="verdict-sub">Cetakan visual terlihat mulus ({confidence:.2%}), tetapi produk/ID tidak terdaftar di database resmi.</div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -621,9 +619,9 @@ def main():
                 else:
                     st.markdown(
                         f"""
-                        <div class="result-banner-bad">
-                            <div class="result-heading">Status Akhir: PALSU / MENCURIGAKAN</div>
-                            <div class="result-sub">Keyakinan visual MobileNetV2: <b>{confidence:.2%}</b></div>
+                        <div class="verdict-bad">
+                            <div class="verdict-heading">Status Akhir: PALSU / MENCURIGAKAN</div>
+                            <div class="verdict-sub">Keyakinan visual MobileNetV2: <b>{confidence:.2%}</b></div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -645,7 +643,7 @@ def main():
                     if med_info:
                         st.markdown(
                             f"""
-                            <div class="med-card">
+                            <div class="med-dossier">
                                 <div class="med-title">{html.escape(str(med_info['Medicine Name']))}</div>
                                 <div class="med-mfg">{html.escape(str(med_info['Manufacturer']))}</div>
                                 <div class="med-grid">
@@ -669,7 +667,7 @@ def main():
                     elif qr_info:
                         st.markdown(
                             f"""
-                            <div class="med-card">
+                            <div class="med-dossier">
                                 <div class="med-title">{html.escape(str(qr_info['name']))}</div>
                                 <div class="med-mfg">Data Terbaca dari QR Code</div>
                                 <div class="med-grid">
