@@ -10,12 +10,13 @@ from collections import deque
 from pathlib import Path
 
 import pandas as pd
+import numpy as np
 import requests
 import streamlit as st
 import torch
 import torch.nn as nn
 import zxingcpp
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 from torchvision import models, transforms
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -449,6 +450,58 @@ def inject_custom_css() -> None:
             border-bottom: 1px solid #F1F5F9;
         }
 
+        /* Image Forensic Strip */
+        .forensic-strip {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.6rem;
+            margin: 0.65rem 0 0.9rem 0;
+        }
+        @media (max-width: 640px) {
+            .forensic-strip {
+                grid-template-columns: 1fr;
+            }
+        }
+        .forensic-item {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 0.55rem 0.75rem;
+        }
+        .forensic-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            font-weight: 600;
+        }
+        .forensic-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #0F172A;
+            margin-top: 0.1rem;
+        }
+        .cv-box-label {
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #475569;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.35rem;
+        }
+        .app-footer {
+            margin-top: 2.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #E2E8F0;
+            font-size: 0.78rem;
+            color: #64748B;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
         [data-testid="stHeaderActionElements"] {
             display: none !important;
         }
@@ -493,34 +546,168 @@ def load_cnn_model():
     return model, idx_to_class
 
 
-def predict_barcode_image(image: Image.Image, model, idx_to_class: dict) -> tuple[str, float, dict]:
-    """Run MobileNetV2 inference on a PIL image."""
-    tf = transforms.Compose(
+def _build_inference_transform():
+    return transforms.Compose(
         [
             transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
             transforms.ToTensor(),
             transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225]),
         ]
     )
-    tensor = tf(image.convert("RGB")).unsqueeze(0)
+
+
+def locate_and_decode_barcode(image: Image.Image) -> dict:
+    """Detect barcode/QR with multi-pass zxing-cpp and extract padded ROI."""
+    rgb = image.convert("RGB")
+    passes = [
+        rgb,
+        ImageOps.autocontrast(rgb),
+        rgb.filter(ImageFilter.SHARPEN),
+    ]
+    for candidate in passes:
+        results = zxingcpp.read_barcodes(candidate)
+        for res in results:
+            if not res.text:
+                continue
+            pos = res.position
+            xs = [pos.top_left.x, pos.top_right.x, pos.bottom_right.x, pos.bottom_left.x]
+            ys = [pos.top_left.y, pos.top_right.y, pos.bottom_right.y, pos.bottom_left.y]
+            w, h = rgb.size
+            x1, x2 = max(0, min(xs)), min(w, max(xs))
+            y1, y2 = max(0, min(ys)), min(h, max(ys))
+            bbox = (x1, y1, x2, y2) if (x2 - x1 > 10 and y2 - y1 > 10) else None
+            if bbox:
+                pad_x = max(12, int((x2 - x1) * 0.18))
+                pad_y = max(12, int((y2 - y1) * 0.18))
+                roi = rgb.crop((max(0, x1 - pad_x), max(0, y1 - pad_y), min(w, x2 + pad_x), min(h, y2 + pad_y)))
+            else:
+                roi = rgb
+            return {
+                "text": res.text.strip(),
+                "format": str(res.format),
+                "bbox": bbox,
+                "roi_image": roi,
+            }
+    return {"text": "", "format": "", "bbox": None, "roi_image": rgb}
+
+
+def analyze_image_quality(image: Image.Image) -> dict:
+    """Compute lightweight sharpness and contrast diagnostics on the inspected ROI."""
+    gray = np.asarray(image.convert("L"), dtype=np.float32)
+    if gray.shape[0] < 4 or gray.shape[1] < 4:
+        return {"sharpness_label": "-", "sharpness_score": 0.0, "contrast_label": "-", "contrast_score": 0.0}
+    gx = np.diff(gray, axis=1)
+    gy = np.diff(gray, axis=0)
+    sharpness = float((np.mean(gx ** 2) + np.mean(gy ** 2)) * 0.5)
+    p5, p95 = np.percentile(gray, [5, 95])
+    contrast = float(p95 - p5)
+
+    if sharpness >= 450:
+        sharp_lbl = "Tajam"
+    elif sharpness >= 120:
+        sharp_lbl = "Sedang"
+    else:
+        sharp_lbl = "Buram"
+
+    if contrast >= 140:
+        cont_lbl = "Tinggi"
+    elif contrast >= 70:
+        cont_lbl = "Sedang"
+    else:
+        cont_lbl = "Rendah"
+
+    return {
+        "sharpness_label": sharp_lbl,
+        "sharpness_score": sharpness,
+        "contrast_label": cont_lbl,
+        "contrast_score": contrast,
+    }
+
+
+def predict_barcode_image(image: Image.Image, model, idx_to_class: dict) -> tuple[str, float, dict, int]:
+    """Run 3-view Test-Time Augmentation (TTA) MobileNetV2 inference on a PIL image."""
+    rgb = image.convert("RGB")
+    views = [
+        rgb,
+        ImageOps.autocontrast(rgb),
+        rgb.filter(ImageFilter.SHARPEN),
+    ]
+    tf = _build_inference_transform()
+    batch = torch.stack([tf(v) for v in views], dim=0)
     with torch.no_grad():
-        logits = model(tensor)
-        probs = torch.softmax(logits, dim=1)[0].numpy()
+        logits = model(batch)
+        probs = torch.softmax(logits, dim=1).mean(dim=0).numpy()
 
     pred_idx = int(probs.argmax())
     pred_label = idx_to_class[pred_idx]
     confidence = float(probs[pred_idx])
     prob_map = {idx_to_class[i]: float(probs[i]) for i in range(len(probs))}
-    return pred_label, confidence, prob_map
+    return pred_label, confidence, prob_map, pred_idx
 
 
-def decode_barcode_from_image(image: Image.Image) -> str:
-    """Automatically decode barcode digits from an image using zxing-cpp."""
-    results = zxingcpp.read_barcodes(image.convert("RGB"))
-    for res in results:
-        if res.text:
-            return res.text.strip()
-    return ""
+def generate_gradcam_overlay(roi_image: Image.Image, model, target_class_idx: int) -> Image.Image:
+    """Compute Grad-CAM saliency overlay on MobileNetV2's last convolutional block."""
+    rgb = roi_image.convert("RGB")
+    tf = _build_inference_transform()
+    tensor = tf(rgb).unsqueeze(0).requires_grad_(True)
+
+    activations = []
+    gradients = []
+    target_layer = model.features[-1]
+
+    def fwd_hook(_module, _inp, out):
+        activations.append(out)
+
+    def bwd_hook(_module, _grad_in, grad_out):
+        gradients.append(grad_out[0])
+
+    h_fwd = target_layer.register_forward_hook(fwd_hook)
+    h_bwd = target_layer.register_full_backward_hook(bwd_hook)
+    try:
+        model.zero_grad(set_to_none=True)
+        out = model(tensor)
+        score = out[0, target_class_idx]
+        score.backward()
+
+        act = activations[0].detach()[0]
+        grad = gradients[0].detach()[0]
+        weights = grad.mean(dim=(1, 2))
+        cam = torch.relu((weights[:, None, None] * act).sum(dim=0)).numpy()
+        if cam.max() > 1e-8:
+            cam = (cam - cam.min()) / (cam.max() - cam.min())
+        else:
+            cam = np.zeros_like(cam)
+    finally:
+        h_fwd.remove()
+        h_bwd.remove()
+        model.zero_grad(set_to_none=True)
+
+    cam_img = Image.fromarray(np.uint8(cam * 255)).resize(rgb.size, Image.Resampling.BILINEAR)
+    heat = np.asarray(cam_img, dtype=np.float32) / 255.0
+
+    # Clinical heatmap ramp: transparent cool -> amber -> crimson
+    r = np.clip(heat * 2.2, 0.0, 1.0) * 235.0
+    g = np.clip(1.4 - np.abs(heat - 0.55) * 2.6, 0.0, 1.0) * 185.0
+    b = np.clip(1.0 - heat * 1.8, 0.0, 1.0) * 160.0
+    heat_rgb = np.stack([r, g, b], axis=-1).astype(np.uint8)
+
+    base = np.asarray(rgb, dtype=np.float32)
+    alpha = (0.18 + 0.45 * heat)[..., None]
+    blended = np.clip(base * (1.0 - alpha) + heat_rgb * alpha, 0, 255).astype(np.uint8)
+    return Image.fromarray(blended)
+
+
+def draw_bbox_overlay(image: Image.Image, bbox: tuple | None, fmt: str, is_ok: bool) -> Image.Image:
+    """Draw a clean bounding box around the detected barcode/QR region."""
+    canvas = image.convert("RGB").copy()
+    if bbox is None:
+        return canvas
+    draw = ImageDraw.Draw(canvas)
+    color = (15, 118, 110) if is_ok else (185, 28, 28)
+    x1, y1, x2, y2 = bbox
+    width = max(2, min(canvas.size) // 90)
+    draw.rectangle([x1, y1, x2, y2], outline=color, width=width)
+    return canvas
 
 
 def is_valid_ean13(code: str) -> bool:
@@ -792,8 +979,8 @@ def main():
     if "last_llama_ts" not in st.session_state:
         st.session_state.last_llama_ts = 0.0
 
-    tab_scan, tab_history, tab_perf = st.tabs(
-        ["Pemeriksaan Barcode", "Riwayat Pemeriksaan", "Evaluasi Model"]
+    tab_scan, tab_catalog, tab_history, tab_perf = st.tabs(
+        ["Pemeriksaan Barcode", "Katalog Database Obat", "Riwayat Pemeriksaan", "Evaluasi Model"]
     )
 
     with tab_scan:
@@ -813,6 +1000,7 @@ def main():
                 )
 
                 selected_image = None
+                scan_meta = {"text": "", "format": "", "bbox": None, "roi_image": None}
                 auto_barcode = ""
                 input_source_id = "empty"
 
@@ -827,13 +1015,15 @@ def main():
                         else:
                             selected_image = Image.open(uploaded)
                             input_source_id = f"upload_{uploaded.name}_{uploaded.size}"
-                            auto_barcode = decode_barcode_from_image(selected_image)
+                            scan_meta = locate_and_decode_barcode(selected_image)
+                            auto_barcode = scan_meta["text"]
                 elif input_mode == "Kamera":
                     cam_photo = st.camera_input("Arahkan kamera ke barcode kemasan obat")
                     if cam_photo:
                         selected_image = Image.open(cam_photo)
                         input_source_id = f"cam_{cam_photo.size}"
-                        auto_barcode = decode_barcode_from_image(selected_image)
+                        scan_meta = locate_and_decode_barcode(selected_image)
+                        auto_barcode = scan_meta["text"]
                 else:
                     sample_cls = st.selectbox("Kategori sampel", ["asli", "palsu"])
                     sample_files = sorted((TEST_DIR / sample_cls).glob("*.png"))
@@ -841,7 +1031,8 @@ def main():
                         chosen = st.selectbox("File sampel", sample_files, format_func=lambda p: p.name)
                         selected_image = Image.open(chosen)
                         input_source_id = f"sample_{chosen.name}"
-                        auto_barcode = decode_barcode_from_image(selected_image)
+                        scan_meta = locate_and_decode_barcode(selected_image)
+                        auto_barcode = scan_meta["text"]
                         if not auto_barcode:
                             parts = chosen.stem.split("_")
                             if len(parts) >= 4 and parts[3].isdigit():
@@ -901,7 +1092,9 @@ def main():
             elif not allow_global_request("infer_ts", GLOBAL_INFER_MAX_PER_MIN):
                 st.error("Server sedang sibuk menerima banyak permintaan. Silakan tunggu 1 menit lalu coba lagi.")
             else:
-                pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
+                roi_img = scan_meta["roi_image"] if scan_meta["roi_image"] is not None else selected_image
+                pred_label, confidence, prob_map, pred_idx = predict_barcode_image(roi_img, model, idx_to_class)
+                quality = analyze_image_quality(roi_img)
                 raw_code = auto_barcode.strip() or barcode_input.strip()
                 is_ean = raw_code.isdigit() and len(raw_code) == 13
                 checksum_ok = is_valid_ean13(raw_code) if is_ean else None
@@ -1018,9 +1211,39 @@ def main():
                     <div class="conf-track">
                         <div class="conf-fill" style="width: {bar_pct:.1f}%; background: {bar_color};"></div>
                     </div>
+                    <div class="forensic-strip">
+                        <div class="forensic-item">
+                            <div class="forensic-label">Ketajaman Citra</div>
+                            <div class="forensic-val">{quality['sharpness_label']} ({quality['sharpness_score']:.0f})</div>
+                        </div>
+                        <div class="forensic-item">
+                            <div class="forensic-label">Kontras Cetak</div>
+                            <div class="forensic-val">{quality['contrast_label']} ({quality['contrast_score']:.0f})</div>
+                        </div>
+                        <div class="forensic-item">
+                            <div class="forensic-label">Lokalisasi ROI</div>
+                            <div class="forensic-val">{'Terkunci (' + html.escape(scan_meta['format']) + ')' if scan_meta['bbox'] else 'Frame Penuh (TTA)'}</div>
+                        </div>
+                    </div>
                     """,
                     unsafe_allow_html=True,
                 )
+
+                with st.expander("Visualisasi Computer Vision (ROI Bounding Box & Grad-CAM)", expanded=True):
+                    cv_c1, cv_c2 = st.columns(2, gap="medium")
+                    with cv_c1:
+                        st.markdown('<div class="cv-box-label">Deteksi ROI &amp; Bounding Box</div>', unsafe_allow_html=True)
+                        bbox_img = draw_bbox_overlay(
+                            selected_image,
+                            scan_meta["bbox"],
+                            scan_meta["format"],
+                            final_authentic and pred_label == "asli",
+                        )
+                        st.image(bbox_img, use_container_width=True)
+                    with cv_c2:
+                        st.markdown('<div class="cv-box-label">Peta Fokus AI (Grad-CAM)</div>', unsafe_allow_html=True)
+                        cam_overlay = generate_gradcam_overlay(roi_img, model, pred_idx)
+                        st.image(cam_overlay, use_container_width=True)
 
                 if raw_code:
                     if med_info:
@@ -1126,30 +1349,91 @@ def main():
                                     "Silakan coba beberapa saat lagi."
                                 )
 
+    with tab_catalog:
+        st.markdown(
+            '<div class="section-eyebrow">Referensi Resmi</div>'
+            '<div class="section-heading">Katalog Database Obat Terdaftar</div>',
+            unsafe_allow_html=True,
+        )
+        q = st.text_input(
+            "Cari nama obat, produsen, komposisi, atau nomor EAN-13",
+            placeholder="Contoh: Paracetamol, Amoxicillin, 899000...",
+        )
+        if q.strip():
+            mask = (
+                df["Medicine Name"].astype(str).str.contains(q, case=False, na=False)
+                | df["Manufacturer"].astype(str).str.contains(q, case=False, na=False)
+                | df["Composition"].astype(str).str.contains(q, case=False, na=False)
+                | df["Barcode"].astype(str).str.contains(q, case=False, na=False)
+            )
+            filtered = df[mask]
+        else:
+            filtered = df
+        st.caption(f"Menampilkan {min(len(filtered), 50)} dari {len(filtered):,} obat yang cocok.")
+        cols_to_show = [c for c in ["Barcode", "Medicine Name", "Manufacturer", "Composition", "Uses"] if c in filtered.columns]
+        st.dataframe(filtered[cols_to_show].head(50), use_container_width=True, hide_index=True)
+
     with tab_history:
-        st.subheader("Riwayat Pemeriksaan Sesi Ini")
+        st.markdown(
+            '<div class="section-eyebrow">Log Sesi</div>'
+            '<div class="section-heading">Riwayat Pemeriksaan Sesi Ini</div>',
+            unsafe_allow_html=True,
+        )
         if st.session_state.scan_history:
             hist_df = pd.DataFrame(st.session_state.scan_history).drop(columns=["Sumber"])
+            total_scans = len(hist_df)
+            asli_cnt = int((hist_df["Status"] == "ASLI").sum())
+            palsu_cnt = total_scans - asli_cnt
+            h1, h2, h3 = st.columns(3)
+            h1.metric("Total Pemeriksaan", total_scans)
+            h2.metric("Terverifikasi Asli", asli_cnt)
+            h3.metric("Palsu / Mencurigakan", palsu_cnt)
             st.dataframe(hist_df, use_container_width=True, hide_index=True)
-            if st.button("Bersihkan Riwayat"):
-                st.session_state.scan_history = []
-                st.rerun()
+            b1, b2 = st.columns([1, 1])
+            with b1:
+                csv_bytes = hist_df.to_csv(index=False).encode("utf-8")
+                st.download_button(
+                    "Unduh Riwayat (.csv)",
+                    data=csv_bytes,
+                    file_name="riwayat_pemeriksaan_obat.csv",
+                    mime="text/csv",
+                    use_container_width=True,
+                )
+            with b2:
+                if st.button("Bersihkan Riwayat", use_container_width=True):
+                    st.session_state.scan_history = []
+                    st.rerun()
         else:
             st.info("Belum ada pemeriksaan pada sesi ini.")
 
     with tab_perf:
-        st.subheader("Evaluasi Model MobileNetV2")
+        st.markdown(
+            '<div class="section-eyebrow">Diagnostik Arsitektur</div>'
+            '<div class="section-heading">Evaluasi Model MobileNetV2 (3-View TTA + Grad-CAM)</div>',
+            unsafe_allow_html=True,
+        )
         if METRICS_PATH.exists():
             metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-            c1, c2 = st.columns(2)
+            c1, c2, c3 = st.columns(3)
             c1.metric("Akurasi Uji", f"{metrics['test_accuracy']:.2%}")
             c2.metric("Loss Uji", f"{metrics['test_loss']:.4f}")
+            c3.metric("Inferensi Aktif", "3-View TTA + ROI")
 
         img_col1, img_col2 = st.columns(2)
         if CM_PATH.exists():
             img_col1.image(str(CM_PATH), caption="Matriks Kebingungan (Data Uji)", use_container_width=True)
         if HIST_PATH.exists():
             img_col2.image(str(HIST_PATH), caption="Kurva Pelatihan & Validasi", use_container_width=True)
+
+    st.markdown(
+        """
+        <div class="app-footer">
+            <div>Sistem Pendukung Keputusan Verifikasi Obat &bull; MobileNetV2 (TTA + Grad-CAM) &amp; Llama</div>
+            <div>Verifikasi resmi tetap mengacu pada nomor izin edar BPOM.</div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 if __name__ == "__main__":
