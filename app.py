@@ -3,6 +3,7 @@
 import html
 import json
 import os
+import re
 import threading
 import time
 from collections import deque
@@ -19,6 +20,7 @@ from torchvision import models, transforms
 
 BASE_DIR = Path(__file__).resolve().parent
 DB_CSV = BASE_DIR / "data" / "Medicine_Details_with_Barcode.csv"
+QR_REGISTRY_JSON = BASE_DIR / "data" / "valid_qr_products.json"
 MODEL_PATH = BASE_DIR / "models" / "mobilenetv2_barcode.pth"
 METRICS_PATH = BASE_DIR / "models" / "metrics.json"
 CM_PATH = BASE_DIR / "models" / "confusion_matrix.png"
@@ -183,6 +185,14 @@ def load_database() -> pd.DataFrame:
 
 
 @st.cache_resource
+def load_qr_registry() -> dict[str, str]:
+    """Load valid pharmacy QR product IDs mapped to lowercase names."""
+    if not QR_REGISTRY_JSON.exists():
+        return {}
+    return json.loads(QR_REGISTRY_JSON.read_text(encoding="utf-8"))
+
+
+@st.cache_resource
 def load_cnn_model():
     """Load the trained MobileNetV2 checkpoint."""
     ckpt = torch.load(MODEL_PATH, map_location="cpu", weights_only=False)
@@ -257,7 +267,10 @@ def parse_qr_payload(raw_text: str) -> dict | None:
     if not text or (text.isdigit() and len(text) == 13):
         return None
     lines = [line.strip() for line in text.splitlines() if line.strip()]
-    info = {"raw": text, "name": "", "packaging": "", "price": ""}
+    info = {"raw": text, "id": "", "name": "", "packaging": "", "price": ""}
+    id_match = re.search(r"(?:product\s*)?id\s*:\s*(\d+)", text, re.IGNORECASE)
+    if id_match:
+        info["id"] = str(int(id_match.group(1)))
     for line in lines:
         low = line.lower()
         if low.startswith("name:"):
@@ -271,6 +284,19 @@ def parse_qr_payload(raw_text: str) -> dict | None:
     elif not info["name"]:
         info["name"] = lines[0]
     return info
+
+
+def is_qr_registered(qr_info: dict | None, registry: dict[str, str]) -> bool:
+    """Check whether decoded QR metadata matches a registered product in the database."""
+    if not qr_info or not registry:
+        return False
+    prod_id = qr_info.get("id", "")
+    if not prod_id or prod_id not in registry:
+        return False
+    expected_prefix = registry[prod_id][:18]
+    actual_norm = re.sub(r"[^a-z0-9]+", " ", qr_info.get("name", "").lower()).strip()
+    expected_norm = re.sub(r"[^a-z0-9]+", " ", expected_prefix.lower()).strip()
+    return bool(expected_norm and expected_norm[:12] in actual_norm)
 
 
 def build_llama_prompt(
@@ -428,6 +454,7 @@ def main():
         return
 
     df = load_database()
+    qr_registry = load_qr_registry()
     model, idx_to_class = load_cnn_model()
 
     test_acc_text = "-"
@@ -540,11 +567,15 @@ def main():
                 st.error("Server sedang sibuk menerima banyak permintaan. Silakan tunggu 1 menit lalu coba lagi.")
             else:
                 pred_label, confidence, prob_map = predict_barcode_image(selected_image, model, idx_to_class)
-                raw_code = barcode_input.strip()
+                raw_code = auto_barcode.strip() or barcode_input.strip()
                 is_ean = raw_code.isdigit() and len(raw_code) == 13
                 checksum_ok = is_valid_ean13(raw_code) if is_ean else None
                 med_info = lookup_medicine(df, raw_code) if is_ean else None
                 qr_info = parse_qr_payload(raw_code)
+                qr_registered = is_qr_registered(qr_info, qr_registry) if qr_info else False
+
+                is_registered = bool(med_info) or qr_registered
+                final_authentic = (pred_label == "asli") and (is_registered if raw_code else True)
 
                 product_name = (
                     med_info["Medicine Name"]
@@ -554,7 +585,7 @@ def main():
 
                 history_entry = {
                     "Sumber": input_source_id,
-                    "Status": "ASLI" if pred_label == "asli" else "PALSU",
+                    "Status": "ASLI" if final_authentic else "PALSU",
                     "Keyakinan": f"{confidence:.2%}",
                     "Barcode": raw_code[:32] + ("..." if len(raw_code) > 32 else "") if raw_code else "-",
                     "Nama Obat": product_name,
@@ -567,12 +598,22 @@ def main():
                     st.session_state.scan_history.insert(0, history_entry)
                     st.session_state.scan_history = st.session_state.scan_history[:20]
 
-                if pred_label == "asli":
+                if final_authentic and pred_label == "asli":
                     st.markdown(
                         f"""
                         <div class="result-banner-ok">
-                            <div class="result-heading">Status Visual: BARCODE ASLI</div>
-                            <div class="result-sub">Keyakinan MobileNetV2: <b>{confidence:.2%}</b></div>
+                            <div class="result-heading">Status Akhir: TERVERIFIKASI ASLI</div>
+                            <div class="result-sub">Visual CNN: Asli ({confidence:.2%}) • Data cocok di database terdaftar.</div>
+                        </div>
+                        """,
+                        unsafe_allow_html=True,
+                    )
+                elif pred_label == "asli" and raw_code and not is_registered:
+                    st.markdown(
+                        f"""
+                        <div class="result-banner-bad">
+                            <div class="result-heading">Status Akhir: PALSU / TIDAK TERDAFTAR</div>
+                            <div class="result-sub">Cetakan visual terlihat mulus ({confidence:.2%}), tetapi produk/ID tidak terdaftar di database resmi.</div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -581,8 +622,8 @@ def main():
                     st.markdown(
                         f"""
                         <div class="result-banner-bad">
-                            <div class="result-heading">Status Visual: PALSU / MENCURIGAKAN</div>
-                            <div class="result-sub">Keyakinan MobileNetV2: <b>{confidence:.2%}</b></div>
+                            <div class="result-heading">Status Akhir: PALSU / MENCURIGAKAN</div>
+                            <div class="result-sub">Keyakinan visual MobileNetV2: <b>{confidence:.2%}</b></div>
                         </div>
                         """,
                         unsafe_allow_html=True,
