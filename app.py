@@ -544,8 +544,8 @@ def inject_custom_css() -> None:
 
 @st.cache_resource
 def load_database() -> pd.DataFrame:
-    """Load the medicine reference CSV with EAN-13 barcodes."""
-    return pd.read_csv(DB_CSV, dtype={"Barcode": str})
+    """Load the medicine reference CSV with EAN-13 barcodes and NIE."""
+    return pd.read_csv(DB_CSV, dtype={"Barcode": str, "Registration_Number": str})
 
 
 @st.cache_resource
@@ -778,12 +778,15 @@ def render_bpom_cek_klik(raw_code: str) -> None:
         st.link_button("Buka Portal Resmi Cek BPOM", "https://cekbpom.pom.go.id/", use_container_width=True)
 
 
-def lookup_medicine(df: pd.DataFrame, barcode_str: str) -> dict | None:
-    """Look up a barcode in the medicine reference database."""
-    barcode_str = barcode_str.strip()
-    if not barcode_str:
+def lookup_medicine(df: pd.DataFrame, code_str: str) -> dict | None:
+    """Look up an EAN-13 barcode or BPOM registration number (NIE) in the medicine database."""
+    code_str = code_str.strip()
+    if not code_str:
         return None
-    matches = df[df["Barcode"] == barcode_str]
+    matches = df[df["Barcode"] == code_str]
+    if matches.empty and "Registration_Number" in df.columns:
+        cleaned = re.sub(r"[\s\-]+", "", code_str.upper())
+        matches = df[df["Registration_Number"].astype(str).str.upper() == cleaned]
     if matches.empty:
         return None
     return matches.iloc[0].to_dict()
@@ -1080,10 +1083,10 @@ def main():
                                 auto_barcode = parts[3]
 
                 barcode_input = st.text_input(
-                    "Nomor Barcode EAN-13",
+                    "Nomor Barcode EAN-13 / Nomor Registrasi (NIE)",
                     value=auto_barcode,
                     key=f"barcode_{input_source_id}",
-                    placeholder="Terbaca otomatis atau ketik 13 digit...",
+                    placeholder="Ketik 13 digit EAN-13 atau NIE (mis. DKL2600100000A1)...",
                 )
 
                 if selected_image is not None:
@@ -1109,9 +1112,10 @@ def main():
                 )
             elif selected_image is None and manual_code:
                 is_ean = manual_code.isdigit() and len(manual_code) == 13
+                is_nie = is_valid_bpom_nie(manual_code)
                 checksum_ok = is_valid_ean13(manual_code) if is_ean else None
-                med_info = lookup_medicine(df, manual_code) if is_ean else None
-                qr_info = parse_qr_payload(manual_code)
+                med_info = lookup_medicine(df, manual_code) if (is_ean or is_nie) else None
+                qr_info = None if (is_ean or is_nie) else parse_qr_payload(manual_code)
                 qr_registered = is_qr_registered(qr_info, qr_registry) if qr_info else False
                 is_registered = bool(med_info) or qr_registered
 
@@ -1132,28 +1136,38 @@ def main():
 <div class="verdict-badge bad">!</div>
 <div>
 <div class="verdict-heading">Status Database: TIDAK TERDAFTAR / TIDAK VALID</div>
-<div class="verdict-sub">Kode <span class="mono">{html.escape(manual_code)}</span> tidak ditemukan di database resmi atau checksum EAN-13 tidak valid.</div>
+<div class="verdict-sub">Kode <span class="mono">{html.escape(manual_code)}</span> tidak ditemukan di database resmi atau format/checksum tidak valid.</div>
 </div>
 </div>""",
                         unsafe_allow_html=True,
                     )
 
-                chk_txt = "Valid" if checksum_ok else ("Tidak valid" if checksum_ok is False else "Non-EAN13")
-                chk_cls = "ok" if checksum_ok else ("bad" if checksum_ok is False else "")
+                if is_nie:
+                    mid_label = "Format NIE BPOM"
+                    chk_txt = "Valid"
+                    chk_cls = "ok"
+                else:
+                    mid_label = "Checksum EAN-13"
+                    chk_txt = "Valid" if checksum_ok else ("Tidak valid" if checksum_ok is False else "Non-EAN13")
+                    chk_cls = "ok" if checksum_ok else ("bad" if checksum_ok is False else "")
                 st.markdown(
                     f"""<div class="telemetry-grid">
 <div class="telemetry-card"><div class="telemetry-label">Status Database</div><div class="telemetry-value {'ok' if is_registered else 'bad'}" style="font-size:1.08rem;">{'Terdaftar' if is_registered else 'Tidak Ada'}</div></div>
-<div class="telemetry-card"><div class="telemetry-label">Checksum EAN-13</div><div class="telemetry-value {chk_cls}" style="font-size:1.08rem;">{chk_txt}</div></div>
+<div class="telemetry-card"><div class="telemetry-label">{mid_label}</div><div class="telemetry-value {chk_cls}" style="font-size:1.08rem;">{chk_txt}</div></div>
 <div class="telemetry-card"><div class="telemetry-label">Inspeksi Visual</div><div class="telemetry-value" style="font-size:1.02rem;color:#64748B;">Belum Ada Foto</div></div>
 </div>""",
                     unsafe_allow_html=True,
                 )
 
                 if med_info:
+                    nie_val = str(med_info.get("Registration_Number") or "").strip()
+                    mfg_line = html.escape(str(med_info["Manufacturer"]))
+                    if nie_val and nie_val != "nan":
+                        mfg_line += f' &bull; <span class="mono">NIE: {html.escape(nie_val)}</span>'
                     st.markdown(
                         f"""<div class="med-dossier">
 <div class="med-title">{html.escape(str(med_info['Medicine Name']))}</div>
-<div class="med-mfg">{html.escape(str(med_info['Manufacturer']))}</div>
+<div class="med-mfg">{mfg_line}</div>
 <div class="med-grid">
 <div><div class="field-label">Komposisi</div><div class="field-value">{html.escape(str(med_info['Composition']))}</div></div>
 <div><div class="field-label">Kegunaan</div><div class="field-value">{html.escape(str(med_info['Uses']))}</div></div>
@@ -1185,9 +1199,10 @@ def main():
                 quality = analyze_image_quality(roi_img)
                 raw_code = auto_barcode.strip() or barcode_input.strip()
                 is_ean = raw_code.isdigit() and len(raw_code) == 13
+                is_nie = is_valid_bpom_nie(raw_code)
                 checksum_ok = is_valid_ean13(raw_code) if is_ean else None
-                med_info = lookup_medicine(df, raw_code) if is_ean else None
-                qr_info = parse_qr_payload(raw_code)
+                med_info = lookup_medicine(df, raw_code) if (is_ean or is_nie) else None
+                qr_info = None if (is_ean or is_nie) else parse_qr_payload(raw_code)
                 qr_registered = is_qr_registered(qr_info, qr_registry) if qr_info else False
 
                 is_registered = bool(med_info) or qr_registered
@@ -1325,11 +1340,15 @@ def main():
 
                 if raw_code:
                     if med_info:
+                        nie_val = str(med_info.get("Registration_Number") or "").strip()
+                        mfg_line = html.escape(str(med_info["Manufacturer"]))
+                        if nie_val and nie_val != "nan":
+                            mfg_line += f' &bull; <span class="mono">NIE: {html.escape(nie_val)}</span>'
                         st.markdown(
                             f"""
                             <div class="med-dossier">
                                 <div class="med-title">{html.escape(str(med_info['Medicine Name']))}</div>
-                                <div class="med-mfg">{html.escape(str(med_info['Manufacturer']))}</div>
+                                <div class="med-mfg">{mfg_line}</div>
                                 <div class="med-grid">
                                     <div>
                                         <div class="field-label">Komposisi</div>
@@ -1435,8 +1454,8 @@ def main():
             unsafe_allow_html=True,
         )
         q = st.text_input(
-            "Cari nama obat, produsen, komposisi, atau nomor EAN-13",
-            placeholder="Contoh: Paracetamol, Amoxicillin, 899000...",
+            "Cari nama obat, produsen, komposisi, nomor EAN-13, atau NIE",
+            placeholder="Contoh: Paracetamol, DKL2600100000A1, 899000...",
         )
         if q.strip():
             mask = (
@@ -1444,12 +1463,21 @@ def main():
                 | df["Manufacturer"].astype(str).str.contains(q, case=False, na=False)
                 | df["Composition"].astype(str).str.contains(q, case=False, na=False)
                 | df["Barcode"].astype(str).str.contains(q, case=False, na=False)
+                | (
+                    df["Registration_Number"].astype(str).str.contains(q, case=False, na=False)
+                    if "Registration_Number" in df.columns
+                    else False
+                )
             )
             filtered = df[mask]
         else:
             filtered = df
         st.caption(f"Menampilkan {min(len(filtered), 50)} dari {len(filtered):,} obat yang cocok.")
-        cols_to_show = [c for c in ["Barcode", "Medicine Name", "Manufacturer", "Composition", "Uses"] if c in filtered.columns]
+        cols_to_show = [
+            c
+            for c in ["Barcode", "Registration_Number", "Medicine Name", "Manufacturer", "Composition", "Uses"]
+            if c in filtered.columns
+        ]
         st.dataframe(filtered[cols_to_show].head(50), use_container_width=True, hide_index=True)
 
     with tab_history:

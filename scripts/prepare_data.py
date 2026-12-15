@@ -44,13 +44,21 @@ def make_ean13_from_index(idx: int) -> str:
     return body + compute_ean13_check_digit(body)
 
 
+def make_bpom_nie_from_index(idx: int) -> str:
+    """Create a deterministic 15-character BPOM-style Registration Number (NIE)."""
+    prefixes = ("DKL", "DBL", "GKL")
+    prefix = prefixes[idx % len(prefixes)]
+    return f"{prefix}26001{idx:05d}A1"
+
+
 def build_medicine_database() -> pd.DataFrame:
-    """Load Medicine_Details.csv, attach unique EAN-13 barcodes, and save."""
+    """Load Medicine_Details.csv, attach unique EAN-13 barcodes and NIE, and save."""
     df = pd.read_csv(RAW_CSV)
     df = df.dropna(subset=["Medicine Name"]).reset_index(drop=True)
     df["Barcode"] = [make_ean13_from_index(i) for i in range(len(df))]
+    df["Registration_Number"] = [make_bpom_nie_from_index(i) for i in range(len(df))]
     df.to_csv(DB_CSV, index=False)
-    print(f"[DB] Saved {len(df)} medicines with barcodes to {DB_CSV}")
+    print(f"[DB] Saved {len(df)} medicines with barcodes and NIE to {DB_CSV}")
     return df
 
 
