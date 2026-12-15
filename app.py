@@ -74,7 +74,7 @@ def inject_custom_css() -> None:
             color: #0F172A;
         }
         .block-container {
-            padding-top: 1.4rem;
+            padding-top: 2.2rem;
             padding-bottom: 3rem;
             max-width: 1160px;
         }
@@ -775,7 +775,7 @@ def render_bpom_cek_klik(raw_code: str) -> None:
         st.checkbox("L — Label nama obat, komposisi, dan aturan pakai tercetak jelas", key=f"klik_l_{raw_code[:24]}")
         st.checkbox("I — Izin Edar (NIE) cocok saat dicek di kanal resmi BPOM", key=f"klik_i_{raw_code[:24]}")
         st.checkbox("K — Kedaluwarsa belum terlewati", key=f"klik_kd_{raw_code[:24]}")
-        st.link_button("Buka Portal Resmi Cek BPOM", "https://cekbpom.pom.go.id/", use_container_width=True)
+        st.link_button("Buka Portal Resmi Cek BPOM", "https://cekbpom.pom.go.id/", width="stretch")
 
 
 def lookup_medicine(df: pd.DataFrame, code_str: str) -> dict | None:
@@ -940,7 +940,7 @@ def render_llama_menu() -> tuple[str, str, str, str]:
         secret_groq_key = ""
     secret_groq_key = secret_groq_key or os.getenv("GROQ_API_KEY", "")
 
-    with st.popover("Pengaturan Llama", use_container_width=True):
+    with st.popover("Pengaturan Llama", width="stretch"):
         if secret_groq_key:
             llama_backend = "Groq API"
             groq_key = secret_groq_key
@@ -1022,6 +1022,7 @@ def main():
         st.session_state.llama_calls = 0
     if "last_llama_ts" not in st.session_state:
         st.session_state.last_llama_ts = 0.0
+    st.session_state.setdefault("preset_code", "")
 
     tab_scan, tab_catalog, tab_history, tab_perf = st.tabs(
         ["Pemeriksaan Barcode", "Katalog Database Obat", "Riwayat Pemeriksaan", "Evaluasi Model"]
@@ -1082,15 +1083,40 @@ def main():
                             if len(parts) >= 4 and parts[3].isdigit():
                                 auto_barcode = parts[3]
 
+                def _set_preset_code(widget_key: str, code_val: str) -> None:
+                    st.session_state.preset_code = code_val
+                    st.session_state[widget_key] = code_val
+
+                if auto_barcode:
+                    st.session_state.preset_code = ""
+                default_code = auto_barcode or st.session_state.get("preset_code", "")
+                text_key = f"barcode_{input_source_id}"
                 barcode_input = st.text_input(
                     "Nomor Barcode EAN-13 / Nomor Registrasi (NIE)",
-                    value=auto_barcode,
-                    key=f"barcode_{input_source_id}",
+                    value=default_code,
+                    key=text_key,
                     placeholder="Ketik 13 digit EAN-13 atau NIE (mis. DKL2600100000A1)...",
                 )
 
+                if selected_image is None:
+                    c_ok, c_bad = st.columns(2)
+                    with c_ok:
+                        st.button(
+                            "Coba NIE Terdaftar",
+                            on_click=_set_preset_code,
+                            args=(text_key, "DKL2600100000A1"),
+                            width="stretch",
+                        )
+                    with c_bad:
+                        st.button(
+                            "Coba NIE Palsu",
+                            on_click=_set_preset_code,
+                            args=(text_key, "DKL9999999999Z9"),
+                            width="stretch",
+                        )
+
                 if selected_image is not None:
-                    st.image(selected_image, caption="Pratinjau Gambar", use_container_width=True)
+                    st.image(selected_image, caption="Pratinjau Gambar", width="stretch")
 
         with col_right:
             st.markdown(
@@ -1118,6 +1144,27 @@ def main():
                 qr_info = None if (is_ean or is_nie) else parse_qr_payload(manual_code)
                 qr_registered = is_qr_registered(qr_info, qr_registry) if qr_info else False
                 is_registered = bool(med_info) or qr_registered
+
+                manual_ok = is_registered and (checksum_ok is not False)
+                manual_product = (
+                    med_info["Medicine Name"]
+                    if med_info
+                    else (qr_info["name"] if qr_info and qr_info["name"] else "Tidak terdaftar")
+                )
+                manual_entry = {
+                    "Sumber": "manual_input",
+                    "Status": "ASLI" if manual_ok else "PALSU",
+                    "Keyakinan": "Database",
+                    "Barcode": manual_code[:32] + ("..." if len(manual_code) > 32 else ""),
+                    "Nama Obat": manual_product,
+                }
+                if (
+                    not st.session_state.scan_history
+                    or st.session_state.scan_history[0]["Sumber"] != "manual_input"
+                    or st.session_state.scan_history[0]["Barcode"] != manual_entry["Barcode"]
+                ):
+                    st.session_state.scan_history.insert(0, manual_entry)
+                    st.session_state.scan_history = st.session_state.scan_history[:20]
 
                 if is_registered and (checksum_ok is not False):
                     st.markdown(
@@ -1332,11 +1379,11 @@ def main():
                             scan_meta["format"],
                             final_authentic and pred_label == "asli",
                         )
-                        st.image(bbox_img, use_container_width=True)
+                        st.image(bbox_img, width="stretch")
                     with cv_c2:
                         st.markdown('<div class="cv-box-label">Peta Fokus AI (Grad-CAM)</div>', unsafe_allow_html=True)
                         cam_overlay = generate_gradcam_overlay(roi_img, model, pred_idx)
-                        st.image(cam_overlay, use_container_width=True)
+                        st.image(cam_overlay, width="stretch")
 
                 if raw_code:
                     if med_info:
@@ -1412,7 +1459,7 @@ def main():
                 )
                 prompt = build_llama_prompt(pred_label, confidence, raw_code, checksum_ok, llama_context)
 
-                if st.button("Minta Penjelasan Llama", type="primary", use_container_width=True):
+                if st.button("Minta Penjelasan Llama", type="primary", width="stretch"):
                     now = time.time()
                     if st.session_state.llama_calls >= LLAMA_MAX_PER_SESSION:
                         st.warning("Batas permintaan Llama per sesi tercapai. Muat ulang halaman untuk sesi baru.")
@@ -1478,7 +1525,7 @@ def main():
             for c in ["Barcode", "Registration_Number", "Medicine Name", "Manufacturer", "Composition", "Uses"]
             if c in filtered.columns
         ]
-        st.dataframe(filtered[cols_to_show].head(50), use_container_width=True, hide_index=True)
+        st.dataframe(filtered[cols_to_show].head(50), width="stretch", hide_index=True)
 
     with tab_history:
         st.markdown(
@@ -1495,7 +1542,7 @@ def main():
             h1.metric("Total Pemeriksaan", total_scans)
             h2.metric("Terverifikasi Asli", asli_cnt)
             h3.metric("Palsu / Mencurigakan", palsu_cnt)
-            st.dataframe(hist_df, use_container_width=True, hide_index=True)
+            st.dataframe(hist_df, width="stretch", hide_index=True)
             b1, b2 = st.columns([1, 1])
             with b1:
                 csv_bytes = hist_df.to_csv(index=False).encode("utf-8")
@@ -1504,10 +1551,10 @@ def main():
                     data=csv_bytes,
                     file_name="riwayat_pemeriksaan_obat.csv",
                     mime="text/csv",
-                    use_container_width=True,
+                    width="stretch",
                 )
             with b2:
-                if st.button("Bersihkan Riwayat", use_container_width=True):
+                if st.button("Bersihkan Riwayat", width="stretch"):
                     st.session_state.scan_history = []
                     st.rerun()
         else:
@@ -1530,9 +1577,9 @@ def main():
 
         img_col1, img_col2 = st.columns(2)
         if CM_PATH.exists():
-            img_col1.image(str(CM_PATH), caption="Matriks Kebingungan (Data Uji)", use_container_width=True)
+            img_col1.image(str(CM_PATH), caption="Matriks Kebingungan (Data Uji)", width="stretch")
         if HIST_PATH.exists():
-            img_col2.image(str(HIST_PATH), caption="Kurva Pelatihan & Validasi", use_container_width=True)
+            img_col2.image(str(HIST_PATH), caption="Kurva Pelatihan & Validasi", width="stretch")
 
     st.markdown(
         """
