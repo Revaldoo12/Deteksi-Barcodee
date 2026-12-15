@@ -110,7 +110,35 @@ def inject_custom_css() -> None:
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 3px;
             flex-shrink: 0;
+        }
+        .bm-bar {
+            display: inline-block;
+            width: 2.5px;
+            background: #0F766E;
+            border-radius: 2px;
+        }
+        .verdict-badge {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .verdict-badge.ok {
+            background: #0F766E;
+            color: #FFFFFF;
+        }
+        .verdict-badge.bad {
+            background: #B91C1C;
+            color: #FFFFFF;
         }
         .app-title {
             font-size: 1.45rem;
@@ -879,7 +907,7 @@ def render_llama_menu() -> tuple[str, str, str, str]:
         secret_groq_key = ""
     secret_groq_key = secret_groq_key or os.getenv("GROQ_API_KEY", "")
 
-    with st.popover("Pengaturan Llama"):
+    with st.popover("Pengaturan Llama", use_container_width=True):
         if secret_groq_key:
             llama_backend = "Groq API"
             groq_key = secret_groq_key
@@ -932,39 +960,22 @@ def main():
         metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
         test_acc_text = f"{metrics['test_accuracy']:.2%}"
 
-    brand_svg = (
-        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
-        'stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
-        '<path d="M8 10v4"/><path d="M11 9v6"/><path d="M14 10v4"/><path d="M16 9v6"/>'
-        '</svg>'
-    )
     head_left, head_right = st.columns([3.4, 1], vertical_alignment="center")
     with head_left:
         st.markdown(
-            f"""
-            <div class="masthead">
-                <div class="brand-wrap">
-                    <div class="brand-mark">{brand_svg}</div>
-                    <div>
-                        <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
-                        <div class="app-subtitle">
-                            Verifikasi visual MobileNetV2, validasi registry terdaftar, dan analisis klinis Llama.
-                        </div>
-                    </div>
-                </div>
-                <div class="header-stats">
-                    <div class="stat-tile">
-                        <div class="stat-label">Akurasi Model</div>
-                        <div class="stat-val">{test_acc_text}</div>
-                    </div>
-                    <div class="stat-tile">
-                        <div class="stat-label">Database Obat</div>
-                        <div class="stat-val">{len(df):,}</div>
-                    </div>
-                </div>
-            </div>
-            """,
+            f"""<div class="masthead">
+<div class="brand-wrap">
+<div class="brand-mark"><span class="bm-bar" style="height:16px;"></span><span class="bm-bar" style="height:22px;width:3.5px;"></span><span class="bm-bar" style="height:14px;"></span><span class="bm-bar" style="height:20px;"></span></div>
+<div>
+<div class="app-title">Deteksi Keaslian Barcode Obat</div>
+<div class="app-subtitle">Verifikasi visual MobileNetV2, validasi registry terdaftar, dan analisis klinis Llama.</div>
+</div>
+</div>
+<div class="header-stats">
+<div class="stat-tile"><div class="stat-label">Akurasi Model</div><div class="stat-val">{test_acc_text}</div></div>
+<div class="stat-tile"><div class="stat-label">Database Obat</div><div class="stat-val">{len(df):,}</div></div>
+</div>
+</div>""",
             unsafe_allow_html=True,
         )
     with head_right:
@@ -1054,41 +1065,85 @@ def main():
                 '<div class="section-heading">Hasil Pemeriksaan &amp; Validasi</div>',
                 unsafe_allow_html=True,
             )
-            if selected_image is None:
+            manual_code = barcode_input.strip()
+            if selected_image is None and not manual_code:
                 st.markdown(
-                    """
-                    <div class="empty-state-card">
-                        <div style="font-weight: 700; font-size: 0.98rem; color: #0F172A; margin-bottom: 0.25rem;">
-                            Alur Verifikasi Keaslian 3-Lapis
-                        </div>
-                        <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 0.65rem;">
-                            Unggah gambar barcode/QR, gunakan kamera, atau pilih sampel uji di panel kiri untuk memulai pemeriksaan.
-                        </div>
-                        <div class="pipeline-step">
-                            <div class="step-num">01</div>
-                            <div>
-                                <div class="step-title">Inspeksi Visual MobileNetV2</div>
-                                <div class="step-desc">Menganalisis kualitas cetakan, artefak fotokopi/salinan, dan ketajaman modul barcode maupun QR Code.</div>
-                            </div>
-                        </div>
-                        <div class="pipeline-step">
-                            <div class="step-num">02</div>
-                            <div>
-                                <div class="step-title">Validasi Registry &amp; Checksum EAN-13</div>
-                                <div class="step-desc">Membaca kode secara otomatis lalu mencocokkannya dengan 11.825+ data obat dan registry QR resmi.</div>
-                            </div>
-                        </div>
-                        <div class="pipeline-step">
-                            <div class="step-num">03</div>
-                            <div>
-                                <div class="step-title">Ringkasan Farmakologi Llama</div>
-                                <div class="step-desc">Menyusun penjelasan komposisi, indikasi medis, serta rekomendasi kehati-hatian bagi pasien.</div>
-                            </div>
-                        </div>
-                    </div>
-                    """,
+                    """<div class="empty-state-card">
+<div style="font-weight: 700; font-size: 0.98rem; color: #0F172A; margin-bottom: 0.25rem;">Alur Verifikasi Keaslian 3-Lapis</div>
+<div style="font-size: 0.85rem; color: #64748B; margin-bottom: 0.65rem;">Unggah gambar barcode/QR, gunakan kamera, pilih sampel uji, atau ketik 13 digit EAN-13 di panel kiri.</div>
+<div class="pipeline-step"><div class="step-num">01</div><div><div class="step-title">Inspeksi Visual MobileNetV2</div><div class="step-desc">Menganalisis kualitas cetakan, artefak fotokopi/salinan, dan ketajaman modul barcode maupun QR Code.</div></div></div>
+<div class="pipeline-step"><div class="step-num">02</div><div><div class="step-title">Validasi Registry &amp; Checksum EAN-13</div><div class="step-desc">Membaca kode secara otomatis lalu mencocokkannya dengan 11.825+ data obat dan registry QR resmi.</div></div></div>
+<div class="pipeline-step"><div class="step-num">03</div><div><div class="step-title">Ringkasan Farmakologi Llama</div><div class="step-desc">Menyusun penjelasan komposisi, indikasi medis, serta rekomendasi kehati-hatian bagi pasien.</div></div></div>
+</div>""",
                     unsafe_allow_html=True,
                 )
+            elif selected_image is None and manual_code:
+                is_ean = manual_code.isdigit() and len(manual_code) == 13
+                checksum_ok = is_valid_ean13(manual_code) if is_ean else None
+                med_info = lookup_medicine(df, manual_code) if is_ean else None
+                qr_info = parse_qr_payload(manual_code)
+                qr_registered = is_qr_registered(qr_info, qr_registry) if qr_info else False
+                is_registered = bool(med_info) or qr_registered
+
+                if is_registered and (checksum_ok is not False):
+                    st.markdown(
+                        f"""<div class="verdict-ok">
+<div class="verdict-badge ok">OK</div>
+<div>
+<div class="verdict-heading">Status Database: TERDAFTAR RESMI</div>
+<div class="verdict-sub">Nomor <span class="mono">{html.escape(manual_code)}</span> cocok di database obat. Unggah foto barcode jika ingin inspeksi visual CNN.</div>
+</div>
+</div>""",
+                        unsafe_allow_html=True,
+                    )
+                else:
+                    st.markdown(
+                        f"""<div class="verdict-bad">
+<div class="verdict-badge bad">!</div>
+<div>
+<div class="verdict-heading">Status Database: TIDAK TERDAFTAR / TIDAK VALID</div>
+<div class="verdict-sub">Kode <span class="mono">{html.escape(manual_code)}</span> tidak ditemukan di database resmi atau checksum EAN-13 tidak valid.</div>
+</div>
+</div>""",
+                        unsafe_allow_html=True,
+                    )
+
+                chk_txt = "Valid" if checksum_ok else ("Tidak valid" if checksum_ok is False else "Non-EAN13")
+                chk_cls = "ok" if checksum_ok else ("bad" if checksum_ok is False else "")
+                st.markdown(
+                    f"""<div class="telemetry-grid">
+<div class="telemetry-card"><div class="telemetry-label">Status Database</div><div class="telemetry-value {'ok' if is_registered else 'bad'}" style="font-size:1.08rem;">{'Terdaftar' if is_registered else 'Tidak Ada'}</div></div>
+<div class="telemetry-card"><div class="telemetry-label">Checksum EAN-13</div><div class="telemetry-value {chk_cls}" style="font-size:1.08rem;">{chk_txt}</div></div>
+<div class="telemetry-card"><div class="telemetry-label">Inspeksi Visual</div><div class="telemetry-value" style="font-size:1.02rem;color:#64748B;">Belum Ada Foto</div></div>
+</div>""",
+                    unsafe_allow_html=True,
+                )
+
+                if med_info:
+                    st.markdown(
+                        f"""<div class="med-dossier">
+<div class="med-title">{html.escape(str(med_info['Medicine Name']))}</div>
+<div class="med-mfg">{html.escape(str(med_info['Manufacturer']))}</div>
+<div class="med-grid">
+<div><div class="field-label">Komposisi</div><div class="field-value">{html.escape(str(med_info['Composition']))}</div></div>
+<div><div class="field-label">Kegunaan</div><div class="field-value">{html.escape(str(med_info['Uses']))}</div></div>
+</div>
+<div><div class="field-label">Efek Samping</div><div class="field-value">{html.escape(str(med_info['Side_effects']))}</div></div>
+</div>""",
+                        unsafe_allow_html=True,
+                    )
+                elif qr_info:
+                    st.markdown(
+                        f"""<div class="med-dossier">
+<div class="med-title">{html.escape(str(qr_info['name']))}</div>
+<div class="med-mfg">Data Terbaca dari Teks QR</div>
+<div class="med-grid">
+<div><div class="field-label">Kemasan</div><div class="field-value">{html.escape(str(qr_info['packaging'] or '-'))}</div></div>
+<div><div class="field-label">Harga Tercatat</div><div class="field-value">{html.escape(str(qr_info['price'] or '-'))}</div></div>
+</div>
+</div>""",
+                        unsafe_allow_html=True,
+                    )
             elif not allow_global_request("infer_ts", GLOBAL_INFER_MAX_PER_MIN):
                 st.error("Server sedang sibuk menerima banyak permintaan. Silakan tunggu 1 menit lalu coba lagi.")
             else:
@@ -1126,18 +1181,8 @@ def main():
                     st.session_state.scan_history.insert(0, history_entry)
                     st.session_state.scan_history = st.session_state.scan_history[:20]
 
-                ok_icon = (
-                    '<svg class="verdict-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" '
-                    'stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
-                    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
-                    '<path d="m9 12 2 2 4-4"/></svg>'
-                )
-                bad_icon = (
-                    '<svg class="verdict-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" '
-                    'stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
-                    '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>'
-                    '<line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
-                )
+                ok_icon = '<div class="verdict-badge ok">OK</div>'
+                bad_icon = '<div class="verdict-badge bad">!</div>'
 
                 if final_authentic and pred_label == "asli":
                     st.markdown(
