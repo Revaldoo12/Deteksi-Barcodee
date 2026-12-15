@@ -98,8 +98,8 @@ def load_qr_image(qr_path: Path, tight_fit: bool = False) -> Image.Image:
 
 
 def augment_authentic(img: Image.Image, rng: random.Random, np_rng: np.random.Generator) -> Image.Image:
-    """Mix clean digital codes (45%) and realistic phone-camera variations (55%)."""
-    if rng.random() < 0.45:
+    """Mix clean digital codes (40%) and realistic phone-camera variations (60%)."""
+    if rng.random() < 0.40:
         scale = rng.uniform(0.76, 1.0)
         if scale >= 0.96:
             return img.copy()
@@ -125,10 +125,29 @@ def augment_authentic(img: Image.Image, rng: random.Random, np_rng: np.random.Ge
 
     angle = rng.uniform(-8.0, 8.0)
     out = canvas.rotate(angle, resample=Image.Resampling.BICUBIC, fillcolor=bg_color)
+
+    if rng.random() < 0.40:
+        shear_x = rng.uniform(-0.06, 0.06)
+        shear_y = rng.uniform(-0.06, 0.06)
+        out = out.transform(
+            (IMAGE_SIZE, IMAGE_SIZE),
+            Image.Transform.AFFINE,
+            (1.0, shear_x, -shear_x * IMAGE_SIZE * 0.5, shear_y, 1.0, -shear_y * IMAGE_SIZE * 0.5),
+            resample=Image.Resampling.BICUBIC,
+            fillcolor=bg_color,
+        )
+
     out = ImageEnhance.Brightness(out).enhance(rng.uniform(0.84, 1.10))
     out = ImageEnhance.Contrast(out).enhance(rng.uniform(0.85, 1.12))
 
-    arr = np.array(out, dtype=np.int16)
+    arr = np.array(out, dtype=np.float32)
+    if rng.random() < 0.45:
+        gx = np.linspace(-1.0, 1.0, IMAGE_SIZE, dtype=np.float32)[None, :]
+        gy = np.linspace(-1.0, 1.0, IMAGE_SIZE, dtype=np.float32)[:, None]
+        ang = rng.uniform(0.0, 2.0 * np.pi)
+        ramp = (np.cos(ang) * gx + np.sin(ang) * gy) * rng.uniform(10.0, 18.0)
+        arr = arr + ramp[..., None]
+
     noise = np_rng.normal(0, 3.5, size=arr.shape)
     out = Image.fromarray(np.clip(arr + noise, 0, 255).astype(np.uint8))
     return out

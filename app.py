@@ -558,10 +558,12 @@ def load_qr_registry() -> dict[str, str]:
 
 @st.cache_resource
 def load_cnn_model():
-    """Load the trained MobileNetV2 checkpoint."""
+    """Load the trained MobileNetV2 checkpoint and calibrated temperature."""
+    torch.set_num_threads(min(2, os.cpu_count() or 1))
     ckpt = torch.load(MODEL_PATH, map_location="cpu", weights_only=False)
     class_to_idx = ckpt["class_to_idx"]
     idx_to_class = {v: k for k, v in class_to_idx.items()}
+    temperature = float(ckpt.get("temperature", 1.0))
 
     model = models.mobilenet_v2(weights=None)
     in_features = model.classifier[1].in_features
@@ -571,7 +573,7 @@ def load_cnn_model():
     )
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
-    return model, idx_to_class
+    return model, idx_to_class, temperature
 
 
 def _build_inference_transform():
@@ -652,8 +654,10 @@ def analyze_image_quality(image: Image.Image) -> dict:
     }
 
 
-def predict_barcode_image(image: Image.Image, model, idx_to_class: dict) -> tuple[str, float, dict, int]:
-    """Run 3-view Test-Time Augmentation (TTA) MobileNetV2 inference on a PIL image."""
+def predict_barcode_image(
+    image: Image.Image, model, idx_to_class: dict, temperature: float = 1.0
+) -> tuple[str, float, dict, int]:
+    """Run calibrated 3-view Test-Time Augmentation (TTA) MobileNetV2 inference on a PIL image."""
     rgb = image.convert("RGB")
     views = [
         rgb,
@@ -662,9 +666,9 @@ def predict_barcode_image(image: Image.Image, model, idx_to_class: dict) -> tupl
     ]
     tf = _build_inference_transform()
     batch = torch.stack([tf(v) for v in views], dim=0)
-    with torch.no_grad():
+    with torch.inference_mode():
         logits = model(batch)
-        probs = torch.softmax(logits, dim=1).mean(dim=0).numpy()
+        probs = torch.softmax(logits / max(temperature, 1e-3), dim=1).mean(dim=0).numpy()
 
     pred_idx = int(probs.argmax())
     pred_label = idx_to_class[pred_idx]
@@ -746,6 +750,32 @@ def is_valid_ean13(code: str) -> bool:
     digits = [int(d) for d in code]
     checksum = (10 - ((sum(digits[0:12:2]) + 3 * sum(digits[1:12:2])) % 10)) % 10
     return checksum == digits[12]
+
+
+def is_valid_bpom_nie(code: str) -> bool:
+    """Check whether code matches standard Indonesian BPOM NIE registration format."""
+    cleaned = re.sub(r"[\s\-]+", "", code.strip().upper())
+    return bool(
+        re.match(
+            r"^(?:DKL|DBL|GKL|GBL|BTL|BKL|TR|TI|TL|SD|SI|SL|FF|HT)[0-9]{9,13}[A-Z0-9]{0,3}$",
+            cleaned,
+        )
+    )
+
+
+def render_bpom_cek_klik(raw_code: str) -> None:
+    """Render interactive BPOM Cek KLIK physical checklist and official portal link."""
+    with st.expander("Checklist Fisik Cek KLIK BPOM & Verifikasi Izin Edar", expanded=False):
+        if raw_code and is_valid_bpom_nie(raw_code):
+            st.info(
+                f"Kode `{raw_code}` sesuai pola Nomor Izin Edar (NIE) BPOM. "
+                "Lanjutkan verifikasi di portal resmi BPOM."
+            )
+        st.checkbox("K — Kemasan masih utuh, segel tidak rusak/sobek", key=f"klik_k_{raw_code[:24]}")
+        st.checkbox("L — Label nama obat, komposisi, dan aturan pakai tercetak jelas", key=f"klik_l_{raw_code[:24]}")
+        st.checkbox("I — Izin Edar (NIE) cocok saat dicek di kanal resmi BPOM", key=f"klik_i_{raw_code[:24]}")
+        st.checkbox("K — Kedaluwarsa belum terlewati", key=f"klik_kd_{raw_code[:24]}")
+        st.link_button("Buka Portal Resmi Cek BPOM", "https://cekbpom.pom.go.id/", use_container_width=True)
 
 
 def lookup_medicine(df: pd.DataFrame, barcode_str: str) -> dict | None:
@@ -953,7 +983,7 @@ def main():
 
     df = load_database()
     qr_registry = load_qr_registry()
-    model, idx_to_class = load_cnn_model()
+    model, idx_to_class, temperature = load_cnn_model()
 
     test_acc_text = "-"
     if METRICS_PATH.exists():
@@ -1144,11 +1174,14 @@ def main():
 </div>""",
                         unsafe_allow_html=True,
                     )
+                render_bpom_cek_klik(manual_code)
             elif not allow_global_request("infer_ts", GLOBAL_INFER_MAX_PER_MIN):
                 st.error("Server sedang sibuk menerima banyak permintaan. Silakan tunggu 1 menit lalu coba lagi.")
             else:
                 roi_img = scan_meta["roi_image"] if scan_meta["roi_image"] is not None else selected_image
-                pred_label, confidence, prob_map, pred_idx = predict_barcode_image(roi_img, model, idx_to_class)
+                pred_label, confidence, prob_map, pred_idx = predict_barcode_image(
+                    roi_img, model, idx_to_class, temperature=temperature
+                )
                 quality = analyze_image_quality(roi_img)
                 raw_code = auto_barcode.strip() or barcode_input.strip()
                 is_ean = raw_code.isdigit() and len(raw_code) == 13
@@ -1344,6 +1377,7 @@ def main():
                         "Angka barcode tidak terbaca otomatis. Anda dapat mengetik 13 digitnya secara manual di panel kiri."
                     )
 
+                render_bpom_cek_klik(raw_code)
                 st.divider()
                 st.subheader("Analisis Llama")
                 llama_context = med_info or (
@@ -1459,10 +1493,12 @@ def main():
         )
         if METRICS_PATH.exists():
             metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
-            c1, c2, c3 = st.columns(3)
+            ts_ready = (BASE_DIR / "models" / "mobilenetv2_barcode.pt").exists()
+            c1, c2, c3, c4 = st.columns(4)
             c1.metric("Akurasi Uji", f"{metrics['test_accuracy']:.2%}")
             c2.metric("Loss Uji", f"{metrics['test_loss']:.4f}")
-            c3.metric("Inferensi Aktif", "3-View TTA + ROI")
+            c3.metric("Kalibrasi (T)", f"{float(metrics.get('temperature', temperature)):.2f}")
+            c4.metric("Ekspor TorchScript", "Siap (.pt)" if ts_ready else "PyTorch (.pth)")
 
         img_col1, img_col2 = st.columns(2)
         if CM_PATH.exists():

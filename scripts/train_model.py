@@ -128,6 +128,35 @@ def save_plots(history: dict, cm: np.ndarray, class_names: list[str]) -> None:
     plt.close(fig_cm)
 
 
+def calibrate_temperature(model: nn.Module, loader, device: torch.device) -> float:
+    """Fit a scalar temperature on validation logits to calibrate softmax confidence."""
+    model.eval()
+    logits_list = []
+    labels_list = []
+    with torch.no_grad():
+        for images, labels in loader:
+            images = images.to(device)
+            logits_list.append(model(images))
+            labels_list.append(labels.to(device))
+
+    all_logits = torch.cat(logits_list, dim=0)
+    all_labels = torch.cat(labels_list, dim=0)
+
+    log_temp = nn.Parameter(torch.zeros(1, device=device))
+    criterion = nn.CrossEntropyLoss()
+    optimizer = torch.optim.LBFGS([log_temp], lr=0.1, max_iter=50)
+
+    def _eval():
+        optimizer.zero_grad()
+        temp = torch.exp(log_temp).clamp(0.5, 5.0)
+        loss = criterion(all_logits / temp, all_labels)
+        loss.backward()
+        return loss
+
+    optimizer.step(_eval)
+    return float(torch.exp(log_temp).clamp(0.5, 5.0).item())
+
+
 def main():
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -187,6 +216,9 @@ def main():
         model.load_state_dict(best_state)
         model.to(device)
 
+    temperature = calibrate_temperature(model, val_loader, device)
+    print(f"[Calibration] Optimal temperature T = {temperature:.4f}")
+
     test_loss, test_acc, y_true, y_pred = evaluate(model, test_loader, criterion, device)
     print(f"\n[Test] Loss: {test_loss:.4f} | Accuracy: {test_acc:.4f}")
     report_str = classification_report(y_true, y_pred, target_names=class_names, digits=4)
@@ -201,14 +233,26 @@ def main():
             "model_state_dict": model.state_dict(),
             "class_to_idx": class_to_idx,
             "test_accuracy": test_acc,
+            "temperature": temperature,
         },
         ckpt_path,
     )
+
+    ts_path = MODELS_DIR / "mobilenetv2_barcode.pt"
+    try:
+        model_cpu = model.eval().cpu()
+        traced = torch.jit.trace(model_cpu, torch.randn(1, 3, 224, 224))
+        traced.save(str(ts_path))
+        print(f"[Export] Saved TorchScript model to {ts_path}")
+    except Exception as exc:
+        print(f"[Export] TorchScript export skipped: {exc}")
+
     with open(MODELS_DIR / "metrics.json", "w", encoding="utf-8") as f:
         json.dump(
             {
                 "test_accuracy": test_acc,
                 "test_loss": test_loss,
+                "temperature": temperature,
                 "class_to_idx": class_to_idx,
                 "confusion_matrix": cm.tolist(),
                 "history": history,
