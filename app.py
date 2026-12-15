@@ -62,91 +62,350 @@ def allow_global_request(bucket: str, max_per_min: int) -> bool:
 
 
 def inject_custom_css() -> None:
-    """Apply clinical daylight typography and restrained structural hierarchy."""
+    """Apply clinical precision typography, elevated cards, and refined widget styling."""
     st.markdown(
         """
         <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+        html, body, [class*="css"], .stApp {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: #0F172A;
+        }
         .block-container {
-            padding-top: 1.8rem;
-            padding-bottom: 2.5rem;
-            max-width: 1120px;
+            padding-top: 1.4rem;
+            padding-bottom: 3rem;
+            max-width: 1160px;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Masthead / Header */
+        .masthead {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 1.15rem 1.4rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 18px rgba(15, 23, 42, 0.03);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.95rem;
+        }
+        .brand-mark {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
         .app-title {
-            font-size: 1.7rem;
+            font-size: 1.45rem;
             font-weight: 700;
             letter-spacing: -0.025em;
-            color: #111827;
+            color: #0F172A;
             margin: 0;
             line-height: 1.2;
         }
         .app-subtitle {
-            font-size: 0.92rem;
-            color: #4B5563;
-            margin-top: 0.25rem;
+            font-size: 0.87rem;
+            color: #475569;
+            margin-top: 0.22rem;
         }
         .header-stats {
             display: flex;
-            gap: 1.25rem;
-            font-size: 0.84rem;
-            color: #4B5563;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .stat-tile {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            padding: 0.45rem 0.85rem;
+            text-align: right;
+        }
+        .stat-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #64748B;
+            font-weight: 600;
+        }
+        .stat-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0F766E;
             font-variant-numeric: tabular-nums;
         }
-        .header-stats strong {
-            color: #0F766E;
+
+        /* Elevated Streamlit Containers */
+        [data-testid="stVerticalBlockBorderWrapper"] {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0 !important;
+            border-radius: 12px !important;
+            padding: 0.35rem 0.4rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px rgba(15, 23, 42, 0.025);
+        }
+
+        /* Tabs */
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 0.35rem;
+            border-bottom: 1px solid #E2E8F0;
+            padding-bottom: 0;
+            margin-bottom: 1.15rem;
+        }
+        .stTabs [data-baseweb="tab"] {
             font-weight: 600;
+            font-size: 0.9rem;
+            color: #64748B;
+            padding: 0.65rem 1.05rem;
+            border-radius: 8px 8px 0 0;
+        }
+        .stTabs [aria-selected="true"] {
+            color: #0F766E !important;
+            background: #FFFFFF;
+        }
+        .stTabs [data-baseweb="tab-highlight"] {
+            background-color: #0F766E !important;
+            height: 2.5px !important;
+        }
+
+        /* File Uploader & Inputs */
+        [data-testid="stFileUploaderDropzone"] {
+            background: #F8FAFC;
+            border: 1.5px dashed #CBD5E1;
+            border-radius: 10px;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        [data-testid="stFileUploaderDropzone"]:hover {
+            border-color: #0F766E;
+            background: #F0FDFA;
+        }
+        .stTextInput input {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+
+        /* Buttons */
+        .stButton > button[kind="primary"] {
+            background: #0F766E;
+            border: 1px solid #0D645D;
+            border-radius: 8px;
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            box-shadow: 0 1px 2px rgba(15, 118, 110, 0.18);
+            transition: background-color 0.15s ease, transform 0.1s ease;
+        }
+        .stButton > button[kind="primary"]:hover {
+            background: #0D645D;
+            border-color: #0B554F;
+        }
+        .stButton > button[kind="secondary"],
+        [data-testid="stPopover"] > button {
+            background: #FFFFFF;
+            border: 1px solid #CBD5E1;
+            color: #0F172A;
+            border-radius: 8px;
+            font-weight: 500;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+        }
+        [data-testid="stPopover"] > button:hover {
+            border-color: #0F766E;
+            color: #0F766E;
+        }
+
+        /* Section Eyebrow */
+        .section-eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #0F766E;
+            margin-bottom: 0.2rem;
+        }
+        .section-heading {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #0F172A;
+            margin: 0 0 0.85rem 0;
+            letter-spacing: -0.015em;
+        }
+
+        /* Empty State Pipeline Card */
+        .empty-state-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 1.35rem 1.45rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px rgba(15, 23, 42, 0.025);
+        }
+        .pipeline-step {
+            display: flex;
+            gap: 0.9rem;
+            padding: 0.85rem 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+        .pipeline-step:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .step-num {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #0F766E;
+            background: #F0FDFA;
+            border: 1px solid #CCFBF1;
+            border-radius: 6px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .step-title {
+            font-size: 0.93rem;
+            font-weight: 600;
+            color: #0F172A;
+            margin-bottom: 0.15rem;
+        }
+        .step-desc {
+            font-size: 0.84rem;
+            color: #475569;
+            line-height: 1.45;
+        }
+
+        /* Verdict Banners */
+        .verdict-ok, .verdict-bad {
+            border-radius: 10px;
+            padding: 1.05rem 1.25rem;
+            margin-bottom: 0.95rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         }
         .verdict-ok {
             background: #ECFDF5;
             border: 1px solid #A7F3D0;
             border-left: 4px solid #0F766E;
-            border-radius: 6px;
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.9rem;
         }
         .verdict-bad {
             background: #FEF2F2;
             border: 1px solid #FECACA;
             border-left: 4px solid #B91C1C;
-            border-radius: 6px;
-            padding: 1rem 1.2rem;
-            margin-bottom: 0.9rem;
+        }
+        .verdict-icon {
+            flex-shrink: 0;
+            margin-top: 2px;
         }
         .verdict-heading {
-            font-size: 1.04rem;
+            font-size: 1.02rem;
             font-weight: 700;
-            color: #111827;
-            margin-bottom: 0.15rem;
+            color: #0F172A;
+            margin-bottom: 0.18rem;
+            letter-spacing: -0.01em;
         }
         .verdict-sub {
-            font-size: 0.88rem;
-            color: #374151;
+            font-size: 0.87rem;
+            color: #334155;
+            font-variant-numeric: tabular-nums;
+            line-height: 1.45;
+        }
+
+        /* Precision Telemetry Strip */
+        .telemetry-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+        @media (max-width: 640px) {
+            .telemetry-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .telemetry-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+        }
+        .telemetry-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-bottom: 0.25rem;
+        }
+        .telemetry-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.28rem;
+            font-weight: 600;
+            color: #0F172A;
             font-variant-numeric: tabular-nums;
         }
+        .telemetry-value.ok { color: #0F766E; }
+        .telemetry-value.bad { color: #B91C1C; }
+        .conf-track {
+            width: 100%;
+            height: 6px;
+            background: #E2E8F0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+        .conf-fill {
+            height: 100%;
+            border-radius: 999px;
+        }
+
+        /* Medicine Dossier Card */
         .med-dossier {
             background: #FFFFFF;
-            border: 1px solid #E5E7EB;
-            border-radius: 6px;
-            padding: 1.15rem 1.3rem;
-            margin-top: 0.85rem;
+            border: 1px solid #E2E8F0;
+            border-top: 3px solid #0F766E;
+            border-radius: 10px;
+            padding: 1.2rem 1.35rem;
+            margin-top: 0.5rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 6px 16px rgba(15, 23, 42, 0.025);
         }
         .med-title {
-            font-size: 1.06rem;
+            font-size: 1.08rem;
             font-weight: 700;
-            color: #111827;
+            color: #0F172A;
+            letter-spacing: -0.01em;
         }
         .med-mfg {
             font-size: 0.84rem;
             color: #0F766E;
-            font-weight: 500;
-            padding-bottom: 0.75rem;
-            margin-bottom: 0.8rem;
-            border-bottom: 1px solid #E5E7EB;
+            font-weight: 600;
+            padding-bottom: 0.8rem;
+            margin-bottom: 0.9rem;
+            border-bottom: 1px solid #E2E8F0;
         }
         .med-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 0.9rem 1.4rem;
-            margin-bottom: 0.8rem;
+            gap: 0.95rem 1.4rem;
+            margin-bottom: 0.9rem;
         }
         @media (max-width: 640px) {
             .med-grid {
@@ -154,18 +413,42 @@ def inject_custom_css() -> None:
             }
         }
         .field-label {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.06em;
-            color: #6B7280;
-            margin-bottom: 0.18rem;
-            font-weight: 600;
+            color: #64748B;
+            margin-bottom: 0.2rem;
+            font-weight: 700;
         }
         .field-value {
-            font-size: 0.9rem;
-            color: #1F2937;
-            line-height: 1.5;
+            font-size: 0.89rem;
+            color: #1E293B;
+            line-height: 1.55;
         }
+
+        /* Llama Clinical Summary Card */
+        .llama-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            padding: 1.15rem 1.35rem;
+            margin-top: 0.75rem;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+            line-height: 1.65;
+            font-size: 0.92rem;
+            color: #1E293B;
+        }
+        .llama-card-head {
+            font-size: 0.74rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #0F766E;
+            padding-bottom: 0.6rem;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
         [data-testid="stHeaderActionElements"] {
             display: none !important;
         }
@@ -462,32 +745,45 @@ def main():
         metrics = json.loads(METRICS_PATH.read_text(encoding="utf-8"))
         test_acc_text = f"{metrics['test_accuracy']:.2%}"
 
-    head_left, head_right = st.columns([3, 1], vertical_alignment="bottom")
+    brand_svg = (
+        '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" '
+        'stroke="#0F766E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+        '<path d="M8 10v4"/><path d="M11 9v6"/><path d="M14 10v4"/><path d="M16 9v6"/>'
+        '</svg>'
+    )
+    head_left, head_right = st.columns([3.4, 1], vertical_alignment="center")
     with head_left:
         st.markdown(
-            """
-            <div>
-                <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
-                <div class="app-subtitle">
-                    Verifikasi visual barcode dengan MobileNetV2, validasi database terdaftar, dan ringkasan Llama.
+            f"""
+            <div class="masthead">
+                <div class="brand-wrap">
+                    <div class="brand-mark">{brand_svg}</div>
+                    <div>
+                        <h1 class="app-title">Deteksi Keaslian Barcode Obat</h1>
+                        <div class="app-subtitle">
+                            Verifikasi visual MobileNetV2, validasi registry terdaftar, dan analisis klinis Llama.
+                        </div>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-tile">
+                        <div class="stat-label">Akurasi Model</div>
+                        <div class="stat-val">{test_acc_text}</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div class="stat-label">Database Obat</div>
+                        <div class="stat-val">{len(df):,}</div>
+                    </div>
                 </div>
             </div>
             """,
             unsafe_allow_html=True,
         )
     with head_right:
-        st.markdown(
-            f"""
-            <div class="header-stats" style="justify-content: flex-end; margin-bottom: 0.45rem;">
-                <div>Akurasi: <strong>{test_acc_text}</strong></div>
-                <div>Obat: <strong>{len(df):,}</strong></div>
-            </div>
-            """,
-            unsafe_allow_html=True,
-        )
         llama_backend, llama_model, groq_key, ollama_url = render_llama_menu()
 
-    st.markdown("<hr style='margin: 0.75rem 0 1.25rem 0; border: none; border-top: 1px solid #E5E7EB;'>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 0.75rem;'></div>", unsafe_allow_html=True)
 
     if "scan_history" not in st.session_state:
         st.session_state.scan_history = []
@@ -505,7 +801,11 @@ def main():
 
         with col_left:
             with st.container(border=True):
-                st.subheader("Input Barcode")
+                st.markdown(
+                    '<div class="section-eyebrow">Langkah 1</div>'
+                    '<div class="section-heading">Input Barcode atau QR</div>',
+                    unsafe_allow_html=True,
+                )
                 input_mode = st.radio(
                     "Sumber gambar",
                     ["Unggah Gambar", "Kamera", "Pilih Sampel Uji"],
@@ -558,9 +858,46 @@ def main():
                     st.image(selected_image, caption="Pratinjau Gambar", use_container_width=True)
 
         with col_right:
-            st.subheader("Hasil Pemeriksaan")
+            st.markdown(
+                '<div class="section-eyebrow">Langkah 2</div>'
+                '<div class="section-heading">Hasil Pemeriksaan &amp; Validasi</div>',
+                unsafe_allow_html=True,
+            )
             if selected_image is None:
-                st.info("Unggah gambar barcode atau pilih sampel uji di panel kiri untuk memulai.")
+                st.markdown(
+                    """
+                    <div class="empty-state-card">
+                        <div style="font-weight: 700; font-size: 0.98rem; color: #0F172A; margin-bottom: 0.25rem;">
+                            Alur Verifikasi Keaslian 3-Lapis
+                        </div>
+                        <div style="font-size: 0.85rem; color: #64748B; margin-bottom: 0.65rem;">
+                            Unggah gambar barcode/QR, gunakan kamera, atau pilih sampel uji di panel kiri untuk memulai pemeriksaan.
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-num">01</div>
+                            <div>
+                                <div class="step-title">Inspeksi Visual MobileNetV2</div>
+                                <div class="step-desc">Menganalisis kualitas cetakan, artefak fotokopi/salinan, dan ketajaman modul barcode maupun QR Code.</div>
+                            </div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-num">02</div>
+                            <div>
+                                <div class="step-title">Validasi Registry &amp; Checksum EAN-13</div>
+                                <div class="step-desc">Membaca kode secara otomatis lalu mencocokkannya dengan 11.825+ data obat dan registry QR resmi.</div>
+                            </div>
+                        </div>
+                        <div class="pipeline-step">
+                            <div class="step-num">03</div>
+                            <div>
+                                <div class="step-title">Ringkasan Farmakologi Llama</div>
+                                <div class="step-desc">Menyusun penjelasan komposisi, indikasi medis, serta rekomendasi kehati-hatian bagi pasien.</div>
+                            </div>
+                        </div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
             elif not allow_global_request("infer_ts", GLOBAL_INFER_MAX_PER_MIN):
                 st.error("Server sedang sibuk menerima banyak permintaan. Silakan tunggu 1 menit lalu coba lagi.")
             else:
@@ -596,12 +933,28 @@ def main():
                     st.session_state.scan_history.insert(0, history_entry)
                     st.session_state.scan_history = st.session_state.scan_history[:20]
 
+                ok_icon = (
+                    '<svg class="verdict-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" '
+                    'stroke="#0F766E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+                    '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>'
+                    '<path d="m9 12 2 2 4-4"/></svg>'
+                )
+                bad_icon = (
+                    '<svg class="verdict-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" '
+                    'stroke="#B91C1C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+                    '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>'
+                    '<line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+                )
+
                 if final_authentic and pred_label == "asli":
                     st.markdown(
                         f"""
                         <div class="verdict-ok">
-                            <div class="verdict-heading">Status Akhir: TERVERIFIKASI ASLI</div>
-                            <div class="verdict-sub">Visual CNN: Asli ({confidence:.2%}) • Data cocok di database terdaftar.</div>
+                            {ok_icon}
+                            <div>
+                                <div class="verdict-heading">Status Akhir: TERVERIFIKASI ASLI</div>
+                                <div class="verdict-sub">Visual CNN: Asli (<span class="mono">{confidence:.2%}</span>) &bull; Data cocok di database terdaftar.</div>
+                            </div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -610,8 +963,11 @@ def main():
                     st.markdown(
                         f"""
                         <div class="verdict-bad">
-                            <div class="verdict-heading">Status Akhir: PALSU / TIDAK TERDAFTAR</div>
-                            <div class="verdict-sub">Cetakan visual terlihat mulus ({confidence:.2%}), tetapi produk/ID tidak terdaftar di database resmi.</div>
+                            {bad_icon}
+                            <div>
+                                <div class="verdict-heading">Status Akhir: PALSU / TIDAK TERDAFTAR</div>
+                                <div class="verdict-sub">Cetakan visual terlihat mulus (<span class="mono">{confidence:.2%}</span>), tetapi produk atau ID tidak terdaftar di database resmi.</div>
+                            </div>
                         </div>
                         """,
                         unsafe_allow_html=True,
@@ -620,24 +976,51 @@ def main():
                     st.markdown(
                         f"""
                         <div class="verdict-bad">
-                            <div class="verdict-heading">Status Akhir: PALSU / MENCURIGAKAN</div>
-                            <div class="verdict-sub">Keyakinan visual MobileNetV2: <b>{confidence:.2%}</b></div>
+                            {bad_icon}
+                            <div>
+                                <div class="verdict-heading">Status Akhir: PALSU / MENCURIGAKAN</div>
+                                <div class="verdict-sub">Keyakinan visual MobileNetV2: <strong class="mono">{confidence:.2%}</strong></div>
+                            </div>
                         </div>
                         """,
                         unsafe_allow_html=True,
                     )
 
-                m1, m2, m3 = st.columns(3)
-                m1.metric("Probabilitas Asli", f"{prob_map.get('asli', 0.0):.2%}")
-                m2.metric("Probabilitas Palsu", f"{prob_map.get('palsu', 0.0):.2%}")
+                p_asli = prob_map.get("asli", 0.0)
+                p_palsu = prob_map.get("palsu", 0.0)
                 if qr_info:
-                    m3.metric("Format Kode", "QR Code")
+                    third_label = "Format Kode"
+                    third_val = "QR Code"
+                    third_cls = "ok" if qr_registered else "bad"
                 else:
-                    checksum_badge = (
-                        "Belum diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak valid")
-                    )
-                    m3.metric("Checksum EAN-13", checksum_badge)
-                st.progress(min(max(confidence, 0.0), 1.0))
+                    third_label = "Checksum EAN-13"
+                    third_val = "Belum diisi" if checksum_ok is None else ("Valid" if checksum_ok else "Tidak valid")
+                    third_cls = "ok" if checksum_ok else ("bad" if checksum_ok is False else "")
+
+                bar_color = "#0F766E" if final_authentic and pred_label == "asli" else "#B91C1C"
+                bar_pct = min(max(confidence, 0.0), 1.0) * 100.0
+                st.markdown(
+                    f"""
+                    <div class="telemetry-grid">
+                        <div class="telemetry-card">
+                            <div class="telemetry-label">Probabilitas Asli</div>
+                            <div class="telemetry-value ok">{p_asli:.2%}</div>
+                        </div>
+                        <div class="telemetry-card">
+                            <div class="telemetry-label">Probabilitas Palsu</div>
+                            <div class="telemetry-value {'bad' if p_palsu >= 0.5 else ''}">{p_palsu:.2%}</div>
+                        </div>
+                        <div class="telemetry-card">
+                            <div class="telemetry-label">{third_label}</div>
+                            <div class="telemetry-value {third_cls}" style="font-size: 1.08rem;">{third_val}</div>
+                        </div>
+                    </div>
+                    <div class="conf-track">
+                        <div class="conf-fill" style="width: {bar_pct:.1f}%; background: {bar_color};"></div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
 
                 if raw_code:
                     if med_info:
@@ -728,8 +1111,15 @@ def main():
                                     reply = ask_llama_groq(prompt, llama_model, groq_key)
                                 st.session_state.llama_calls += 1
                                 st.session_state.last_llama_ts = time.time()
-                                with st.container(border=True):
-                                    st.markdown(reply)
+                                st.markdown(
+                                    f"""
+                                    <div class="llama-card">
+                                        <div class="llama-card-head">Ringkasan Klinis Llama ({html.escape(llama_model)})</div>
+                                        <div>{html.escape(reply).replace(chr(10), "<br>")}</div>
+                                    </div>
+                                    """,
+                                    unsafe_allow_html=True,
+                                )
                             except Exception:
                                 st.warning(
                                     f"Tidak dapat terhubung ke {llama_backend}. "
