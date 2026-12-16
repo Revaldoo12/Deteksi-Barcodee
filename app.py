@@ -1002,7 +1002,6 @@ def main():
 <div class="brand-mark"><span class="bm-bar" style="height:16px;"></span><span class="bm-bar" style="height:22px;width:3.5px;"></span><span class="bm-bar" style="height:14px;"></span><span class="bm-bar" style="height:20px;"></span></div>
 <div>
 <div class="app-title">MedScan AI &mdash; Deteksi Keaslian Barcode Obat</div>
-<div class="app-subtitle">Verifikasi visual MobileNetV2, validasi registry terdaftar, dan analisis klinis Llama.</div>
 </div>
 </div>
 <div class="header-stats">
