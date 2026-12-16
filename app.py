@@ -971,7 +971,7 @@ def render_llama_menu() -> tuple[str, str, str, str]:
 
 def main():
     st.set_page_config(
-        page_title="Deteksi Barcode Obat",
+        page_title="MedScan AI — Deteksi Barcode Obat",
         layout="wide",
         initial_sidebar_state="collapsed",
     )
@@ -1000,7 +1000,7 @@ def main():
 <div class="brand-wrap">
 <div class="brand-mark"><span class="bm-bar" style="height:16px;"></span><span class="bm-bar" style="height:22px;width:3.5px;"></span><span class="bm-bar" style="height:14px;"></span><span class="bm-bar" style="height:20px;"></span></div>
 <div>
-<div class="app-title">Deteksi Keaslian Barcode Obat</div>
+<div class="app-title">MedScan AI &mdash; Deteksi Keaslian Barcode Obat</div>
 <div class="app-subtitle">Verifikasi visual MobileNetV2, validasi registry terdaftar, dan analisis klinis Llama.</div>
 </div>
 </div>
@@ -1584,7 +1584,7 @@ def main():
     st.markdown(
         """
         <div class="app-footer">
-            <div>Sistem Pendukung Keputusan Verifikasi Obat &bull; MobileNetV2 (TTA + Grad-CAM) &amp; Llama</div>
+            <div>MedScan AI &bull; MobileNetV2 (TTA + Grad-CAM) &amp; Llama</div>
             <div>Verifikasi resmi tetap mengacu pada nomor izin edar BPOM.</div>
         </div>
         """,
