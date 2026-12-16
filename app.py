@@ -530,6 +530,10 @@ def inject_custom_css() -> None:
             gap: 0.5rem;
         }
 
+        [data-testid="stCameraInput"] video {
+            transform: scaleX(1) !important;
+            -webkit-transform: scaleX(1) !important;
+        }
         [data-testid="stHeaderActionElements"] {
             display: none !important;
         }
@@ -593,6 +597,7 @@ def locate_and_decode_barcode(image: Image.Image) -> dict:
         rgb,
         ImageOps.autocontrast(rgb),
         rgb.filter(ImageFilter.SHARPEN),
+        ImageOps.mirror(rgb),
     ]
     for candidate in passes:
         results = zxingcpp.read_barcodes(candidate)
