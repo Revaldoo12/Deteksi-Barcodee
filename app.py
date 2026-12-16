@@ -530,10 +530,6 @@ def inject_custom_css() -> None:
             gap: 0.5rem;
         }
 
-        [data-testid="stCameraInput"] video {
-            transform: scaleX(1) !important;
-            -webkit-transform: scaleX(1) !important;
-        }
         [data-testid="stHeaderActionElements"] {
             display: none !important;
         }
@@ -1068,10 +1064,19 @@ def main():
                             scan_meta = locate_and_decode_barcode(selected_image)
                             auto_barcode = scan_meta["text"]
                 elif input_mode == "Kamera":
+                    flip_cam = st.checkbox("Balik tampilan kamera (Flip Horizontal)", value=True)
+                    if flip_cam:
+                        st.markdown(
+                            "<style>[data-testid='stCameraInput'] video, [data-testid='stCameraInput'] img "
+                            "{ transform: scaleX(-1) !important; -webkit-transform: scaleX(-1) !important; }</style>",
+                            unsafe_allow_html=True,
+                        )
                     cam_photo = st.camera_input("Arahkan kamera ke barcode kemasan obat")
                     if cam_photo:
                         selected_image = Image.open(cam_photo)
-                        input_source_id = f"cam_{cam_photo.size}"
+                        if flip_cam:
+                            selected_image = ImageOps.mirror(selected_image)
+                        input_source_id = f"cam_{cam_photo.size}_{flip_cam}"
                         scan_meta = locate_and_decode_barcode(selected_image)
                         auto_barcode = scan_meta["text"]
                 else:
